@@ -82,6 +82,7 @@ The reference architecture that `main.py` renders is [`examples/main_architectur
 - **Math Markup**: TeX-like labels with `\frac`, `\binom`, `\sqrt[n]{x}`, accents (`\hat \widehat \tilde \widetilde \dot \ddot \vec \grave`), `\rightleftharpoons`/`\rightleftarrows` and the chemistry helper `\ce{H2O}`; see the [math markup reference](docs/math-markup.md).
 - **Textbook Galleries**: 50 computed figures for calculus, differential equations, physics, finance and logic in [`examples/`](examples/README.md), drawn with the stdlib-only `diagrams_as_code.plot.Plot` helper.
 - **Auto-Layout Engine**: `Diagram(layout="auto")` places unpinned shapes and groups deterministically from the edge structure; pinned shapes can still coexist via `.at()` / `.right_of()`.
+- **Declarative JSON Specs**: describe a diagram as data (nodes, edges, nested groups, a caption) instead of Python, and render it with `diagrams-as-code render-spec spec.json`, the MCP `render_spec` tool or `diagrams_as_code.spec.load_diagram()`. Nothing in a spec is executed; it is validated against a versioned [JSON Schema](docs/diagram-spec.schema.json) with size caps, and every problem comes back at once with a JSON pointer. See the [spec guide](docs/diagram-spec.md) and [`examples/specs/`](examples/specs/).
 - **CLI**: `diagrams-as-code render|layout export|themes|icons` for batch rendering, layout-file export, and catalog discovery without writing a script.
 
 ---
@@ -220,7 +221,7 @@ uv run pytest
 uv run diagrams-as-code mcp --root .
 ```
 
-The client can call `list_examples`, `render`, `lint`, `list_themes` and `list_icons`. Paths are confined to `--root`, and each script runs in a resource-limited child process (`--timeout`, default 60 s; `--memory-mb`, default 2048). That is a resource limit, not file or network isolation, so point `--root` only at content you trust, or run the server in a container.
+The client can call `list_examples`, `render`, `lint`, `list_themes` and `list_icons`, the file-free `render_source`, `lint_source`, `get_example`, `list_domains`, `describe_api` and `capabilities`, and `validate_spec`, `render_spec` and `lint_spec` for [declarative JSON specs](docs/diagram-spec.md). Paths are confined to `--root`, and each script runs in a resource-limited child process (`--timeout`, default 60 s; `--memory-mb`, default 2048). That is a resource limit, not file or network isolation, so point `--root` only at content you trust, or run the server in a container.
 
 ### 6. For AI Agents and Tools
 
@@ -229,6 +230,7 @@ Writing diagrams from an agent or a program? Start with [`docs/for-agents.md`](d
 - [`docs/llms.txt`](docs/llms.txt) and [`docs/llms-full.txt`](docs/llms-full.txt): the documentation in the [llms.txt](https://llmstxt.org) format (also at <https://bsommers.github.io/diagrams-as-code/llms.txt>).
 - [`docs/api-reference.md`](docs/api-reference.md): every public name with its signature and docstring.
 - [`examples/index.json`](examples/index.json): one record per example script, with domain, title, theme and the kits it uses.
+- [`docs/diagram-spec.schema.json`](docs/diagram-spec.schema.json): the JSON Schema of the declarative diagram spec, for agents that would rather send data than Python ([guide](docs/diagram-spec.md)).
 
 The package ships a `py.typed` marker, so type checkers see its annotations. `uv run python tools/build_agent_docs.py --check` keeps the generated files in step with the code.
 
@@ -242,6 +244,7 @@ Comprehensive architectural, operational, and how-to guides are available in [`d
 - [**System Architecture**](docs/architecture.md): Technical specifications on solver, router, SVG renderer, and BOM engine.
 - [**Project site**](https://bsommers.github.io/diagrams-as-code/): the gallery, kits and quickstart on GitHub Pages (source: `docs/index.html`).
 - [**Guide for AI agents**](docs/for-agents.md): Interfaces, verified quickstart, API cheat sheet, lint loop and pitfalls, with [`llms.txt`](docs/llms.txt) and the [API reference](docs/api-reference.md).
+- [**Declarative JSON Specs**](docs/diagram-spec.md): Describe a diagram as JSON data; schema, CLI, MCP, errors and limits.
 - [**User Guide**](docs/user-guide.md): Concepts, first diagram, positioning, routing, themes, icons, outputs, and CLI.
 - [**Sequence Diagrams**](docs/sequence-diagrams.md) and [**Gantt Charts & Timelines**](docs/gantt-timelines.md): The `SequenceDiagram`, `GanttChart` and `Timeline` kits.
 - [**Development Guidelines**](docs/development.md): Contributor workflow, local-first verification, testing, and doc sync (see also [CONTRIBUTING.md](CONTRIBUTING.md)).

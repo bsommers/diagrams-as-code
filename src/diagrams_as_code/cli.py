@@ -1,11 +1,12 @@
 """Command-line interface.
 
-``diagrams-as-code render|lint|layout export|mcp|themes|icons|api|examples|source``.
+``diagrams-as-code render|lint|layout export|mcp|themes|icons|api|examples|source``, and
+``render-spec|lint-spec|validate-spec`` for declarative JSON specs (:mod:`.cli_spec`).
 
 Exit codes: 0 success; 1 findings or failures (a script failed, lint found a defect,
-a named example does not exist); 2 usage error. With ``--json`` (``render``, ``lint``,
-``themes``, ``icons``, ``api``, ``examples``) stdout is exactly one JSON document and
-nothing else; diagnostics always go to stderr.
+a spec is invalid, a named example does not exist); 2 usage error. With ``--json``
+(``render``, ``lint``, the spec commands, ``themes``, ``icons``, ``api``, ``examples``)
+stdout is exactly one JSON document and nothing else; diagnostics always go to stderr.
 """
 from __future__ import annotations
 
@@ -174,6 +175,10 @@ def build_parser() -> argparse.ArgumentParser:
     source.add_argument("example", metavar="EXAMPLE")
     source.add_argument("--dir", type=Path, default=None,
                         help="examples directory (default: ./examples, else the checkout's)")
+
+    from diagrams_as_code import cli_spec  # late: cli_spec reads helpers from this module
+
+    cli_spec.add_parsers(sub, sys.modules[__name__])
     return parser
 
 
@@ -474,14 +479,20 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 2
     except SystemExit as exc:  # --help
         return int(exc.code or 0)
-    if args.command in ("render", "lint"):
+    if args.command in ("render", "lint", "render-spec", "lint-spec", "validate-spec"):
+        from diagrams_as_code import cli_spec
+
+        handlers = {"render": _render, "lint": _lint,
+                    "render-spec": lambda a: cli_spec.render_spec(a, sys.modules[__name__]),
+                    "lint-spec": lambda a: cli_spec.lint_spec(a, sys.modules[__name__]),
+                    "validate-spec": lambda a: cli_spec.validate_spec(a, sys.modules[__name__])}
         global _STDOUT
         _STDOUT = sys.stdout
         # A script may print while it loads: under --json that must not reach stdout.
         quiet = contextlib.redirect_stdout(sys.stderr) if args.json else contextlib.nullcontext()
         try:
             with quiet:
-                return _render(args) if args.command == "render" else _lint(args)
+                return handlers[args.command](args)
         finally:
             _STDOUT = None
     if args.command == "layout":
