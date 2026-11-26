@@ -2618,6 +2618,9 @@ Full records, including description, theme and formats, are in `examples/index.j
 - examples/agentic_dev/08_agentic_rag_grade_loop.py - Agentic RAG: Rewrite and Grade Loop
 - examples/agentic_dev/09_spec_driven_development_loop.py - Spec-Driven Development Loop
 - examples/agentic_dev/10_coding_agent_harness.py - Coding-Agent Harness
+- examples/agentic_dev/11_mcp_client_server_session.py - MCP client and server session [sequence]
+- examples/agentic_dev/12_agent_evaluation_loop.py - Agent evaluation loop
+- examples/agentic_dev/13_otel_agent_trace_waterfall.py - OpenTelemetry trace of an agent run
 - examples/ai/01_simple_rag_pipeline.py - Simple Retrieval Augmented Generation (RAG)
 - examples/ai/02_multimodal_vision_inference.py - Multimodal Vision Inference Pipeline
 - examples/ai/03_agentic_tool_orchestration.py - Autonomous Agent Tool Orchestration

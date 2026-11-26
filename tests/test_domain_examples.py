@@ -159,12 +159,12 @@ NEWER_SCRIPTS = sorted(
 
 
 def test_newer_gallery_discovery() -> None:
-    """Each newer gallery has its scripts (ten each; sequence 3, project_management 11)."""
+    """Each newer gallery has its scripts (ten each; agentic_dev 13, sequence 3, project_management 11)."""
     counts: dict[str, int] = {}
     for p in NEWER_SCRIPTS:
         counts[p.parent.name] = counts.get(p.parent.name, 0) + 1
     expected = {d: 10 for d in NEWER_GALLERIES}
-    expected.update(sequence=3, project_management=12)
+    expected.update(agentic_dev=13, sequence=3, project_management=12)
     assert counts == expected
 
 

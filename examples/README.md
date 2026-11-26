@@ -1,15 +1,15 @@
 # Diagrams-as-Code: Domain Examples Gallery
 
-This directory contains 362 example scripts: 144 production-grade architecture, workflow and technical diagrams across 13 primary domains, 115 more in twelve newer galleries (ten domain galleries of 10, 3 sequence diagrams, 12 project-management figures), plus 4 top-level reference scripts, 9 primitive figures, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures, all built entirely using the pure standard-library `diagrams_as_code` engine. Each example generates an SVG vector graphic, PNG rasterized image, and Bill of Materials (BOM) markdown document in `examples/<domain>/`.
+This directory contains 365 example scripts: 144 production-grade architecture, workflow and technical diagrams across 13 primary domains, 118 more in twelve newer galleries (ten domain galleries of 10 (`agentic_dev` has 13), 3 sequence diagrams, 12 project-management figures), plus 4 top-level reference scripts, 9 primitive figures, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures, all built entirely using the pure standard-library `diagrams_as_code` engine. Each example generates an SVG vector graphic, PNG rasterized image, and Bill of Materials (BOM) markdown document in `examples/<domain>/`.
 
 ---
 
 ## Suite Summary & Metrics
 
-- **Total Example Scripts:** 362 (144 domain diagrams, 115 newer-gallery diagrams, 4 top-level, 9 primitives, 10 technical, 50 textbook, 30 medical/engineering/CAD)
+- **Total Example Scripts:** 365 (144 domain diagrams, 118 newer-gallery diagrams, 4 top-level, 9 primitives, 10 technical, 50 textbook, 30 medical/engineering/CAD)
 - **Example Directories:** 35 (13 primary domains, 12 newer galleries, `primitives`, `technical`, `medical`, `engineering`, `cad` and the five textbook galleries)
 - **Primary Domains Covered:** 13 (`cloud`, `ai`, `computer`, `datacenter`, `business_process`, `cybersecurity`, `network_engineering`, `iiot`, `database`, `enterprise_architecture`, `manufacturing`, `mind_map`, `computer_science`)
-- **Diagrams per Primary Domain:** 11 (10 manually placed + 1 auto-layout; `ai` has a twelfth, a hand-placed technical figure); the ten newer domain galleries have 10 each, `sequence` 3 and `project_management` 12
+- **Diagrams per Primary Domain:** 11 (10 manually placed + 1 auto-layout; `ai` has a twelfth, a hand-placed technical figure); the ten newer domain galleries have 10 each (`agentic_dev` 13), `sequence` 3 and `project_management` 12
 - **Themes Available:** 14 (`iiot_dark_gold`, `iiot_light`, `blueprint`, `cyber_slate`, `nord`, `emerald`, `crimson`, `monochrome`, `solarized_light`, `pastel_light`, `dracula`, `synthwave`, `high_contrast`, `paper`); the primitives, technical, textbook, medical, engineering and CAD figures, and most of the newer galleries, use `paper`
 - **Theme Variety per Domain:** at least 3 distinct varieties per primary domain
 - **Built-in Domain Vector Icons:** 92 custom open-source SVG vector icons
@@ -449,7 +449,7 @@ Fifty paper-style figures, ten per subject, in the `paper` theme with a caption 
 
 ## 18. Agentic Development (`examples/agentic_dev/`)
 
-Anthropic's five agent workflow patterns and five further agent architectures, in nine different themes. The first five use `layout="auto"`. 10 figures.
+Anthropic's five agent workflow patterns and five further agent architectures, in nine different themes. The first five use `layout="auto"`. Figures 11-13 are an MCP session (sequence diagram), an agent evaluation loop and an OpenTelemetry span waterfall. 13 figures.
 
 | # | Script & Output | Figure | Theme |
 |---|---|---|---|
@@ -463,6 +463,9 @@ Anthropic's five agent workflow patterns and five further agent architectures, i
 | 08 | [`08_agentic_rag_grade_loop.py`](agentic_dev/08_agentic_rag_grade_loop.py) | Agentic RAG with query rewriting and a document-grading loop. | `dracula` |
 | 09 | [`09_spec_driven_development_loop.py`](agentic_dev/09_spec_driven_development_loop.py) | Spec-driven development loop with an AI coding agent. | `pastel_light` |
 | 10 | [`10_coding_agent_harness.py`](agentic_dev/10_coding_agent_harness.py) | Anatomy of a coding-agent harness. | `high_contrast` |
+| 11 | [`11_mcp_client_server_session.py`](agentic_dev/11_mcp_client_server_session.py) | MCP client and server session: initialize, tools/list, tools/call with progress notifications, list-changed refresh (sequence diagram). | `iiot_light` |
+| 12 | [`12_agent_evaluation_loop.py`](agentic_dev/12_agent_evaluation_loop.py) | Agent evaluation loop with graders and a regression gate. | `paper` |
+| 13 | [`13_otel_agent_trace_waterfall.py`](agentic_dev/13_otel_agent_trace_waterfall.py) | OpenTelemetry span waterfall for one agent run. | `paper` |
 
 ## 19. Semiconductor (`examples/semiconductor/`)
 
