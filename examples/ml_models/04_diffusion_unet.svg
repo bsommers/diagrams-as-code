@@ -450,7 +450,24 @@
     <path d="M438 172H405C373 88 351 72 280 72H126V75L477 440L481 467H115L79 313H110C130 380 141 398 205 398H368V395L17 29L13 0H393Z" transform="translate(321.31 620.15) scale(0.013 -0.013)" fill="#000000"/>
   </g>
   <g id="caption_29">
-    <text x="252.33" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 4:</text>
-    <text x="326.5" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="537.55" lengthAdjust="spacingAndGlyphs"> FORWARD NOISING, THE DENOISING U-NET AND ANCESTRAL SAMPLING</text>
+    <text x="303.5" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="9.16" lengthAdjust="spacingAndGlyphs">F</text>
+    <text x="312.67" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-weight="700" textLength="38" lengthAdjust="spacingAndGlyphs">IGURE</text>
+    <text x="350.67" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="17.5" lengthAdjust="spacingAndGlyphs"> 4:</text>
+    <text x="368.17" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="13.33" lengthAdjust="spacingAndGlyphs"> F</text>
+    <text x="381.5" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="54.66" lengthAdjust="spacingAndGlyphs">ORWARD</text>
+    <text x="436.17" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="440.33" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="50.67" lengthAdjust="spacingAndGlyphs">NOISING</text>
+    <text x="491.01" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="8.33" lengthAdjust="spacingAndGlyphs">, </text>
+    <text x="499.34" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="24" lengthAdjust="spacingAndGlyphs">THE</text>
+    <text x="523.34" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="527.51" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="67.34" lengthAdjust="spacingAndGlyphs">DENOISING</text>
+    <text x="594.85" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="30.83" lengthAdjust="spacingAndGlyphs"> U-N</text>
+    <text x="625.68" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="15.33" lengthAdjust="spacingAndGlyphs">ET</text>
+    <text x="641.01" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="645.18" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="25.34" lengthAdjust="spacingAndGlyphs">AND</text>
+    <text x="670.52" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="674.68" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="72.02" lengthAdjust="spacingAndGlyphs">ANCESTRAL</text>
+    <text x="746.7" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="750.87" y="740.96" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="62.02" lengthAdjust="spacingAndGlyphs">SAMPLING</text>
   </g>
 </svg>

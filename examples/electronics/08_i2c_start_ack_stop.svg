@@ -212,7 +212,19 @@
     <text x="642.28" y="458.29" xml:space="preserve" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" textLength="196.92" lengthAdjust="spacingAndGlyphs"> = 398 ns, inside the 1000 ns limit.</text>
   </g>
   <g id="caption_58">
-    <text x="182.6" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 8:</text>
-    <text x="256.77" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="450.9" lengthAdjust="spacingAndGlyphs"> AN I2C WRITE: START, ADDRESS, ACK, DATA, ACK AND STOP</text>
+    <text x="207.68" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="9.16" lengthAdjust="spacingAndGlyphs">F</text>
+    <text x="216.84" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-weight="700" textLength="38" lengthAdjust="spacingAndGlyphs">IGURE</text>
+    <text x="254.85" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="17.5" lengthAdjust="spacingAndGlyphs"> 8:</text>
+    <text x="272.35" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="14.17" lengthAdjust="spacingAndGlyphs"> A</text>
+    <text x="286.53" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="8.67" lengthAdjust="spacingAndGlyphs">N</text>
+    <text x="295.19" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="31.68" lengthAdjust="spacingAndGlyphs"> I2C </text>
+    <text x="326.87" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="38.66" lengthAdjust="spacingAndGlyphs">WRITE</text>
+    <text x="365.53" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="65.84" lengthAdjust="spacingAndGlyphs">: START, </text>
+    <text x="431.37" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="58.01" lengthAdjust="spacingAndGlyphs">ADDRESS</text>
+    <text x="489.38" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="47.51" lengthAdjust="spacingAndGlyphs">, ACK, </text>
+    <text x="536.89" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="32" lengthAdjust="spacingAndGlyphs">DATA</text>
+    <text x="568.9" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="43.34" lengthAdjust="spacingAndGlyphs">, ACK </text>
+    <text x="612.24" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="25.34" lengthAdjust="spacingAndGlyphs">AND</text>
+    <text x="637.58" y="505.56" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="45.01" lengthAdjust="spacingAndGlyphs"> STOP</text>
   </g>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 561" width="968" height="561">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 542" width="968" height="542">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#7287FD"/>
@@ -198,9 +198,37 @@
     <text x="40" y="451.78" fill="#4B5563" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" text-anchor="start">Confidence pips: 3 = high, 2 = medium, 1 = low</text>
   </g>
   <g id="caption_110">
-    <text x="238.54" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 4:</text>
-    <text x="312.72" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="416.74" lengthAdjust="spacingAndGlyphs"> NOW / NEXT / LATER ROADMAP: 11 INITIATIVES ACROSS</text>
-    <text x="258.56" y="516.16" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="450.89" lengthAdjust="spacingAndGlyphs">4 OBJECTIVES; 3 OF 3 HIGH-CONFIDENCE ITEMS ARE IN NOW</text>
+    <text x="86.52" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="9.16" lengthAdjust="spacingAndGlyphs">F</text>
+    <text x="95.69" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-weight="700" textLength="38" lengthAdjust="spacingAndGlyphs">IGURE</text>
+    <text x="133.69" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="17.5" lengthAdjust="spacingAndGlyphs"> 4:</text>
+    <text x="151.2" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="15" lengthAdjust="spacingAndGlyphs"> N</text>
+    <text x="166.2" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="20.66" lengthAdjust="spacingAndGlyphs">OW</text>
+    <text x="186.86" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="12.5" lengthAdjust="spacingAndGlyphs"> / </text>
+    <text x="199.36" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="32" lengthAdjust="spacingAndGlyphs">NEXT</text>
+    <text x="231.36" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="12.5" lengthAdjust="spacingAndGlyphs"> / </text>
+    <text x="243.86" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="38.68" lengthAdjust="spacingAndGlyphs">LATER</text>
+    <text x="282.54" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="286.71" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="60.67" lengthAdjust="spacingAndGlyphs">ROADMAP</text>
+    <text x="347.38" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="29.19" lengthAdjust="spacingAndGlyphs">: 11 </text>
+    <text x="376.57" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="68.68" lengthAdjust="spacingAndGlyphs">INITIATIVES</text>
+    <text x="445.25" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="449.42" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="50.68" lengthAdjust="spacingAndGlyphs">ACROSS</text>
+    <text x="500.09" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="16.68" lengthAdjust="spacingAndGlyphs"> 4 </text>
+    <text x="516.77" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="74.68" lengthAdjust="spacingAndGlyphs">OBJECTIVES</text>
+    <text x="591.45" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="20.84" lengthAdjust="spacingAndGlyphs">; 3 </text>
+    <text x="612.3" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="16.66" lengthAdjust="spacingAndGlyphs">OF</text>
+    <text x="628.96" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="16.68" lengthAdjust="spacingAndGlyphs"> 3 </text>
+    <text x="645.64" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="30" lengthAdjust="spacingAndGlyphs">HIGH</text>
+    <text x="675.64" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="5" lengthAdjust="spacingAndGlyphs">-</text>
+    <text x="680.64" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="79.34" lengthAdjust="spacingAndGlyphs">CONFIDENCE</text>
+    <text x="759.97" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="764.14" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="36.67" lengthAdjust="spacingAndGlyphs">ITEMS</text>
+    <text x="800.81" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="804.97" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="24.67" lengthAdjust="spacingAndGlyphs">ARE</text>
+    <text x="829.65" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="833.82" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="12" lengthAdjust="spacingAndGlyphs">IN</text>
+    <text x="845.82" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="15" lengthAdjust="spacingAndGlyphs"> N</text>
+    <text x="860.82" y="497.41" xml:space="preserve" fill="#4C4F69" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="20.66" lengthAdjust="spacingAndGlyphs">OW</text>
   </g>
   <g id="polygon_6">
     <path d="M 52 106 L 58 106 L 58 168 L 52 168 Z" fill="#4F81BD" />

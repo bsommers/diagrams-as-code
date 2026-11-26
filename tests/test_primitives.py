@@ -123,7 +123,54 @@ def test_positioned_caption_stays_put_and_auto_layout_ignores_captions():
 
 def test_caption_is_serif_small_caps_on_request_and_edges_may_pass_it():
     cap = Caption("c", "Figure 2", small_caps=True)
-    assert cap.font == "serif" and cap.obstacle is False and cap.block.lines[0].runs[0].text == "FIGURE 2"
+    assert cap.font == "serif" and cap.obstacle is False
+    runs = cap.block.lines[0].runs
+    assert "".join(r.text for r in runs) == "FIGURE 2"
+
+
+def _small_caps_diagram(text="Figure 1: Small caps test"):
+    with Diagram("t", theme="paper") as d:
+        d.shape("A")
+        d.caption(text, small_caps=True)
+    return d
+
+
+def test_small_caps_runs_are_reduced_uppercase_and_capitals_keep_full_size():
+    runs = Caption("c", "Figure 2", small_caps=True).block.lines[0].runs
+    assert [(r.text, r.size) for r in runs] == [("F", 15.0), ("IGURE", 12.0), (" 2", 15.0)]
+
+
+def test_small_caps_is_narrower_than_full_caps_but_wider_than_nothing():
+    plain = Caption("c", "Figure caption", small_caps=False)
+    small = Caption("c", "Figure caption", small_caps=True)
+    upper = Caption("c", "FIGURE CAPTION")
+    assert 0 < small.bounds.width < upper.bounds.width
+    assert small.bounds.width != plain.bounds.width
+
+
+def test_small_caps_svg_has_sized_runs_and_no_lowercase_letters():
+    import re
+
+    svg = _small_caps_diagram().render_svg()
+    runs = re.findall(r'font-size="([\d.]+)"[^>]*>(F|IGURE|[^<]*SMALL[^<]*|[^<]*CAPS[^<]*)</text>', svg)
+    assert {float(sz) for sz, _ in runs} == {15.0, 12.0}
+    assert any(t == "IGURE" for _, t in runs)
+    assert not re.search(r">[^<]*(igure|mall|aps)[^<]*</text>", svg)
+
+
+def test_small_caps_renders_pdf_and_png_and_is_deterministic(tmp_path):
+    a, b = _small_caps_diagram(), _small_caps_diagram()
+    assert a.render_svg() == b.render_svg() == a.render_svg()
+    pdf = a.render_pdf()
+    assert pdf.startswith(b"%PDF") and pdf == b.render_pdf()
+    png = a.render_png(tmp_path / "c.png")
+    assert png.startswith(b"\x89PNG") and png == b.render_png(tmp_path / "d.png")
+
+
+def test_small_caps_wrapping_keeps_every_line_within_max_width():
+    cap = Caption("c", "Figure one is a long caption that must wrap across lines", small_caps=True, max_width=160)
+    assert len(cap.block.lines) > 1
+    assert all(ln.width <= 160.5 for ln in cap.block.lines)
 
 
 # -------------------------------------------------------------- PRIM-01 bracket

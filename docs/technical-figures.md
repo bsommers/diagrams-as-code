@@ -27,6 +27,8 @@ with Diagram("Control loop", theme="paper") as diag:
     diag.caption("**Figure 2:** Closed-loop control", small_caps=True)
 ```
 
+`small_caps=True` sets real small caps: lower-case letters become upper-case glyphs at 0.8 of the caption size, while capitals, numerals and punctuation keep full size. These are ordinary text runs in the same font, so SVG, PDF and PNG all draw them alike and the width used for centring and wrapping includes the smaller letters. (Before v0.21 the flag only upper-cased the text, so every letter was full height.)
+
 `paper` gives black hairlines on white, square corners and no shadows. Leave the canvas size off: it is fitted to the drawing, caption included. Add `pixel_snap=True` if 1 px lines must fall exactly on pixels in a PNG.
 
 ## 2. Decide how the figure is laid out

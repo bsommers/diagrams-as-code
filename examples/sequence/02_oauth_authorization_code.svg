@@ -225,7 +225,23 @@
     <text x="320.14" y="757.38" fill="#ECEFF4" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">16. session cookie, home page</text>
   </g>
   <g id="caption_84">
-    <text x="203.06" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 2:</text>
-    <text x="277.23" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="461.7" lengthAdjust="spacingAndGlyphs"> AUTHORIZATION CODE GRANT WITH A PROOF KEY (RFC 7636)</text>
+    <text x="242.81" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="9.16" lengthAdjust="spacingAndGlyphs">F</text>
+    <text x="251.98" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-weight="700" textLength="38" lengthAdjust="spacingAndGlyphs">IGURE</text>
+    <text x="289.98" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="17.5" lengthAdjust="spacingAndGlyphs"> 2:</text>
+    <text x="307.48" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="311.65" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="98" lengthAdjust="spacingAndGlyphs">AUTHORIZATION</text>
+    <text x="409.65" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="413.82" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="34.67" lengthAdjust="spacingAndGlyphs">CODE</text>
+    <text x="448.49" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="452.66" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="42" lengthAdjust="spacingAndGlyphs">GRANT</text>
+    <text x="494.66" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="498.82" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="30.66" lengthAdjust="spacingAndGlyphs">WITH</text>
+    <text x="529.48" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="533.65" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="8" lengthAdjust="spacingAndGlyphs">A</text>
+    <text x="541.65" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="545.82" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="42.67" lengthAdjust="spacingAndGlyphs">PROOF</text>
+    <text x="588.49" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="592.65" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="24.01" lengthAdjust="spacingAndGlyphs">KEY</text>
+    <text x="616.66" y="827.28" xml:space="preserve" fill="#ECEFF4" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="82.52" lengthAdjust="spacingAndGlyphs"> (RFC 7636)</text>
   </g>
 </svg>

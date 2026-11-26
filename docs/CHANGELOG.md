@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+- `small_caps=True` (`Text`, `Caption`, `TextStyle`) is now real small caps: lower-case letters are drawn as upper-case glyphs at 0.8 em of the text size, capitals, numerals and punctuation at full size, as separate sized runs, so SVG, PDF and PNG agree and measurement, centring and wrapping are exact. It only upper-cased before, so output changes wherever the flag is used. `examples/ai/12` now sets its caption in small caps ("Figure 1: ..."); its golden image needs regenerating.
+
 ### Added
 - **Moved** the composition-enforcement reference figure from `examples/technical/01` to `examples/ai/12` (technical figures now 10, numbered 02-11).
 - `examples/ai/12_composition_enforcement_architecture.py`: the endpoint-native composition enforcement figure (four dashed layer bands, formulas, cuboid, clipped polyhedron, policy decision function) as a hand-placed `paper` figure in the AI gallery (363 example scripts in all). No engine change.
