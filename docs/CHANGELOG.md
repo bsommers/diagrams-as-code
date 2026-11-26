@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+- `small_caps=True` (`Text`, `Caption`, `TextStyle`) is now real small caps: lower-case letters are drawn as upper-case glyphs at 0.8 em of the text size, capitals, numerals and punctuation at full size, as separate sized runs, so SVG, PDF and PNG agree and measurement, centring and wrapping are exact. It only upper-cased before, so output changes wherever the flag is used. `examples/ai/12` now sets its caption in small caps ("Figure 1: ..."); its golden image needs regenerating.
+
 ### Added
 - **Declarative JSON diagram specs** (`diagrams_as_code.spec`, capability `CAP-DIAG-SPEC`): describe a diagram as data (version 1: title, theme, layout, direction, caption, nodes with kind/icon/group/size/pin/metadata, edges with label/style/colour/routing/arrow ends, nested groups) and render it without writing or executing Python. A layered pipeline: `parse_spec` (JSON only; size, nesting-depth, duplicate-key and NaN checks), `validate_spec` (every problem at once, each with a JSON pointer; checks icons, themes and label math too) and `build_diagram` (public API only, so output is byte-identical to the equivalent script); `to_spec` exports a `Diagram` back and refuses what a spec cannot express. Untrusted-input caps: 1,000,000 characters, 12 nesting levels, 250 nodes, 500 edges, 100 groups, 8 group levels.
 - CLI `render-spec`, `lint-spec` and `validate-spec` (files, directories or `-` for stdin; same flags and `--json` contract as `render`/`lint`, plus `--name`). MCP tools `validate_spec`, `render_spec` and `lint_spec` (14 tools in all), taking the spec as an object, JSON text or a file under `--root`; layout runs in the existing sandbox child for its timeout and memory caps, since auto-layout time grows faster than linearly with edges. New stable error code `invalid_spec`, whose error object also carries `issues`.

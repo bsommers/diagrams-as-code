@@ -225,7 +225,24 @@
     <text x="491.58" y="650.63" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-style="italic" textLength="37.35" lengthAdjust="spacingAndGlyphs"> levels.</text>
   </g>
   <g id="caption_49">
-    <text x="237.04" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 8:</text>
-    <text x="311.22" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="441.74" lengthAdjust="spacingAndGlyphs"> WRITE PATH AND LEVELLED COMPACTION IN AN LSM TREE</text>
+    <text x="277.72" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="9.16" lengthAdjust="spacingAndGlyphs">F</text>
+    <text x="286.88" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-weight="700" textLength="38" lengthAdjust="spacingAndGlyphs">IGURE</text>
+    <text x="324.88" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="17.5" lengthAdjust="spacingAndGlyphs"> 8:</text>
+    <text x="342.39" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="18.33" lengthAdjust="spacingAndGlyphs"> W</text>
+    <text x="360.71" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="27.33" lengthAdjust="spacingAndGlyphs">RITE</text>
+    <text x="388.05" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="392.22" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="32" lengthAdjust="spacingAndGlyphs">PATH</text>
+    <text x="424.22" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="428.39" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="25.34" lengthAdjust="spacingAndGlyphs">AND</text>
+    <text x="453.72" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="457.89" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="60.7" lengthAdjust="spacingAndGlyphs">LEVELLED</text>
+    <text x="518.59" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="522.76" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="81.33" lengthAdjust="spacingAndGlyphs">COMPACTION</text>
+    <text x="604.1" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="608.26" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="12" lengthAdjust="spacingAndGlyphs">IN</text>
+    <text x="620.26" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="624.43" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="16.67" lengthAdjust="spacingAndGlyphs">AN</text>
+    <text x="641.1" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="39.18" lengthAdjust="spacingAndGlyphs"> LSM </text>
+    <text x="680.28" y="696.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="32" lengthAdjust="spacingAndGlyphs">TREE</text>
   </g>
 </svg>

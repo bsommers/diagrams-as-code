@@ -55,7 +55,27 @@
     <text x="60" y="271.63" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="start">bottoms aligned  |  right edges aligned</text>
   </g>
   <g id="caption_12">
-    <text x="69.99" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 9:</text>
-    <text x="144.17" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="475.84" lengthAdjust="spacingAndGlyphs"> ROWS AND COLUMNS SET OUT WITH ALIGN() AND DISTRIBUTE()</text>
+    <text x="115.5" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="9.16" lengthAdjust="spacingAndGlyphs">F</text>
+    <text x="124.66" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-weight="700" textLength="38" lengthAdjust="spacingAndGlyphs">IGURE</text>
+    <text x="162.66" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="17.5" lengthAdjust="spacingAndGlyphs"> 9:</text>
+    <text x="180.17" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="15" lengthAdjust="spacingAndGlyphs"> R</text>
+    <text x="195.17" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="28.66" lengthAdjust="spacingAndGlyphs">OWS</text>
+    <text x="223.83" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="228" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="25.34" lengthAdjust="spacingAndGlyphs">AND</text>
+    <text x="253.34" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="257.5" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="60.01" lengthAdjust="spacingAndGlyphs">COLUMNS</text>
+    <text x="317.51" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="321.68" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="23.34" lengthAdjust="spacingAndGlyphs">SET</text>
+    <text x="345.01" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="349.18" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="25.33" lengthAdjust="spacingAndGlyphs">OUT</text>
+    <text x="374.51" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="378.68" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="30.66" lengthAdjust="spacingAndGlyphs">WITH</text>
+    <text x="409.34" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="413.5" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="36.01" lengthAdjust="spacingAndGlyphs">ALIGN</text>
+    <text x="449.51" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="14.16" lengthAdjust="spacingAndGlyphs">() </text>
+    <text x="463.67" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="25.34" lengthAdjust="spacingAndGlyphs">AND</text>
+    <text x="489.01" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="493.18" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="71.34" lengthAdjust="spacingAndGlyphs">DISTRIBUTE</text>
+    <text x="564.51" y="317.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="9.99" lengthAdjust="spacingAndGlyphs">()</text>
   </g>
 </svg>

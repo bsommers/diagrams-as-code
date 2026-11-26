@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 793 739" width="793" height="739">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 791 739" width="791" height="739">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0066CC"/>
@@ -181,7 +181,32 @@
     <text x="84" y="590.16" fill="#111111" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" text-anchor="start">[all attempts timed out]</text>
   </g>
   <g id="caption_66">
-    <text x="21.65" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 1:</text>
-    <text x="95.83" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="672.62" lengthAdjust="spacingAndGlyphs"> A CACHE-ASIDE READ BEHIND A LOAD BALANCER, RETRIED WITH EXPONENTIAL BACKOFF</text>
+    <text x="88.17" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="9.16" lengthAdjust="spacingAndGlyphs">F</text>
+    <text x="97.33" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-weight="700" textLength="38" lengthAdjust="spacingAndGlyphs">IGURE</text>
+    <text x="135.33" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="17.5" lengthAdjust="spacingAndGlyphs"> 1:</text>
+    <text x="152.84" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="157" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="8" lengthAdjust="spacingAndGlyphs">A</text>
+    <text x="165.01" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="169.18" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="42.01" lengthAdjust="spacingAndGlyphs">CACHE</text>
+    <text x="211.18" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="5" lengthAdjust="spacingAndGlyphs">-</text>
+    <text x="216.18" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="36.01" lengthAdjust="spacingAndGlyphs">ASIDE</text>
+    <text x="252.19" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="256.36" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="33.34" lengthAdjust="spacingAndGlyphs">READ</text>
+    <text x="289.7" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="293.86" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="45.34" lengthAdjust="spacingAndGlyphs">BEHIND</text>
+    <text x="339.2" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="343.37" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="8" lengthAdjust="spacingAndGlyphs">A</text>
+    <text x="351.37" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="355.54" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="32.68" lengthAdjust="spacingAndGlyphs">LOAD</text>
+    <text x="388.22" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="392.39" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="64.69" lengthAdjust="spacingAndGlyphs">BALANCER</text>
+    <text x="457.08" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="8.33" lengthAdjust="spacingAndGlyphs">, </text>
+    <text x="465.41" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="52.67" lengthAdjust="spacingAndGlyphs">RETRIED</text>
+    <text x="518.08" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="522.25" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="30.66" lengthAdjust="spacingAndGlyphs">WITH</text>
+    <text x="552.9" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="557.07" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="84.02" lengthAdjust="spacingAndGlyphs">EXPONENTIAL</text>
+    <text x="641.09" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="645.26" y="694.78" xml:space="preserve" fill="#111111" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="56.67" lengthAdjust="spacingAndGlyphs">BACKOFF</text>
   </g>
 </svg>

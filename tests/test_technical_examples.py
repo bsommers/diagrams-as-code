@@ -87,7 +87,7 @@ def test_reference_figure_has_every_element_of_the_reference():
         "Local Agent Runtime", "Agentic Runtime & Local Orchestrator", "Dispatched AI Agents / Swarms",
         "Proposed Transition", "2-way", "Policy Decision Function", "Compute safe execution space",
         "Approved Execution / Side Effects", "Deterministic Truncation",
-        "FIGURE 1: Endpoint-Native Composition Enforcement Architecture for Agentic Trajectories",
+        "Figure 1: Endpoint-Native Composition Enforcement Architecture for Agentic Trajectories",
     ):
         assert wanted in flat, wanted
     kinds = [s.kind for s in diagram.shapes]
