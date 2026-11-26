@@ -112,7 +112,7 @@ What the linter does not count: shapes nested with `inside()`, captions and poin
 uv run python examples/technical/02_control_loop.py     # writes svg, png and a README
 ```
 
-**Pin it.** Each figure in `examples/technical/` has a golden image in `tests/golden/technical/`. The test suite renders the figure and compares the two, so an engine change that moves a line fails a test and shows up as a changed picture in review.
+**Pin it.** Each figure in `examples/technical/` has a golden image in `tests/golden/technical/`, as does `examples/ai/12_composition_enforcement_architecture.py` in `tests/golden/ai/`. The test suite renders the figure and compares the two, so an engine change that moves a line fails a test and shows up as a changed picture in review.
 
 ```bash
 uv run python tools/golden_images.py            # compare and print a table

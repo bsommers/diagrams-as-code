@@ -262,7 +262,7 @@
 - **Target Release:** `v0.12.0`
 - **Python API:** `diagrams_as_code.audit` (`audit_findings`, `audit_diagram`, `Finding`)
 - **CLI:** `diagrams-as-code lint PATH... [--ignore KIND[,KIND]] [--quiet]`
-- **Features:** Ten paper-style figures in `examples/technical/`, plus a reproduction of a reference figure with its slips corrected in `examples/ai/12`. `lint` lays each diagram out and reports every visual defect as `script: kind: detail`, naming the elements involved; exit code 1 if any are found. Golden-image regression: every technical figure is rendered at a fixed width with pinned fonts (`tests/fixtures/fonts`) and compared with `tests/golden/technical/*.png` within an anti-aliasing tolerance; `tools/golden_images.py --update` stores new pictures. Guides: `docs/technical-figures.md`, `docs/math-markup.md`.
+- **Features:** Ten paper-style figures in `examples/technical/`, plus a reproduction of a reference figure with its slips corrected in `examples/ai/12`. `lint` lays each diagram out and reports every visual defect as `script: kind: detail`, naming the elements involved; exit code 1 if any are found. Golden-image regression: every technical figure (and `examples/ai/12`) is rendered at a fixed width with pinned fonts (`tests/fixtures/fonts`) and compared with `tests/golden/technical/*.png` (and `tests/golden/ai/12_*.png`) within an anti-aliasing tolerance; `tools/golden_images.py --update` stores new pictures. Guides: `docs/technical-figures.md`, `docs/math-markup.md`.
 - **Verification:** `uv run pytest tests/test_technical_examples.py tests/test_golden_images.py tests/test_lint.py && uv run diagrams-as-code lint examples`
 
 ### 2.17a Plot Kit & Textbook Galleries
