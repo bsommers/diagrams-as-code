@@ -2745,6 +2745,7 @@ Full records, including description, theme and formats, are in `examples/index.j
 - examples/data_engineering/08_idempotent_backfill_timeline.py - Idempotent Backfill Timeline [plot]
 - examples/data_engineering/09_exactly_once_transactions.py - Exactly-Once Semantics with Transactions and Offsets
 - examples/data_engineering/10_auto_ingestion_to_bi.py - Auto-Laid-Out Ingestion to BI
+- examples/data_engineering/11_data_mesh_scd2.py - Data mesh and an SCD Type 2 dimension (schematic, illustrative data)
 - examples/database/01_entity_relationship_model.py - Online Store Entity-Relationship Model
 - examples/database/02_star_schema_warehouse.py - Retail Sales Star Schema Data Warehouse
 - examples/database/03_primary_replica_failover.py - PostgreSQL Primary/Replica Replication with Automatic Failover
@@ -2777,6 +2778,7 @@ Full records, including description, theme and formats, are in `examples/index.j
 - examples/devops/08_slo_error_budget_burn.py - SLO error budget and burn rate [plot]
 - examples/devops/09_incident_timeline.py - Incident timeline: checkout 5xx after a bad deploy
 - examples/devops/10_terraform_plan_apply_state.py - Terraform Plan and Apply: Desired State, Recorded State, Real Infrastructure
+- examples/devops/11_container_supply_chain_slsa.py - Container image supply chain: source to admission, with SLSA build levels
 - examples/differential_equations/01_slope_field.py - Slope field of y' = x - y [plot, math]
 - examples/differential_equations/02_exponential.py - Exponential growth and decay [plot, math]
 - examples/differential_equations/03_logistic.py - Logistic growth [plot, math]
@@ -2953,6 +2955,7 @@ Full records, including description, theme and formats, are in `examples/index.j
 - examples/semiconductor/08_cowos_s_package_stack.py - CoWoS-S 2.5D package stack (schematic cross-section, not to scale) [draft]
 - examples/semiconductor/09_chiplet_soc_floorplan.py - Chiplet SoC floorplan with UCIe links (schematic, not to scale)
 - examples/semiconductor/10_clock_tree_setup_hold.py - Clock tree skew and setup / hold timing (schematic, illustrative numbers) [draft, math]
+- examples/semiconductor/11_clock_domains_and_cdc.py - Clock tree, clock domains and a clock domain crossing (schematic, illustrative numbers) [draft, math]
 - examples/sequence/01_http_retry.py - HTTP request with retry [sequence, math]
 - examples/sequence/02_oauth_authorization_code.py - OAuth 2.0 authorization code flow with PKCE [sequence, math]
 - examples/sequence/03_mcp_tool_call.py - MCP tool call [sequence]

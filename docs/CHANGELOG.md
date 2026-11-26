@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 ### Added
+- Three new example figures (365 example scripts in all), all `paper` theme with computed values and no engine change: `examples/semiconductor/11_clock_domains_and_cdc.py` (PLL, dividers, synchronous and asynchronous clock domains, and the timing of a two-flop synchronizer crossing), `examples/devops/11_container_supply_chain_slsa.py` (source, hermetic build, SBOM, provenance, cosign signing, registry, admission policy and SLSA build levels) and `examples/data_engineering/11_data_mesh_scd2.py` (a data mesh with an SCD Type 2 `dim_customer` table showing `valid_from`, `valid_to` and `is_current`).
 - **Moved** the composition-enforcement reference figure from `examples/technical/01` to `examples/ai/12` (technical figures now 10, numbered 02-11).
 - `examples/ai/12_composition_enforcement_architecture.py`: the endpoint-native composition enforcement figure (four dashed layer bands, formulas, cuboid, clipped polyhedron, policy decision function) as a hand-placed `paper` figure in the AI gallery (363 example scripts in all). No engine change.
 
