@@ -15,6 +15,7 @@ Version 0.20.0. Requires Python 3.10+; install with `uv sync`. 362 example scrip
 - [api-reference.md](https://bsommers.github.io/diagrams-as-code/api-reference.md): Signature and docstring of every public name, generated from the code
 - [user-guide.md](https://bsommers.github.io/diagrams-as-code/user-guide.md): Task-oriented guide to writing and rendering diagrams
 - [how-to.md](https://bsommers.github.io/diagrams-as-code/how-to.md): Recipes for layout, routing, themes and output
+- [diagram-spec.md](https://bsommers.github.io/diagrams-as-code/diagram-spec.md): Declarative JSON diagram specs: describe a diagram as data, no Python
 - [math-markup.md](https://bsommers.github.io/diagrams-as-code/math-markup.md): The TeX-like math subset accepted between dollar signs in any label
 - [sequence-diagrams.md](https://bsommers.github.io/diagrams-as-code/sequence-diagrams.md): UML sequence diagrams: participants, messages, frames
 - [gantt-timelines.md](https://bsommers.github.io/diagrams-as-code/gantt-timelines.md): Gantt charts, critical path and timelines
@@ -29,6 +30,7 @@ Version 0.20.0. Requires Python 3.10+; install with `uv sync`. 362 example scrip
 
 - [examples/index.json](https://github.com/bsommers/diagrams-as-code/blob/master/examples/index.json): one record per example script (path, domain, title, description, theme, formats, kits used)
 - [docs/capabilities.json](https://bsommers.github.io/diagrams-as-code/capabilities.json): capabilities with their Python API and tests
+- [diagram-spec.schema.json](https://bsommers.github.io/diagrams-as-code/diagram-spec.schema.json): JSON Schema of the declarative diagram spec (`diagrams-as-code render-spec`, MCP `render_spec`)
 
 ## Source
 

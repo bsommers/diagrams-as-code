@@ -85,7 +85,9 @@ def run(job: dict[str, Any], limits: Limits = Limits()) -> dict[str, Any]:
 
     ``job["op"]`` is ``"render"`` or ``"lint"``; see :func:`_work`. Name the script
     by ``job["script"]`` (a path) or give its text as ``job["source"]``, which is
-    written to a file in the sandbox's scratch directory. Raises
+    written to a file in the sandbox's scratch directory. A declarative spec (a
+    validated dict) goes in ``job["spec"]`` instead: no user code runs, but its
+    auto-layout still gets the same time and memory limits. Raises
     :class:`SandboxError` on timeout, a signal or limit kill, or no result.
     """
     with tempfile.TemporaryDirectory(prefix="dac-sandbox-") as tmp:
@@ -94,6 +96,10 @@ def run(job: dict[str, Any], limits: Limits = Limits()) -> dict[str, Any]:
             script = Path(tmp) / "script.py"
             script.write_text(job.pop("source"), encoding="utf-8")
             job["script"] = str(script)
+        if "spec" in job:  # a declarative spec: data, but its layout can still be slow
+            spec_file = Path(tmp) / "spec.json"
+            spec_file.write_text(json.dumps(job.pop("spec")), encoding="utf-8")
+            job["spec_file"] = str(spec_file)
         hide = {tmp: "<sandbox>", os.path.realpath(tmp): "<sandbox>"}
         job = {**job, "result": str(Path(tmp) / "result.json"), "outdir": str(Path(tmp) / "out")}
         Path(job["outdir"]).mkdir()
@@ -150,7 +156,12 @@ def _work(job: dict[str, Any]) -> dict[str, Any]:
     from diagrams_as_code.audit import audit_findings
     from diagrams_as_code.cli import load_script
 
-    diag, stem = load_script(Path(job["script"]))
+    if "spec_file" in job:
+        from diagrams_as_code.spec import build_diagram, load_spec_file
+
+        diag, stem = build_diagram(load_spec_file(job["spec_file"])), "spec"
+    else:
+        diag, stem = load_script(Path(job["script"]))
     if job["op"] == "lint":
         ignore = set(job.get("ignore") or [])
         with warnings.catch_warnings(record=True) as caught:
@@ -175,8 +186,13 @@ def _main(argv: list[str]) -> int:
     try:
         out = _work(job)
     except BaseException as exc:  # includes SystemExit from a script
-        out = {"error": f"{type(exc).__name__}: {exc}", "code": "script_error",
-               "line": script_line(exc, job["script"])}
+        if "spec_file" in job:
+            bad_spec = getattr(exc, "code", None) == "invalid_spec"  # a SpecError
+            out = {"error": str(exc) if bad_spec else f"{type(exc).__name__}: {exc}",
+                   "code": "invalid_spec" if bad_spec else "internal_error"}
+        else:
+            out = {"error": f"{type(exc).__name__}: {exc}", "code": "script_error",
+                   "line": script_line(exc, job["script"])}
     Path(job["result"]).write_text(json.dumps(out), encoding="utf-8")
     return 0
 

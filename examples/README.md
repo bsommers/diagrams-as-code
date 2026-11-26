@@ -646,6 +646,16 @@ Gantt charts and timelines from `diagrams_as_code.gantt` (01-03, see [`docs/gant
 | 11 | [`11_pert_network.py`](project_management/11_pert_network.py) | A PERT / CPM activity network, with the critical path from the Gantt scheduler. | `pastel_light` |
 | 12 | [`12_icon_set_reference.py`](project_management/12_icon_set_reference.py) | Reference sheet of the 13 `project_management` icons, each at 56 px and at its native 24 px. | `pastel_light` |
 
+## 30. Declarative JSON Specs (`examples/specs/`)
+
+Diagrams written as JSON data instead of Python, rendered with `diagrams-as-code render-spec` (see [`docs/diagram-spec.md`](../docs/diagram-spec.md)). They are not scripts, so the counts above do not include them. 3 specs.
+
+| # | Spec & Output | Figure | Theme |
+|---|---|---|---|
+| 01 | [`01_web_request_path.json`](specs/01_web_request_path.json) | A web request through a CDN, load balancer and API to a cache and a database. | `paper` |
+| 02 | [`02_plant_to_cloud.json`](specs/02_plant_to_cloud.json) | A plant floor (with a nested production line) feeding a cloud platform; nested groups. | `iiot_light` |
+| 03 | [`03_release_gate.json`](specs/03_release_gate.json) | A release gate with a decision diamond and a curved retry loop, top to bottom. | `monochrome` |
+
 ## Executing the Gallery
 
 To regenerate all diagrams and documentation artifacts across all domains:
@@ -659,4 +669,5 @@ To run automated verification tests across the entire gallery:
 ```bash
 uv run pytest tests/test_domain_examples.py tests/test_sequence.py tests/test_gantt.py tests/test_primitive_examples.py tests/test_technical_examples.py tests/test_textbook_examples.py tests/test_clinical_engineering_examples.py tests/test_golden_images.py
 uv run diagrams-as-code lint examples
+uv run pytest tests/test_spec.py && uv run diagrams-as-code lint-spec examples/specs
 ```
