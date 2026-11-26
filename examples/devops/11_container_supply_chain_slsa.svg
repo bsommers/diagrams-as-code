@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1724 727" width="1724" height="727">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-2E7D4F" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D4F"/>
+    </marker>
+    <marker id="arrow-2E7D4F-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#2E7D4F"/>
+    </marker>
+    <marker id="arrow-B03060" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B03060"/>
+    </marker>
+    <marker id="arrow-B03060-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#B03060"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 371.8 172 L 424.6 172" fill="none" stroke="#000000" stroke-width="1.5" />
+  <path d="M 431.8 172 L 422.8 175.6 L 422.8 168.4 Z" fill="#000000" />
+  <path d="M 581.8 172 L 634.6 172" fill="none" stroke="#000000" stroke-width="1.5" />
+  <path d="M 641.8 172 L 632.8 175.6 L 632.8 168.4 Z" fill="#000000" />
+  <path d="M 791.8 172 L 844.6 172" fill="none" stroke="#000000" stroke-width="1.5" />
+  <path d="M 851.8 172 L 842.8 175.6 L 842.8 168.4 Z" fill="#000000" />
+  <path d="M 1001.8 172 L 1124.6 172" fill="none" stroke="#000000" stroke-width="1.5" />
+  <path d="M 1131.8 172 L 1122.8 175.6 L 1122.8 168.4 Z" fill="#000000" />
+  <path d="M 476.8 204 L 476.8 268 L 634.6 268" fill="none" stroke="#000000" stroke-width="1.5" />
+  <path d="M 641.8 268 L 632.8 271.6 L 632.8 264.4 Z" fill="#000000" />
+  <path d="M 536.8 204 L 536.8 358 L 634.6 358" fill="none" stroke="#000000" stroke-width="1.5" />
+  <path d="M 641.8 358 L 632.8 361.6 L 632.8 354.4 Z" fill="#000000" />
+  <path d="M 791.8 268 L 896.8 268 L 896.8 211.2" fill="none" stroke="#000000" stroke-width="1.5" />
+  <path d="M 896.8 204 L 900.4 213 L 893.2 213 Z" fill="#000000" />
+  <path d="M 791.8 358 L 956.8 358 L 956.8 211.2" fill="none" stroke="#000000" stroke-width="1.5" />
+  <path d="M 956.8 204 L 960.4 213 L 953.2 213 Z" fill="#000000" />
+  <path d="M 791.8 55 L 896.8 55 L 896.8 132.8" fill="none" stroke="#000000" stroke-width="1.5" stroke-dasharray="5,5" />
+  <path d="M 896.8 140 L 893.2 131 L 900.4 131 Z" fill="#000000" />
+  <path d="M 971.8 140 L 971.8 55 L 1124.6 55" fill="none" stroke="#000000" stroke-width="1.5" stroke-dasharray="5,5" />
+  <path d="M 1131.8 55 L 1122.8 58.6 L 1122.8 51.4 Z" fill="#000000" />
+  <path d="M 1206.8 204 L 1206.8 262.8" fill="none" stroke="#000000" stroke-width="1.5" />
+  <path d="M 1206.8 270 L 1203.2 261 L 1210.4 261 Z" fill="#000000" />
+  <path d="M 1206.8 366 L 1206.8 420.4" fill="none" stroke="#2E7D4F" stroke-width="2" />
+  <path d="M 1206.8 430 L 1202 418 L 1211.6 418 Z" fill="#2E7D4F" />
+  <path d="M 1301.8 318 L 1364.6 318" fill="none" stroke="#B03060" stroke-width="1.5" stroke-dasharray="5,5" />
+  <path d="M 1371.8 318 L 1362.8 321.6 L 1362.8 314.4 Z" fill="#B03060" />
+  <g class="badge">
+  <rect x="377.69" y="157.5" width="48.22" height="29" rx="9" fill="#FFFFFF" />
+  <text x="401.8" y="169.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="401.8" dy="0">commit</tspan> <tspan x="401.8" dy="12.5">sha</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="592.96" y="163" width="37.68" height="18" rx="9" fill="#FFFFFF" />
+  <text x="611.8" y="175.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">push</text>
+</g>
+  <g class="badge">
+  <rect x="800.46" y="163" width="42.68" height="18" rx="9" fill="#FFFFFF" />
+  <text x="821.8" y="175.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">digest</text>
+</g>
+  <g class="badge">
+  <rect x="1033.23" y="157.5" width="67.14" height="29" rx="9" fill="#FFFFFF" />
+  <text x="1066.8" y="169.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="1066.8" dy="0">signature +</tspan> <tspan x="1066.8" dy="12.5">attestations</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="803.52" y="46" width="81.58" height="18" rx="9" fill="#FFFFFF" />
+  <text x="844.3" y="58.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">short-lived cert</text>
+</g>
+  <g class="badge">
+  <rect x="944.63" y="88.5" width="54.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="971.8" y="100.94" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">log entry</text>
+</g>
+  <g class="badge">
+  <rect x="1173.38" y="228" width="66.85" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1206.8" y="240.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">pull + verify</text>
+</g>
+  <g class="badge">
+  <rect x="1188.24" y="389" width="37.12" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1206.8" y="401.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">pass</text>
+</g>
+  <g class="badge">
+  <rect x="1322.41" y="309" width="28.78" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1336.8" y="321.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">fail</text>
+</g>
+  <g id="shape_1">
+    <rect x="221.8" y="140" width="150" height="64" rx="0" fill="#DCEBFA" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="296.8" y="168.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1 Source</text>
+    <text x="296.8" y="183.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">git commit (signed)</text>
+  </g>
+  <g id="shape_2">
+    <rect x="431.8" y="140" width="150" height="64" rx="0" fill="#DCEBFA" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="506.8" y="161.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2 Build</text>
+    <text x="506.8" y="176.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">hermetic,</text>
+    <text x="506.8" y="190.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">ephemeral builder</text>
+  </g>
+  <g id="shape_3">
+    <rect x="641.8" y="140" width="150" height="64" rx="0" fill="#FFFFFF" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="716.8" y="168.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Image</text>
+    <text x="716.8" y="183.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">sha256 digest</text>
+  </g>
+  <g id="shape_4">
+    <rect x="851.8" y="140" width="150" height="64" rx="0" fill="#FBEFCB" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="926.8" y="168.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">4 Sign + attest</text>
+    <text x="926.8" y="183.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">cosign keyless</text>
+  </g>
+  <g id="shape_5">
+    <rect x="1131.8" y="140" width="150" height="64" rx="0" fill="#E2F0E0" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="1206.8" y="161.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">5 Registry</text>
+    <text x="1206.8" y="176.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">image + signature</text>
+    <text x="1206.8" y="190.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">+ attestations</text>
+  </g>
+  <g id="shape_6">
+    <rect x="641.8" y="240" width="150" height="56" rx="0" fill="#FBEFCB" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="716.8" y="264.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">3a SBOM</text>
+    <text x="716.8" y="279.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">SPDX / CycloneDX</text>
+  </g>
+  <g id="shape_7">
+    <rect x="641.8" y="330" width="150" height="56" rx="0" fill="#FBEFCB" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="716.8" y="354.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">3b Provenance</text>
+    <text x="716.8" y="369.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">in-toto, SLSA predicate</text>
+  </g>
+  <g id="shape_8">
+    <rect x="641.8" y="30" width="150" height="50" rx="0" fill="#FFFFFF" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="716.8" y="51.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="716.8" dy="0">Identity</tspan> <tspan x="716.8" dy="14.4">OIDC -&gt; Fulcio cert</tspan></text>
+  </g>
+  <g id="shape_9">
+    <rect x="1131.8" y="30" width="150" height="50" rx="0" fill="#E2F0E0" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="1206.8" y="51.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="1206.8" dy="0">Transparency log</tspan> <tspan x="1206.8" dy="14.4">Rekor</tspan></text>
+  </g>
+  <g id="shape_10">
+    <rect x="1111.8" y="270" width="190" height="96" rx="0" fill="#E9DDF3" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="1206.8" y="300.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">6 Admission policy</text>
+    <text x="1206.8" y="314.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">verify signature, provenance</text>
+    <text x="1206.8" y="329.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">&gt;= L3, SBOM present,</text>
+    <text x="1206.8" y="343.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">no critical CVE</text>
+  </g>
+  <g id="shape_11">
+    <rect x="1131.8" y="430" width="150" height="56" rx="0" fill="#E2F0E0" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="1206.8" y="454.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">7 Deploy</text>
+    <text x="1206.8" y="469.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">run by digest only</text>
+  </g>
+  <g id="shape_12">
+    <rect x="1371.8" y="290" width="130" height="56" rx="0" fill="#F5C2C2" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="1436.8" y="314.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="1436.8" dy="0">Rejected</tspan> <tspan x="1436.8" dy="14.4">Pod not created</tspan></text>
+  </g>
+  <g id="text_13">
+    <text x="221.8" y="524.47" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" text-anchor="start">SLSA build levels: what each adds, and the stage that supplies it</text>
+  </g>
+  <g id="shape_14">
+    <rect x="221.8" y="550" width="290" height="100" rx="0" fill="#EAF2FB" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="366.8" y="582.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">L1  provenance exists</text>
+    <text x="366.8" y="596.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Provenance says who built what from which</text>
+    <text x="366.8" y="611.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">source (stage 3b). Unsigned, so it helps</text>
+    <text x="366.8" y="625.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">visibility, not trust.</text>
+  </g>
+  <g id="shape_15">
+    <rect x="531.8" y="550" width="290" height="100" rx="0" fill="#D2E3F7" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="676.8" y="582.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">L2  signed, hosted build</text>
+    <text x="676.8" y="596.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">A hosted platform signs the provenance</text>
+    <text x="676.8" y="611.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">(stage 4) and the signature is logged. Edits</text>
+    <text x="676.8" y="625.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">after the build are detectable.</text>
+  </g>
+  <g id="shape_16">
+    <rect x="841.8" y="550" width="290" height="100" rx="0" fill="#B9D3F1" stroke="#1F2F57" stroke-width="1.3" />
+    <text x="986.8" y="582.53" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">L3  hardened build</text>
+    <text x="986.8" y="596.93" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Isolated, ephemeral builder; signing keys not</text>
+    <text x="986.8" y="611.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">reachable by build steps (stage 2). Provenance</text>
+    <text x="986.8" y="625.73" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">cannot be forged. Admission requires L3 (6).</text>
+  </g>
+  <g id="caption_17">
+    <text x="60" y="692.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="82.51" lengthAdjust="spacingAndGlyphs">FIGURE 11:</text>
+    <text x="142.51" y="692.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="1521.09" lengthAdjust="spacingAndGlyphs"> A CONTAINER IMAGE SUPPLY CHAIN. EACH STAGE ADDS EVIDENCE (SBOM, PROVENANCE, SIGNATURE) THAT THE ADMISSION POLICY CHECKS BEFORE THE IMAGE MAY RUN. TOOL NAMES ARE EXAMPLES.</text>
+  </g>
+</svg>

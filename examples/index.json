@@ -2596,6 +2596,24 @@
    "uses_math": false
   },
   {
+   "path": "examples/data_engineering/11_data_mesh_scd2.py",
+   "domain": "data_engineering",
+   "number": 11,
+   "title": "Data mesh and an SCD Type 2 dimension (schematic, illustrative data)",
+   "description": "A data mesh, and the slowly changing dimension (SCD Type 2) that one domain publishes (DATA ENGINEERING domain).",
+   "theme": "paper",
+   "formats": [
+    "svg",
+    "bom"
+   ],
+   "svg": "examples/data_engineering/11_data_mesh_scd2.svg",
+   "uses_plot": false,
+   "uses_draft": false,
+   "uses_sequence": false,
+   "uses_gantt": false,
+   "uses_math": false
+  },
+  {
    "path": "examples/database/01_entity_relationship_model.py",
    "domain": "database",
    "number": 1,
@@ -3165,6 +3183,24 @@
     "bom"
    ],
    "svg": "examples/devops/10_terraform_plan_apply_state.svg",
+   "uses_plot": false,
+   "uses_draft": false,
+   "uses_sequence": false,
+   "uses_gantt": false,
+   "uses_math": false
+  },
+  {
+   "path": "examples/devops/11_container_supply_chain_slsa.py",
+   "domain": "devops",
+   "number": 11,
+   "title": "Container image supply chain: source to admission, with SLSA build levels",
+   "description": "A container image software supply chain with SBOM, signing, provenance and admission control (DEVOPS domain).",
+   "theme": "paper",
+   "formats": [
+    "svg",
+    "bom"
+   ],
+   "svg": "examples/devops/11_container_supply_chain_slsa.svg",
    "uses_plot": false,
    "uses_draft": false,
    "uses_sequence": false,
@@ -6333,6 +6369,24 @@
     "bom"
    ],
    "svg": "examples/semiconductor/10_clock_tree_setup_hold.svg",
+   "uses_plot": false,
+   "uses_draft": true,
+   "uses_sequence": false,
+   "uses_gantt": false,
+   "uses_math": true
+  },
+  {
+   "path": "examples/semiconductor/11_clock_domains_and_cdc.py",
+   "domain": "semiconductor",
+   "number": 11,
+   "title": "Clock tree, clock domains and a clock domain crossing (schematic, illustrative numbers)",
+   "description": "A clock tree from PLL to clock domains, with the timing of one clock domain crossing (SEMICONDUCTOR domain).",
+   "theme": "paper",
+   "formats": [
+    "svg",
+    "bom"
+   ],
+   "svg": "examples/semiconductor/11_clock_domains_and_cdc.svg",
    "uses_plot": false,
    "uses_draft": true,
    "uses_sequence": false,
