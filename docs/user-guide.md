@@ -253,7 +253,7 @@ Select with `Diagram(..., theme="nord")`, override single colours with `theme_ov
 
 ## Icons
 
-Seventy-three built-in 24×24 vector icons across nine domains: `ai`, `business_process`, `cloud`, `computer`, `cybersecurity`, `datacenter`, `iiot`, `network_engineering`, `project_management`.
+Ninety-two built-in 24×24 vector icons across ten domains: `ai`, `business_process`, `cloud`, `computer`, `cybersecurity`, `datacenter`, `iiot`, `network_engineering`, `org`, `project_management`.
 
 ```bash
 uv run diagrams-as-code icons                    # all icons: name, domain, description
