@@ -12,7 +12,7 @@ This directory contains 362 example scripts: 144 production-grade architecture, 
 - **Diagrams per Primary Domain:** 11 (10 manually placed + 1 auto-layout; `ai` has a twelfth, a hand-placed technical figure); the ten newer domain galleries have 10 each, `sequence` 3 and `project_management` 12
 - **Themes Available:** 14 (`iiot_dark_gold`, `iiot_light`, `blueprint`, `cyber_slate`, `nord`, `emerald`, `crimson`, `monochrome`, `solarized_light`, `pastel_light`, `dracula`, `synthwave`, `high_contrast`, `paper`); the primitives, technical, textbook, medical, engineering and CAD figures, and most of the newer galleries, use `paper`
 - **Theme Variety per Domain:** at least 3 distinct varieties per primary domain
-- **Built-in Domain Vector Icons:** 73 custom open-source SVG vector icons
+- **Built-in Domain Vector Icons:** 92 custom open-source SVG vector icons
 - **Zero External Dependencies:** 100% Python standard library core engine execution
 - **Auto-Layout Examples:** each domain's `11_auto_*.py` uses `Diagram(layout="auto")` — no `.at()` / `.right_of()` calls; the engine derives every position from the edge graph
 

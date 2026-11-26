@@ -52,7 +52,7 @@
 +---------------------------------------+ +-----------------------------------------+
 |            SVGRenderer                | |             BOMGenerator                |
 |  - Theme Palette Injection (14)       | |  - Component Inventory Assembly         |
-|  - Standalone Vector Icons (73)       | |  - Metadata Attribute Extraction        |
+|  - Standalone Vector Icons (92)       | |  - Metadata Attribute Extraction        |
 |  - Dynamic SVG Defs & Shadow Filters  | |  - Protocol & Connection Mapping        |
 |  - Multi-line <tspan> Anti-Spill Wrap | |  - Markdown Table & JSON Serialization  |
 |  - Interactive Pan/Zoom & Minimap HUD | +-----------------------------------------+
@@ -87,7 +87,7 @@
 
 ### 2.3 Vector Shape & Icon Library (`diagrams_as_code.shapes`)
 - Pure SVG path emitters for boxes (with customizable corner radii), database cylinders (multi-tiered storage drums), server racks (individual blade unit partitions), decision diamonds, and clouds.
-- Built-in library of 73 handcrafted 24x24 open-source vector icons spanning 9 domains (`cloud`, `ai`, `computer`, `datacenter`, `business_process`, `cybersecurity`, `network_engineering`, `iiot`, `project_management`).
+- Built-in library of 92 handcrafted 24x24 open-source vector icons spanning 10 domains (`cloud`, `ai`, `computer`, `datacenter`, `business_process`, `cybersecurity`, `network_engineering`, `iiot`, `project_management`, `org`).
 - Extensible custom icon loading via SVG files or entire directories.
 
 ### 2.4 Hierarchical Grouping (`diagrams_as_code.groups`)
