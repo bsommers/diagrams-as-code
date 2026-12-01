@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "project_name": "Diagrams as Code - Directed IIoT Engine",
   "repository": "ai/diagrams-as-code",
   "last_updated": "2026-11-23T00:00:00Z",
@@ -423,7 +423,7 @@
       "name": "Declarative JSON Diagram Spec",
       "category": "Declarative Diagram Specs",
       "status": "OPERATIONAL",
-      "target_release": "Unreleased",
+      "target_release": "v0.21.0",
       "python_api": "diagrams_as_code.spec.load_diagram",
       "classes": [
         "SpecError",
