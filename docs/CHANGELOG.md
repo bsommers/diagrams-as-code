@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [v0.21.0] - 2026-11-30
+
 ### Changed
 - `small_caps=True` (`Text`, `Caption`, `TextStyle`) is now real small caps: lower-case letters are drawn as upper-case glyphs at 0.8 em of the text size, capitals, numerals and punctuation at full size, as separate sized runs, so SVG, PDF and PNG agree and measurement, centring and wrapping are exact. It only upper-cased before, so output changes wherever the flag is used. `examples/ai/12` now sets its caption in small caps ("Figure 1: ..."); its golden image needs regenerating.
 
