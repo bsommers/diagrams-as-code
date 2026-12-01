@@ -117,8 +117,30 @@
     <text x="90" y="544.13" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" text-anchor="start">Dimensions in mm. Frames read: symbol, tolerance zone, datum.</text>
   </g>
   <g id="caption_51">
-    <text x="36.65" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="74.17" lengthAdjust="spacingAndGlyphs">FIGURE 2:</text>
-    <text x="110.83" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="632.52" lengthAdjust="spacingAndGlyphs"> STEPPED SHAFT WITH TWO FEATURE-CONTROL FRAMES REFERENCED TO DATUM A</text>
+    <text x="97.99" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="9.16" lengthAdjust="spacingAndGlyphs">F</text>
+    <text x="107.15" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" font-weight="700" textLength="38" lengthAdjust="spacingAndGlyphs">IGURE</text>
+    <text x="145.16" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="17.5" lengthAdjust="spacingAndGlyphs"> 2:</text>
+    <text x="162.66" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="14.17" lengthAdjust="spacingAndGlyphs"> S</text>
+    <text x="176.83" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="48.01" lengthAdjust="spacingAndGlyphs">TEPPED</text>
+    <text x="224.84" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="229.01" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="39.33" lengthAdjust="spacingAndGlyphs">SHAFT</text>
+    <text x="268.35" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="272.51" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="30.66" lengthAdjust="spacingAndGlyphs">WITH</text>
+    <text x="303.17" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="307.34" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="27.99" lengthAdjust="spacingAndGlyphs">TWO</text>
+    <text x="335.33" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="339.49" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="56" lengthAdjust="spacingAndGlyphs">FEATURE</text>
+    <text x="395.5" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="5" lengthAdjust="spacingAndGlyphs">-</text>
+    <text x="400.49" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="58.67" lengthAdjust="spacingAndGlyphs">CONTROL</text>
+    <text x="459.16" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="463.33" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="50" lengthAdjust="spacingAndGlyphs">FRAMES</text>
+    <text x="513.33" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="517.5" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="82.68" lengthAdjust="spacingAndGlyphs">REFERENCED</text>
+    <text x="600.18" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="604.35" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="16.66" lengthAdjust="spacingAndGlyphs">TO</text>
+    <text x="621.01" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="4.17" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="625.18" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="12" textLength="42.66" lengthAdjust="spacingAndGlyphs">DATUM</text>
+    <text x="667.84" y="590.03" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="14.17" lengthAdjust="spacingAndGlyphs"> A</text>
   </g>
   <g id="polygon_29">
     <path d="M 615 324 L 607 338 L 623 338 Z" fill="#1F2F57" stroke="#1F2F57" stroke-width="1" stroke-linejoin="round" />

@@ -39,9 +39,9 @@ Python 3.10 to 3.13 are exercised in CI. Docker is optional: `./docker-build-n-r
 |---|---|
 | `src/diagrams_as_code/` | The engine: geometry, elements, shapes, groups, constraints, router, theme, layout/, text/, renderer_svg, rasterize, pdf, audit, bom, plot, draft, sequence, gantt, output, cli, sandbox, mcp |
 | `src/iiot_diagrams/` | Backward-compatibility facade that re-exports the engine |
-| `examples/` | Runnable diagram scripts (362) with their rendered SVG, PNG and BOM beside each, which must not drift. Thirteen domain directories (ai, business_process, cloud, computer, computer_science, cybersecurity, database, datacenter, enterprise_architecture, iiot, manufacturing, mind_map, network_engineering), plus primitives, technical, the textbook galleries (calculus_math, differential_equations, physics, finance, logic) medical, engineering and cad, and the newer galleries (agentic_dev, semiconductor, chemistry, data_engineering, ml_models, devops, biology, chemical_engineering, org, electronics, sequence, project_management) |
+| `examples/` | Runnable diagram scripts (368) with their rendered SVG, PNG and BOM beside each, which must not drift. Thirteen domain directories (ai, business_process, cloud, computer, computer_science, cybersecurity, database, datacenter, enterprise_architecture, iiot, manufacturing, mind_map, network_engineering), plus primitives, technical, the textbook galleries (calculus_math, differential_equations, physics, finance, logic) medical, engineering and cad, and the newer galleries (agentic_dev, semiconductor, chemistry, data_engineering, ml_models, devops, biology, chemical_engineering, org, electronics, sequence, project_management) |
 | `icons/` | Source SVG icons, `icons.yaml` and `icons.csv` catalogs |
-| `tools/` | `generate_icons.py`, `eval_bezier.py`, `audit_gallery.py` (visual defect ratchet), `golden_images.py` (golden pictures of the technical figures), `generate_text_data.py` |
+| `tools/` | `generate_icons.py`, `eval_bezier.py`, `audit_gallery.py` (visual defect ratchet), `golden_images.py` (golden pictures of the technical figures and ai/12), `generate_text_data.py` |
 | `tests/` | pytest suite, including module-boundary and repo-hygiene checks |
 | `docs/` | Living documentation; `docs/plans`, `docs/reviews` and `docs/superpowers` are historical working notes |
 | `.planning/`, `.issues/` | Agent and planning notes, and `.planning/archive/legacy/` (archived prototypes; do not build on them); ignored by CI triggers |
@@ -66,7 +66,7 @@ uv run python tools/build_site.py --check       # GitHub Pages data and gallery 
 uv run python tools/build_agent_docs.py --check # llms.txt, API reference and examples index match the code (omit --check to refresh)
 uv run python tools/audit_gallery.py --check    # visual defect counts have not risen
 uv run diagrams-as-code lint examples           # the same checks, each finding named
-uv run python tools/golden_images.py --check   # technical figures match their golden images
+uv run python tools/golden_images.py --check   # technical figures and ai/12 match their golden images
 git diff --exit-code -- examples/ icons/ README.md docs/   # must produce no diff
 ```
 

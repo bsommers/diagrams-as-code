@@ -52,7 +52,7 @@
 +---------------------------------------+ +-----------------------------------------+
 |            SVGRenderer                | |             BOMGenerator                |
 |  - Theme Palette Injection (14)       | |  - Component Inventory Assembly         |
-|  - Standalone Vector Icons (73)       | |  - Metadata Attribute Extraction        |
+|  - Standalone Vector Icons (92)       | |  - Metadata Attribute Extraction        |
 |  - Dynamic SVG Defs & Shadow Filters  | |  - Protocol & Connection Mapping        |
 |  - Multi-line <tspan> Anti-Spill Wrap | |  - Markdown Table & JSON Serialization  |
 |  - Interactive Pan/Zoom & Minimap HUD | +-----------------------------------------+
@@ -87,7 +87,7 @@
 
 ### 2.3 Vector Shape & Icon Library (`diagrams_as_code.shapes`)
 - Pure SVG path emitters for boxes (with customizable corner radii), database cylinders (multi-tiered storage drums), server racks (individual blade unit partitions), decision diamonds, and clouds.
-- Built-in library of 73 handcrafted 24x24 open-source vector icons spanning 9 domains (`cloud`, `ai`, `computer`, `datacenter`, `business_process`, `cybersecurity`, `network_engineering`, `iiot`, `project_management`).
+- Built-in library of 92 handcrafted 24x24 open-source vector icons spanning 10 domains (`cloud`, `ai`, `computer`, `datacenter`, `business_process`, `cybersecurity`, `network_engineering`, `iiot`, `project_management`, `org`).
 - Extensible custom icon loading via SVG files or entire directories.
 
 ### 2.4 Hierarchical Grouping (`diagrams_as_code.groups`)
@@ -298,7 +298,7 @@ examples/
 ├── technical/                      # 11 complete paper-style figures
 ├── calculus_math/ differential_equations/ physics/ finance/ logic/   # 50 textbook figures (10 each, Plot-based)
 ├── medical/ engineering/ cad/      # 30 Draft/Plot figures (10 each)
-├── agentic_dev/ data_engineering/ ml_models/ devops/   # 10 figures each (agent patterns, pipelines, models, delivery)
+├── agentic_dev/ data_engineering/ ml_models/ devops/   # 10 figures each, agentic_dev 13 (agent patterns, pipelines, models, delivery)
 ├── semiconductor/ chemistry/ biology/ chemical_engineering/ electronics/   # 10 figures each (Draft/Plot, paper theme)
 ├── org/                            # 10 organisation figures (paper theme)
 ├── sequence/                       # 3 SequenceDiagram figures
@@ -306,7 +306,7 @@ examples/
 └── 01_*.py ... 04_*.py             # 4 top-level reference scripts
 ```
 
-In total 362 example scripts in 35 directories: 144 domain diagrams, 100 in the ten newer domain galleries, 3 sequence diagrams, 12 project-management figures, 4 top-level scripts, 9 primitives, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures.
+In total 368 example scripts in 35 directories: 144 domain diagrams, 106 in the ten newer domain galleries, 3 sequence diagrams, 12 project-management figures, 4 top-level scripts, 9 primitives, 10 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures.
 
 ---
 

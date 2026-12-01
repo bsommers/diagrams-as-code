@@ -207,8 +207,8 @@ def diagram() -> Diagram:
         policy.anchor("right", 0.95) >> diag.edge(width=2.2, corner_radius=0) >> truncation
 
         diag.caption(
-            "FIGURE 1: Endpoint-Native Composition Enforcement Architecture for Agentic Trajectories",
-            size=22, gap=18,
+            "Figure 1: Endpoint-Native Composition Enforcement Architecture for Agentic Trajectories",
+            size=22, gap=18, small_caps=True,
         )
     return diag
 

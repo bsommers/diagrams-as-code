@@ -309,8 +309,40 @@ def _measure_span(span: _Span, style: TextStyle) -> list[Run]:
         return [MathRun(_math.typeset(span.text, style.size))]
     bold = style.bold or span.bold
     italic = style.italic != span.italic if span.italic else style.italic
-    text = span.text.upper() if style.small_caps else span.text
+    if style.small_caps:
+        return _small_caps_runs(span.text, style.size, bold, italic)
+    text = span.text
     return [TextRun(text, _metrics.text_width(text, style.size, bold), style.size, bold, italic)]
+
+
+#: Size of a small-caps letter relative to a full capital.
+SMALL_CAPS_SCALE = 0.8
+
+
+def _small_caps_runs(text: str, size: float, bold: bool, italic: bool) -> list[Run]:
+    """Split ``text`` into full-size runs (capitals, digits, punctuation) and reduced upper-case runs.
+
+    Lower-case letters become upper-case glyphs at ``SMALL_CAPS_SCALE`` of the
+    size. Both are ordinary text runs in a standard font, so every output
+    (SVG, PDF, PNG) draws and measures them the same way.
+    """
+    out: list[Run] = []
+    for is_small, chunk in _small_caps_chunks(text):
+        shown = chunk.upper() if is_small else chunk
+        run_size = size * SMALL_CAPS_SCALE if is_small else size
+        out.append(TextRun(shown, _metrics.text_width(shown, run_size, bold), run_size, bold, italic))
+    return out
+
+
+def _small_caps_chunks(text: str) -> list[tuple[bool, str]]:
+    chunks: list[tuple[bool, str]] = []
+    for ch in text:
+        small = ch.islower() and ch.upper() != ch and len(ch.upper()) == 1
+        if chunks and chunks[-1][0] == small:
+            chunks[-1] = (small, chunks[-1][1] + ch)
+        else:
+            chunks.append((small, ch))
+    return chunks
 
 
 def _split_words(runs: Sequence[Run]) -> list[Run]:

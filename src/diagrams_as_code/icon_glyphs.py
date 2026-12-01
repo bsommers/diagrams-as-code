@@ -702,6 +702,177 @@ def _timebox(color: str, stroke_width: float) -> str:
     )
 
 
+def _team(color: str, stroke_width: float) -> str:
+    return (
+        f'  <circle cx="12" cy="8" r="3" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <path d="M 6.5 20 C 6.5 15.5 9 13.5 12 13.5 C 15 13.5 17.5 15.5 17.5 20" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <circle cx="4.5" cy="10" r="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <path d="M 2 19 C 2 16 3 14.5 4.8 14" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <circle cx="19.5" cy="10" r="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <path d="M 22 19 C 22 16 21 14.5 19.2 14" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def _department(color: str, stroke_width: float) -> str:
+    return (
+        f'  <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <line x1="3" y1="9" x2="21" y2="9" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <circle cx="7.5" cy="15" r="1.5" fill="{color}"/>\n'
+        f'  <circle cx="12" cy="15" r="1.5" fill="{color}"/>\n'
+        f'  <circle cx="16.5" cy="15" r="1.5" fill="{color}"/>'
+    )
+
+
+def _org_chart(color: str, stroke_width: float) -> str:
+    return (
+        f'  <rect x="9" y="3" width="6" height="5" rx="1" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <rect x="3" y="16" width="7" height="5" rx="1" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <rect x="14" y="16" width="7" height="5" rx="1" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <path d="M 12 8 V 12 M 6.5 16 V 12 H 17.5 V 16" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def _manager(color: str, stroke_width: float) -> str:
+    return (
+        f'  <circle cx="12" cy="7" r="3.5" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <path d="M 4.5 21 C 4.5 15.5 8 13 12 13 C 16 13 19.5 15.5 19.5 21" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <path d="M 12 13 L 10.5 15 L 12 20 L 13.5 15 Z" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def _reporting_line(color: str, stroke_width: float) -> str:
+    return (
+        f'  <circle cx="5" cy="5" r="2.5" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <circle cx="19.5" cy="19" r="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <path d="M 5 7.5 V 19 H 17.5" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <path d="M 15 17 L 17.5 19 L 15 21" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def _role(color: str, stroke_width: float) -> str:
+    return (
+        f'  <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <circle cx="9" cy="10.5" r="2.2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <path d="M 5.5 17 C 5.5 14.5 7 13.5 9 13.5 C 11 13.5 12.5 14.5 12.5 17" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <line x1="15" y1="10" x2="18.5" y2="10" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <line x1="15" y1="14" x2="18.5" y2="14" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>'
+    )
+
+
+def _headcount(color: str, stroke_width: float) -> str:
+    return (
+        f'  <circle cx="9" cy="8" r="3" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <path d="M 3 20 C 3 15.5 5.5 13.5 9 13.5 C 12.5 13.5 15 15.5 15 20" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <line x1="19" y1="3.5" x2="19" y2="9.5" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <line x1="16" y1="6.5" x2="22" y2="6.5" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>'
+    )
+
+
+def _committee(color: str, stroke_width: float) -> str:
+    return (
+        f'  <circle cx="6" cy="8.5" r="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <circle cx="12" cy="8.5" r="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <circle cx="18" cy="8.5" r="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <rect x="3" y="14" width="18" height="5" rx="2.5" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>'
+    )
+
+
+def _approval(color: str, stroke_width: float) -> str:
+    return (
+        f'  <circle cx="12" cy="10" r="6.5" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <path d="M 9 10 L 11 12 L 15 8" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <path d="M 8.5 15.5 L 7 21 L 12 19 L 17 21 L 15.5 15.5" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def _handoff(color: str, stroke_width: float) -> str:
+    return (
+        f'  <path d="M 3 9 H 20 M 16 5 L 20 9 L 16 13" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <path d="M 21 16 H 4 M 8 12 L 4 16 L 8 20" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def _raci(color: str, stroke_width: float) -> str:
+    return (
+        f'  <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <line x1="9" y1="3" x2="9" y2="21" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <line x1="15" y1="3" x2="15" y2="21" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <line x1="3" y1="9" x2="21" y2="9" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <line x1="3" y1="15" x2="21" y2="15" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <circle cx="6" cy="6" r="1.3" fill="{color}"/>\n'
+        f'  <circle cx="18" cy="6" r="1.3" fill="{color}"/>\n'
+        f'  <circle cx="12" cy="12" r="1.3" fill="{color}"/>\n'
+        f'  <circle cx="12" cy="18" r="1.3" fill="{color}"/>\n'
+        f'  <circle cx="6" cy="18" r="1.3" fill="{color}"/>'
+    )
+
+
+def _policy(color: str, stroke_width: float) -> str:
+    return (
+        f'  <rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <line x1="9" y1="3" x2="9" y2="21" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <line x1="12.5" y1="8" x2="16" y2="8" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <line x1="12.5" y1="12" x2="16" y2="12" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>'
+    )
+
+
+def _inspection(color: str, stroke_width: float) -> str:
+    return (
+        f'  <circle cx="10" cy="10" r="6" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <line x1="14.5" y1="14.5" x2="20" y2="20" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <path d="M 7.5 10 L 9.5 12 L 13 8" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def _budget(color: str, stroke_width: float) -> str:
+    return (
+        f'  <circle cx="12" cy="12" r="9" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <line x1="12" y1="12" x2="12" y2="3" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <line x1="12" y1="12" x2="19.8" y2="16.5" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>'
+    )
+
+
+def _objective(color: str, stroke_width: float) -> str:
+    return (
+        f'  <circle cx="12" cy="12" r="9" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <circle cx="12" cy="12" r="5" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <circle cx="12" cy="12" r="1.5" fill="{color}"/>\n'
+        f'  <line x1="12" y1="12" x2="20" y2="4" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round"/>\n'
+        f'  <path d="M 16.5 3.5 H 20.5 V 7.5" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def _onboarding(color: str, stroke_width: float) -> str:
+    return (
+        f'  <path d="M 13 3 H 19 A 2 2 0 0 1 21 5 V 19 A 2 2 0 0 1 19 21 H 13" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <path d="M 2.5 12 H 15" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <path d="M 11 8 L 15 12 L 11 16" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def _vendor(color: str, stroke_width: float) -> str:
+    return (
+        f'  <rect x="2" y="6" width="12" height="10" rx="1.5" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <path d="M 14 9 H 18 L 21.5 12.5 V 16 H 14" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <circle cx="7" cy="18" r="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>\n'
+        f'  <circle cx="17.5" cy="18" r="2" fill="none" stroke="{color}" stroke-width="{stroke_width}"/>'
+    )
+
+
+def _customer(color: str, stroke_width: float) -> str:
+    return (
+        f'  <path d="M 5 8 H 19 L 20 21 H 4 Z" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <path d="M 9 8 V 6 A 3 3 0 0 1 15 6 V 8" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def _escalation(color: str, stroke_width: float) -> str:
+    return (
+        f'  <path d="M 3 21 H 8 V 16 H 13 V 11 H 18 V 6" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'  <path d="M 15 9 L 18 6 L 21 9" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
 GLYPHS: dict[str, GlyphFn] = {
     "sensor": _sensor,
     "gateway": _gateway,
@@ -776,4 +947,23 @@ GLYPHS: dict[str, GlyphFn] = {
     "baseline": _baseline,
     "resource": _resource,
     "timebox": _timebox,
+    "team": _team,
+    "department": _department,
+    "org_chart": _org_chart,
+    "manager": _manager,
+    "reporting_line": _reporting_line,
+    "role": _role,
+    "headcount": _headcount,
+    "committee": _committee,
+    "approval": _approval,
+    "handoff": _handoff,
+    "raci": _raci,
+    "policy": _policy,
+    "inspection": _inspection,
+    "budget": _budget,
+    "objective": _objective,
+    "onboarding": _onboarding,
+    "vendor": _vendor,
+    "customer": _customer,
+    "escalation": _escalation,
 }

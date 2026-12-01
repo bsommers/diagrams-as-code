@@ -9,7 +9,7 @@
 ║                 ██████╗  ██████╗ ██████╗ ███████╗                                        ║
 ║                ██╔════╝ ██╔═══██╗██╔══██╗██╔════╝     [ PURE PYTHON STANDARD LIBRARY ]   ║
 ║                ██║      ██║   ██║██║  ██║█████╗       [ ZERO C-DEPS • ZERO GRAPHVIZ  ]   ║
-║                ██║      ██║   ██║██║  ██║██╔══╝       [ 2094 TESTS • 362 FIGURES ]       ║
+║                ██║      ██║   ██║██║  ██║██╔══╝       [ 2311 TESTS • 368 FIGURES ]       ║
 ║                ╚██████╗ ╚██████╔╝██████╔╝███████╗     [ CUBIC BEZIER • CORNER FILLETS]   ║
 ║                 ╚═════╝  ╚═════╝ ╚═════╝ ╚══════╝     [ INTERACTIVE SVG • BOM ENGINE ]   ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════╝
@@ -21,12 +21,12 @@
 
 # Diagrams-as-Code
 
-[![Tests Passing](https://img.shields.io/badge/tests-2093%20passed-success)](tests/)
+[![Tests Passing](https://img.shields.io/badge/tests-2310%20passed-success)](tests/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
 [![Zero C-Dependencies](https://img.shields.io/badge/core%20deps-zero%20C--libraries-brightgreen)](src/diagrams_as_code/)
 [![Package Manager](https://img.shields.io/badge/package%20manager-uv-purple)](https://docs.astral.sh/uv/)
 [![Themes](https://img.shields.io/badge/themes-14%20palettes-orange)](src/diagrams_as_code/theme.py)
-[![Vector Icons](https://img.shields.io/badge/icons-73%20SVG-informational)](icons/)
+[![Vector Icons](https://img.shields.io/badge/icons-92%20SVG-informational)](icons/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 A pure-Python declarative vector diagramming framework. Generate publication-quality architecture diagrams, high-resolution rasterized images, and living Bill of Materials (BOM) documentation from code — with **zero Graphviz**, **zero Cairo**, and **zero external C-library runtime dependencies**.
@@ -68,13 +68,13 @@ The reference architecture that `main.py` renders is [`examples/main_architectur
   - **Light Themes:** `iiot_light`, `monochrome`, `solarized_light`, `pastel_light`, `paper` (black on white, hairlines, square corners, no shadows — for figures in papers).
   - **Accessibility Themes:** `high_contrast` (WCAG AAA compliant).
 - **Zero-Clipping Text Engine**: Multi-line word-wrapping via SVG `<tspan>` elements, dynamic font scaling, and support for `label_position="bottom"` (text below graphic tiles).
-- **Standalone Vector Icons & Pure Icon Nodes**: Built-in library of 73 handcrafted 24x24 open-source vector icons across 9 domains, with support for `kind="icon"` (borderless icon graphics).
+- **Standalone Vector Icons & Pure Icon Nodes**: Built-in library of 92 handcrafted 24x24 open-source vector icons across 10 domains, with support for `kind="icon"` (borderless icon graphics).
 - **Living Documentation & Automated BOM**: Instant emission of Markdown component tables and machine-readable JSON schemas tracking hardware, protocols, and infrastructure specs.
 - **Topological Constraint Solving**: Decouples shape instantiation from placement. Elements can be positioned with relative constraints (`right_of`, `below`, `above`, `left_of`) and negative coordinate auto-framing.
 - **Technical Drawing Primitives**: free text, captions, brackets, polygons and SVG paths, dashed layer bands with side notes, shapes nested in shapes, double borders, line weights and arrowhead styles, lines attached anywhere on a side or at bare points, shared trunks, leaders, splines, and convex solids in oblique or isometric projection with hidden edges dashed. Nine focused figures in [`examples/primitives/`](examples/primitives/).
 - **Technical Figures, Lint & Golden Images**: ten complete paper-style figures in [`examples/technical/`](examples/technical/) (a control loop, a transformer block, a state machine, a protocol stack, a memory layout, a timing diagram, a training pipeline, tensor shapes, a geometric construction, a constraint region). `diagrams-as-code lint` reports visual defects by name, and golden-image tests catch any change to how a figure looks. See the [technical figures guide](docs/technical-figures.md) and the [math markup reference](docs/math-markup.md).
 - **Vector PDF Export**: `diag.render_pdf("figure.pdf")` or `--format pdf` writes a one-page vector PDF with the standard library alone — no Cairo, Ghostscript or LaTeX. It is drawn from the same SVG, so lines, arrowheads, text and formulas match; see [Export a PDF](docs/technical-figures.md#8-export-a-pdf).
-- **362 Example Figures**: 144 reference diagrams across 13 domains (11 each, one auto-laid-out per domain; `ai` has a twelfth, the composition-enforcement figure), 100 more in ten newer domain galleries (agentic development, semiconductor, chemistry, data engineering, ML models, DevOps, biology, chemical engineering, organisations, electronics; 10 each), 3 sequence diagrams and 12 project-management figures (Gantt charts, timelines, kanban, burndown, risk matrix, PERT), plus 50 textbook, 30 medical/engineering/CAD, 11 technical, 9 primitive and 4 top-level figures, all in [`examples/`](examples/README.md) with the rendered SVG and BOM beside each script.
+- **368 Example Figures**: 144 reference diagrams across 13 domains (11 each, one auto-laid-out per domain; `ai` has a twelfth, the composition-enforcement figure), 106 more in ten newer domain galleries (agentic development, semiconductor, chemistry, data engineering, ML models, DevOps, biology, chemical engineering, organisations, electronics; 10 each, plus a clock-domain-crossing figure in semiconductor, a container supply-chain figure in DevOps and a data mesh figure in data engineering), 3 sequence diagrams and 12 project-management figures (Gantt charts, timelines, kanban, burndown, risk matrix, PERT), plus 50 textbook, 30 medical/engineering/CAD, 11 technical, 9 primitive and 4 top-level figures, all in [`examples/`](examples/README.md) with the rendered SVG and BOM beside each script.
 - **Sequence Diagrams**: `SequenceDiagram` draws UML sequence diagrams (participants, sync/async/reply messages, self-calls, activation bars, notes, and `loop`/`alt`/`opt`/`par`/`critical`/`break` frames) with the standard library alone; the layout is computed, not hand-placed. See the [sequence diagram guide](docs/sequence-diagrams.md) and [`examples/sequence/`](examples/sequence/).
 - **Gantt Charts & Timelines**: `GanttChart` schedules tasks from durations and dependencies (lag, phases, milestones, percent done, a status line) and computes and highlights the critical path; `Timeline` stacks dated event labels so none overlap. Both draw on an ordinary `Diagram`, so themes, lint, SVG, PNG and PDF all apply. See the [Gantt and timeline guide](docs/gantt-timelines.md) and [`examples/project_management/`](examples/project_management/).
 - **MCP Server**: `diagrams-as-code mcp [--root DIR]` serves `list_examples`, `render`, `lint`, `list_themes` and `list_icons` to any MCP client over stdio, with the standard library alone. Each script runs in a resource-limited child process (wall-clock `--timeout`, CPU and `--memory-mb` caps, closed stdin, discarded stdout, scrubbed environment). That limits resources; it is not file or network isolation, so use a trusted root or a container. See [Running](docs/running.md).
@@ -82,6 +82,7 @@ The reference architecture that `main.py` renders is [`examples/main_architectur
 - **Math Markup**: TeX-like labels with `\frac`, `\binom`, `\sqrt[n]{x}`, accents (`\hat \widehat \tilde \widetilde \dot \ddot \vec \grave`), `\rightleftharpoons`/`\rightleftarrows` and the chemistry helper `\ce{H2O}`; see the [math markup reference](docs/math-markup.md).
 - **Textbook Galleries**: 50 computed figures for calculus, differential equations, physics, finance and logic in [`examples/`](examples/README.md), drawn with the stdlib-only `diagrams_as_code.plot.Plot` helper.
 - **Auto-Layout Engine**: `Diagram(layout="auto")` places unpinned shapes and groups deterministically from the edge structure; pinned shapes can still coexist via `.at()` / `.right_of()`.
+- **Declarative JSON Specs**: describe a diagram as data (nodes, edges, nested groups, a caption) instead of Python, and render it with `diagrams-as-code render-spec spec.json`, the MCP `render_spec` tool or `diagrams_as_code.spec.load_diagram()`. Nothing in a spec is executed; it is validated against a versioned [JSON Schema](docs/diagram-spec.schema.json) with size caps, and every problem comes back at once with a JSON pointer. See the [spec guide](docs/diagram-spec.md) and [`examples/specs/`](examples/specs/).
 - **CLI**: `diagrams-as-code render|layout export|themes|icons` for batch rendering, layout-file export, and catalog discovery without writing a script.
 
 ---
@@ -112,7 +113,7 @@ Ten figures per domain unless noted. Most use the `paper` theme and computed val
 
 | Domain | Focus & Architectures |
 |---|---|
-| [**Agentic Development**](examples/agentic_dev/) | The five Anthropic agent patterns (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), supervisor vs swarm, planner-executor, agentic RAG, spec-driven loop, coding-agent harness. |
+| [**Agentic Development**](examples/agentic_dev/) | The five Anthropic agent patterns (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), supervisor vs swarm, planner-executor, agentic RAG, spec-driven loop, coding-agent harness, MCP session, evaluation loop, OTel span waterfall. |
 | [**Semiconductor**](examples/semiconductor/) | RTL-to-GDSII flow, lithography steps, CMOS/FinFET/GAA cross-sections, BEOL stack, damascene, wafer map, CoWoS package, chiplet floorplan, clock tree. |
 | [**Chemistry**](examples/chemistry/) | Reaction energy profiles, titration curves, Maxwell-Boltzmann, water phase diagram, SN2, distillation and titration apparatus, molecular orbitals, reaction orders (uses `\ce{}` and `\rightleftharpoons`). |
 | [**Data Engineering**](examples/data_engineering/) | dbt lineage, Airflow task states, Kafka partitions, stream windows, Lambda vs Kappa, column lineage, data contracts, backfill, exactly-once, ingestion to BI. |
@@ -220,7 +221,7 @@ uv run pytest
 uv run diagrams-as-code mcp --root .
 ```
 
-The client can call `list_examples`, `render`, `lint`, `list_themes` and `list_icons`. Paths are confined to `--root`, and each script runs in a resource-limited child process (`--timeout`, default 60 s; `--memory-mb`, default 2048). That is a resource limit, not file or network isolation, so point `--root` only at content you trust, or run the server in a container.
+The client can call `list_examples`, `render`, `lint`, `list_themes` and `list_icons`, the file-free `render_source`, `lint_source`, `get_example`, `list_domains`, `describe_api` and `capabilities`, and `validate_spec`, `render_spec` and `lint_spec` for [declarative JSON specs](docs/diagram-spec.md). Paths are confined to `--root`, and each script runs in a resource-limited child process (`--timeout`, default 60 s; `--memory-mb`, default 2048). That is a resource limit, not file or network isolation, so point `--root` only at content you trust, or run the server in a container.
 
 ### 6. For AI Agents and Tools
 
@@ -229,6 +230,7 @@ Writing diagrams from an agent or a program? Start with [`docs/for-agents.md`](d
 - [`docs/llms.txt`](docs/llms.txt) and [`docs/llms-full.txt`](docs/llms-full.txt): the documentation in the [llms.txt](https://llmstxt.org) format (also at <https://bsommers.github.io/diagrams-as-code/llms.txt>).
 - [`docs/api-reference.md`](docs/api-reference.md): every public name with its signature and docstring.
 - [`examples/index.json`](examples/index.json): one record per example script, with domain, title, theme and the kits it uses.
+- [`docs/diagram-spec.schema.json`](docs/diagram-spec.schema.json): the JSON Schema of the declarative diagram spec, for agents that would rather send data than Python ([guide](docs/diagram-spec.md)).
 
 The package ships a `py.typed` marker, so type checkers see its annotations. `uv run python tools/build_agent_docs.py --check` keeps the generated files in step with the code.
 
@@ -242,6 +244,7 @@ Comprehensive architectural, operational, and how-to guides are available in [`d
 - [**System Architecture**](docs/architecture.md): Technical specifications on solver, router, SVG renderer, and BOM engine.
 - [**Project site**](https://bsommers.github.io/diagrams-as-code/): the gallery, kits and quickstart on GitHub Pages (source: `docs/index.html`).
 - [**Guide for AI agents**](docs/for-agents.md): Interfaces, verified quickstart, API cheat sheet, lint loop and pitfalls, with [`llms.txt`](docs/llms.txt) and the [API reference](docs/api-reference.md).
+- [**Declarative JSON Specs**](docs/diagram-spec.md): Describe a diagram as JSON data; schema, CLI, MCP, errors and limits.
 - [**User Guide**](docs/user-guide.md): Concepts, first diagram, positioning, routing, themes, icons, outputs, and CLI.
 - [**Sequence Diagrams**](docs/sequence-diagrams.md) and [**Gantt Charts & Timelines**](docs/gantt-timelines.md): The `SequenceDiagram`, `GanttChart` and `Timeline` kits.
 - [**Development Guidelines**](docs/development.md): Contributor workflow, local-first verification, testing, and doc sync (see also [CONTRIBUTING.md](CONTRIBUTING.md)).

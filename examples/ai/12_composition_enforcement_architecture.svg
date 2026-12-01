@@ -438,7 +438,24 @@
     <path d="M 512 691.8 L 518 691.8 L 518 816.6 L 512 816.6" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" />
   </g>
   <g id="caption_69">
-    <text x="159.77" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="22" textLength="885.25" lengthAdjust="spacingAndGlyphs">FIGURE 1: Endpoint-Native Composition Enforcement Architecture for Agentic Trajectories</text>
+    <text x="118.74" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="22" textLength="13.44" lengthAdjust="spacingAndGlyphs">F</text>
+    <text x="132.18" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="17.6" textLength="55.74" lengthAdjust="spacingAndGlyphs">IGURE</text>
+    <text x="187.91" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="22" textLength="45.25" lengthAdjust="spacingAndGlyphs"> 1: E</text>
+    <text x="233.16" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="17.6" textLength="79.2" lengthAdjust="spacingAndGlyphs">NDPOINT</text>
+    <text x="312.36" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="22" textLength="23.21" lengthAdjust="spacingAndGlyphs">-N</text>
+    <text x="335.57" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="17.6" textLength="50.86" lengthAdjust="spacingAndGlyphs">ATIVE</text>
+    <text x="386.43" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="22" textLength="22" lengthAdjust="spacingAndGlyphs"> C</text>
+    <text x="408.43" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="17.6" textLength="112.45" lengthAdjust="spacingAndGlyphs">OMPOSITION</text>
+    <text x="520.88" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="22" textLength="20.79" lengthAdjust="spacingAndGlyphs"> E</text>
+    <text x="541.67" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="17.6" textLength="124.17" lengthAdjust="spacingAndGlyphs">NFORCEMENT</text>
+    <text x="665.84" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="22" textLength="20.79" lengthAdjust="spacingAndGlyphs"> A</text>
+    <text x="686.63" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="17.6" textLength="126.13" lengthAdjust="spacingAndGlyphs">RCHITECTURE</text>
+    <text x="812.76" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="22" textLength="6.11" lengthAdjust="spacingAndGlyphs"> </text>
+    <text x="818.87" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="17.6" textLength="37.15" lengthAdjust="spacingAndGlyphs">FOR</text>
+    <text x="856.02" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="22" textLength="20.79" lengthAdjust="spacingAndGlyphs"> A</text>
+    <text x="876.8" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="17.6" textLength="66.49" lengthAdjust="spacingAndGlyphs">GENTIC</text>
+    <text x="943.29" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="22" textLength="19.55" lengthAdjust="spacingAndGlyphs"> T</text>
+    <text x="962.85" y="882.32" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="17.6" textLength="123.22" lengthAdjust="spacingAndGlyphs">RAJECTORIES</text>
   </g>
   <path d="M 571.2 555 C 563 558.3, 543.2 569.8, 522 574.8 C 500.8 579.8, 457 583.3, 455.7 583.47" fill="none" stroke="#000000" stroke-width="3" />
   <path d="M 444 585 L 461 575.67 L 462.74 589.97 Z" fill="#000000" />

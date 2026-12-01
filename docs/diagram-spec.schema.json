@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bsommers.github.io/diagrams-as-code/diagram-spec.schema.json",
+  "title": "diagrams-as-code diagram spec",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Diagram title."
+    },
+    "theme": {
+      "enum": [
+        "blueprint",
+        "crimson",
+        "cyber_slate",
+        "dracula",
+        "emerald",
+        "high_contrast",
+        "iiot_dark_gold",
+        "iiot_light",
+        "monochrome",
+        "nord",
+        "paper",
+        "pastel_light",
+        "solarized_light",
+        "synthwave"
+      ],
+      "default": "iiot_dark_gold"
+    },
+    "layout": {
+      "enum": [
+        "auto",
+        "manual"
+      ],
+      "default": "auto",
+      "description": "auto places unpinned nodes from the edges; manual needs 'at' on every node."
+    },
+    "direction": {
+      "enum": [
+        "LR",
+        "TB"
+      ],
+      "default": "LR"
+    },
+    "caption": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Figure caption under the drawing."
+    },
+    "groups": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_-]{0,63}$",
+            "description": "Unique among nodes and groups."
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Group title. Default: the id."
+          },
+          "parent": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_-]{0,63}$",
+            "description": "Id of the enclosing group."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 250,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_-]{0,63}$",
+            "description": "Unique among nodes and groups; edges refer to it."
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Shown text. Label markup works: **bold**, $math$. Default: the id."
+          },
+          "kind": {
+            "enum": [
+              "box",
+              "icon",
+              "cylinder",
+              "database",
+              "server_rack",
+              "cloud",
+              "diamond"
+            ],
+            "default": "box",
+            "description": "Outline drawn."
+          },
+          "icon": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "A built-in icon name (diagrams-as-code icons)."
+          },
+          "group": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_-]{0,63}$",
+            "description": "Id of the group this node sits in."
+          },
+          "width": {
+            "type": "number",
+            "minimum": 20.0,
+            "maximum": 1000.0,
+            "default": 130.0,
+            "description": "Minimum width, px."
+          },
+          "height": {
+            "type": "number",
+            "minimum": 20.0,
+            "maximum": 1000.0,
+            "default": 60.0,
+            "description": "Minimum height, px."
+          },
+          "at": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000.0
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000.0
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Top-left corner [x, y] in px: pins the node. Required on every node when layout is 'manual'."
+          },
+          "metadata": {
+            "type": "object",
+            "maxProperties": 20,
+            "propertyNames": {
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "description": "Facts listed in the bill of materials."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_-]{0,63}$",
+            "description": "Id of the source node or group."
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_-]{0,63}$",
+            "description": "Id of the target node or group."
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Shown text. Label markup works: **bold**, $math$."
+          },
+          "style": {
+            "enum": [
+              "solid",
+              "dashed",
+              "dotted"
+            ],
+            "default": "solid"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^(#[0-9A-Fa-f]{3}|#[0-9A-Fa-f]{6}|[A-Za-z]{1,30})$",
+            "description": "#rgb, #rrggbb or a CSS colour name; default the theme's."
+          },
+          "routing": {
+            "enum": [
+              "orthogonal",
+              "direct",
+              "curve"
+            ],
+            "description": "Default: orthogonal."
+          },
+          "arrow": {
+            "enum": [
+              "forward",
+              "back",
+              "both",
+              "none"
+            ],
+            "default": "forward",
+            "description": "Which ends carry an arrowhead."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "nodes"
+  ],
+  "description": "Declarative diagram spec, version 1. Checks a schema cannot state (unique ids, resolvable references, no group cycles, known icons, valid math markup) are made by diagrams_as_code.spec.validate_spec."
+}

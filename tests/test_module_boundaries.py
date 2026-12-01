@@ -49,6 +49,8 @@ LAYERS: dict[str, float] = {
     "sequence": 5.5,
     "output": 6,
     "agent_api": 6.5,
+    "spec": 6.6,
+    "cli_spec": 6.9,
     "cli": 7,
     "sandbox": 7.2,
     "mcp": 7.5,

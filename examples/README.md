@@ -1,18 +1,18 @@
 # Diagrams-as-Code: Domain Examples Gallery
 
-This directory contains 362 example scripts: 144 production-grade architecture, workflow and technical diagrams across 13 primary domains, 115 more in twelve newer galleries (ten domain galleries of 10, 3 sequence diagrams, 12 project-management figures), plus 4 top-level reference scripts, 9 primitive figures, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures, all built entirely using the pure standard-library `diagrams_as_code` engine. Each example generates an SVG vector graphic, PNG rasterized image, and Bill of Materials (BOM) markdown document in `examples/<domain>/`.
+This directory contains 368 example scripts: 144 production-grade architecture, workflow and technical diagrams across 13 primary domains, 121 more in twelve newer galleries (ten domain galleries of 10 plus three agentic-development figures, a clock-domain-crossing, a container supply-chain and a data-mesh figure, 3 sequence diagrams, 12 project-management figures), plus 4 top-level reference scripts, 9 primitive figures, 10 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures, all built entirely using the pure standard-library `diagrams_as_code` engine. Each example generates an SVG vector graphic, PNG rasterized image, and Bill of Materials (BOM) markdown document in `examples/<domain>/`.
 
 ---
 
 ## Suite Summary & Metrics
 
-- **Total Example Scripts:** 362 (144 domain diagrams, 115 newer-gallery diagrams, 4 top-level, 9 primitives, 10 technical, 50 textbook, 30 medical/engineering/CAD)
+- **Total Example Scripts:** 368 (144 domain diagrams, 121 newer-gallery diagrams, 4 top-level, 9 primitives, 10 technical, 50 textbook, 30 medical/engineering/CAD)
 - **Example Directories:** 35 (13 primary domains, 12 newer galleries, `primitives`, `technical`, `medical`, `engineering`, `cad` and the five textbook galleries)
 - **Primary Domains Covered:** 13 (`cloud`, `ai`, `computer`, `datacenter`, `business_process`, `cybersecurity`, `network_engineering`, `iiot`, `database`, `enterprise_architecture`, `manufacturing`, `mind_map`, `computer_science`)
-- **Diagrams per Primary Domain:** 11 (10 manually placed + 1 auto-layout; `ai` has a twelfth, a hand-placed technical figure); the ten newer domain galleries have 10 each, `sequence` 3 and `project_management` 12
+- **Diagrams per Primary Domain:** 11 (10 manually placed + 1 auto-layout; `ai` has a twelfth, a hand-placed technical figure); the ten newer domain galleries have 10 each ((`agentic_dev` 13; `semiconductor`, `data_engineering` and `devops` 11)), `sequence` 3 and `project_management` 12
 - **Themes Available:** 14 (`iiot_dark_gold`, `iiot_light`, `blueprint`, `cyber_slate`, `nord`, `emerald`, `crimson`, `monochrome`, `solarized_light`, `pastel_light`, `dracula`, `synthwave`, `high_contrast`, `paper`); the primitives, technical, textbook, medical, engineering and CAD figures, and most of the newer galleries, use `paper`
 - **Theme Variety per Domain:** at least 3 distinct varieties per primary domain
-- **Built-in Domain Vector Icons:** 73 custom open-source SVG vector icons
+- **Built-in Domain Vector Icons:** 92 custom open-source SVG vector icons
 - **Zero External Dependencies:** 100% Python standard library core engine execution
 - **Auto-Layout Examples:** each domain's `11_auto_*.py` uses `Diagram(layout="auto")` — no `.at()` / `.right_of()` calls; the engine derives every position from the edge graph
 
@@ -449,7 +449,7 @@ Fifty paper-style figures, ten per subject, in the `paper` theme with a caption 
 
 ## 18. Agentic Development (`examples/agentic_dev/`)
 
-Anthropic's five agent workflow patterns and five further agent architectures, in nine different themes. The first five use `layout="auto"`. 10 figures.
+Anthropic's five agent workflow patterns and five further agent architectures, in nine different themes. The first five use `layout="auto"`. Figures 11-13 are an MCP session (sequence diagram), an agent evaluation loop and an OpenTelemetry span waterfall. 13 figures.
 
 | # | Script & Output | Figure | Theme |
 |---|---|---|---|
@@ -463,10 +463,13 @@ Anthropic's five agent workflow patterns and five further agent architectures, i
 | 08 | [`08_agentic_rag_grade_loop.py`](agentic_dev/08_agentic_rag_grade_loop.py) | Agentic RAG with query rewriting and a document-grading loop. | `dracula` |
 | 09 | [`09_spec_driven_development_loop.py`](agentic_dev/09_spec_driven_development_loop.py) | Spec-driven development loop with an AI coding agent. | `pastel_light` |
 | 10 | [`10_coding_agent_harness.py`](agentic_dev/10_coding_agent_harness.py) | Anatomy of a coding-agent harness. | `high_contrast` |
+| 11 | [`11_mcp_client_server_session.py`](agentic_dev/11_mcp_client_server_session.py) | MCP client and server session: initialize, tools/list, tools/call with progress notifications, list-changed refresh (sequence diagram). | `iiot_light` |
+| 12 | [`12_agent_evaluation_loop.py`](agentic_dev/12_agent_evaluation_loop.py) | Agent evaluation loop with graders and a regression gate. | `paper` |
+| 13 | [`13_otel_agent_trace_waterfall.py`](agentic_dev/13_otel_agent_trace_waterfall.py) | OpenTelemetry span waterfall for one agent run. | `paper` |
 
 ## 19. Semiconductor (`examples/semiconductor/`)
 
-Process and device figures from RTL-to-GDSII to packaging. Cross-sections are schematic; the wafer-map yield is synthetic. All `paper` theme. 10 figures.
+Process and device figures from RTL-to-GDSII to packaging. Cross-sections are schematic; the wafer-map yield is synthetic. All `paper` theme. 11 figures.
 
 | # | Script & Output | Figure | Theme |
 |---|---|---|---|
@@ -480,6 +483,7 @@ Process and device figures from RTL-to-GDSII to packaging. Cross-sections are sc
 | 08 | [`08_cowos_s_package_stack.py`](semiconductor/08_cowos_s_package_stack.py) | CoWoS-S style 2.5D package: SoC and HBM on a silicon interposer on an organic substrate. | `paper` |
 | 09 | [`09_chiplet_soc_floorplan.py`](semiconductor/09_chiplet_soc_floorplan.py) | Chiplet SoC package floorplan with UCIe die-to-die links. | `paper` |
 | 10 | [`10_clock_tree_setup_hold.py`](semiconductor/10_clock_tree_setup_hold.py) | A clock tree with skew, and the setup and hold timing check it drives. | `paper` |
+| 11 | [`11_clock_domains_and_cdc.py`](semiconductor/11_clock_domains_and_cdc.py) | A PLL clock tree into synchronous and asynchronous clock domains, with the timing of one two-flop synchronizer crossing. | `paper` |
 
 ## 20. Chemistry (`examples/chemistry/`)
 
@@ -500,7 +504,7 @@ Computed chemistry figures (titration curves, phase diagram, kinetics, energy pr
 
 ## 21. Data Engineering (`examples/data_engineering/`)
 
-Pipelines, orchestration, streaming and lineage. Nine in the `paper` theme, one in `pastel_light`; several use `layout="auto"`. 10 figures.
+Pipelines, orchestration, streaming and lineage. Nine in the `paper` theme, one in `pastel_light`; several use `layout="auto"`. 11 figures.
 
 | # | Script & Output | Figure | Theme |
 |---|---|---|---|
@@ -514,6 +518,7 @@ Pipelines, orchestration, streaming and lineage. Nine in the `paper` theme, one 
 | 08 | [`08_idempotent_backfill_timeline.py`](data_engineering/08_idempotent_backfill_timeline.py) | An idempotent backfill on a daily-partitioned table. | `paper` |
 | 09 | [`09_exactly_once_transactions.py`](data_engineering/09_exactly_once_transactions.py) | Exactly-once read-process-write with Kafka transactions. | `paper` |
 | 10 | [`10_auto_ingestion_to_bi.py`](data_engineering/10_auto_ingestion_to_bi.py) | Auto-laid-out ingestion to BI path. | `pastel_light` |
+| 11 | [`11_data_mesh_scd2.py`](data_engineering/11_data_mesh_scd2.py) | A data mesh (domain products, self-serve platform, federated governance) and a Type 2 slowly changing customer dimension. | `paper` |
 
 ## 22. ML Models (`examples/ml_models/`)
 
@@ -534,7 +539,7 @@ Model architectures and training and inference procedures, with tensor shapes. `
 
 ## 23. DevOps (`examples/devops/`)
 
-Delivery, Kubernetes, observability and infrastructure-as-code, in five themes (mostly `paper`). 10 figures.
+Delivery, Kubernetes, observability and infrastructure-as-code, in five themes (mostly `paper`). 11 figures.
 
 | # | Script & Output | Figure | Theme |
 |---|---|---|---|
@@ -548,6 +553,7 @@ Delivery, Kubernetes, observability and infrastructure-as-code, in five themes (
 | 08 | [`08_slo_error_budget_burn.py`](devops/08_slo_error_budget_burn.py) | A 99.9% availability SLO over 30 days: error budget remaining and daily burn rate. | `paper` |
 | 09 | [`09_incident_timeline.py`](devops/09_incident_timeline.py) | An incident timeline on a time axis: detect, respond, mitigate, resolve. | `paper` |
 | 10 | [`10_terraform_plan_apply_state.py`](devops/10_terraform_plan_apply_state.py) | Terraform init, plan and apply with remote state. | `solarized_light` |
+| 11 | [`11_container_supply_chain_slsa.py`](devops/11_container_supply_chain_slsa.py) | A container image supply chain: build, SBOM, provenance, signing, registry and admission policy, with SLSA build levels. | `paper` |
 
 ## 24. Biology (`examples/biology/`)
 
@@ -646,6 +652,16 @@ Gantt charts and timelines from `diagrams_as_code.gantt` (01-03, see [`docs/gant
 | 11 | [`11_pert_network.py`](project_management/11_pert_network.py) | A PERT / CPM activity network, with the critical path from the Gantt scheduler. | `pastel_light` |
 | 12 | [`12_icon_set_reference.py`](project_management/12_icon_set_reference.py) | Reference sheet of the 13 `project_management` icons, each at 56 px and at its native 24 px. | `pastel_light` |
 
+## 30. Declarative JSON Specs (`examples/specs/`)
+
+Diagrams written as JSON data instead of Python, rendered with `diagrams-as-code render-spec` (see [`docs/diagram-spec.md`](../docs/diagram-spec.md)). They are not scripts, so the counts above do not include them. 3 specs.
+
+| # | Spec & Output | Figure | Theme |
+|---|---|---|---|
+| 01 | [`01_web_request_path.json`](specs/01_web_request_path.json) | A web request through a CDN, load balancer and API to a cache and a database. | `paper` |
+| 02 | [`02_plant_to_cloud.json`](specs/02_plant_to_cloud.json) | A plant floor (with a nested production line) feeding a cloud platform; nested groups. | `iiot_light` |
+| 03 | [`03_release_gate.json`](specs/03_release_gate.json) | A release gate with a decision diamond and a curved retry loop, top to bottom. | `monochrome` |
+
 ## Executing the Gallery
 
 To regenerate all diagrams and documentation artifacts across all domains:
@@ -659,4 +675,5 @@ To run automated verification tests across the entire gallery:
 ```bash
 uv run pytest tests/test_domain_examples.py tests/test_sequence.py tests/test_gantt.py tests/test_primitive_examples.py tests/test_technical_examples.py tests/test_textbook_examples.py tests/test_clinical_engineering_examples.py tests/test_golden_images.py
 uv run diagrams-as-code lint examples
+uv run pytest tests/test_spec.py && uv run diagrams-as-code lint-spec examples/specs
 ```

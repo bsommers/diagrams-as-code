@@ -133,7 +133,19 @@ Without `--domain`, lists the gallery's domains and counts; with it, lists `DOMA
 
 Prints an example's script (`DOMAIN/NAME`, e.g. `finance/candlestick_chart`; the numeric prefix is optional). Exit `1` if there is no such example.
 
-**`--json` contract:** `render`, `lint`, `themes`, `icons`, `api` and `examples` print exactly one JSON document on stdout and nothing else; the human text is unchanged without the flag. Errors and anything a script prints go to stderr. `render --json` prints `{"written": [{"script", "format", "file"}], "failed": [...]}`.
+**`render-spec SPEC... [--json] [--out DIR] [--format FORMATS] [--theme THEME] [--name STEM] [--interactive | --no-interactive] [--layout MODE] [--direction DIR] [--layout-file FILE] [--debug]`**
+
+Renders declarative JSON diagram specs (data, not Python; see [diagram-spec.md](diagram-spec.md)). `SPEC` is a `.json` file, a directory (every `*.json` under it except `*.layout.json` and `*.schema.json`) or `-` for stdin. Output goes beside each spec (the current directory for stdin) unless `--out` is given; `--name` sets the output stem for a single spec. The other flags work as for `render`. An invalid spec prints every problem as `error: FILE: /json/pointer: message` and exits `1`; with `--json` it is a `failed` record `{"file", "code": "invalid_spec", "message", "line"?, "issues": [{"path", "message"}]}`.
+
+**`lint-spec SPEC... [--json] [--ignore KIND[,KIND]] [--quiet] [--layout MODE] [--direction DIR] [--layout-file FILE] [--debug]`**
+
+As `lint`, for specs. Example: `uv run diagrams-as-code lint-spec examples/specs`.
+
+**`validate-spec SPEC... [--json] [--debug]`**
+
+Parses and validates specs without laying them out (fast): `FILE: valid (N nodes, E edges, G groups)` per spec, or the problems on stderr and exit `1`. `--json` prints `{"specs": [{"file", "valid", "version", "title", "theme", "layout", "direction", "nodes", "edges", "groups"}], "failed": [...]}`.
+
+**`--json` contract:** `render`, `lint`, `render-spec`, `lint-spec`, `validate-spec`, `themes`, `icons`, `api` and `examples` print exactly one JSON document on stdout and nothing else; the human text is unchanged without the flag. Errors and anything a script prints go to stderr. `render --json` prints `{"written": [{"script", "format", "file"}], "failed": [...]}`.
 
 **`mcp [--root DIR] [--timeout SECONDS] [--memory-mb MB]`**
 
@@ -195,7 +207,7 @@ The `diagrams-as-code` CLI (§3.4) returns:
 | Exit Code | Meaning |
 |---|---|
 | `0` | Success: every script loaded, solved, and wrote its requested formats. |
-| `1` | One or more scripts failed to load, render, or write (a cycle in the layout constraints raises `RuntimeError` here); each failure is reported and the command continues with the rest. |
+| `1` | One or more scripts (or specs) failed to load, validate, render, or write (a cycle in the layout constraints raises `RuntimeError` here); each failure is reported and the command continues with the rest. |
 | `2` | Command-line usage error: unknown flag or missing subcommand. |
 
 `uv run pytest` follows the ordinary pytest convention: `0` all tests passed, `1` at least one test failed.
@@ -206,6 +218,9 @@ The `diagrams-as-code` CLI (§3.4) returns:
 
 | Tool | Arguments | Returns |
 |---|---|---|
+| `validate_spec` | `spec` (object or JSON text) or `path` (a `.json` file under the root) | `{valid, version, title, theme, layout, direction, nodes, edges, groups, normalized}`; an invalid spec is an `invalid_spec` error with `issues` |
+| `render_spec` | `spec` or `path`; optional `formats`, `theme`, `inline`, `out`, `name` | as `render_source`; the default stem is `spec` |
+| `lint_spec` | `spec` or `path`; optional `ignore` | as `lint_source` |
 | `render_source` | `source`; optional `formats` (`svg`,`png`,`pdf`,`bom`), `theme`, `inline`, `out`, `name` | `{stem, written[], svg?, svg_truncated?, svg_chars?, bom?}`. SVG is inline by default when `out` is omitted (cut at 100,000 characters); `png`/`pdf` need `out`. |
 | `lint_source` | `source`; optional `ignore` | `{checked, count, findings:[{kind, detail, ids}]}` |
 | `get_example` | `domain`, `name` | `{domain, name, title, script, source, svg?}` |
@@ -216,7 +231,7 @@ The `diagrams-as-code` CLI (§3.4) returns:
 | `lint` | `path`; optional `ignore` | `{checked, findings[], failed[]}` (files under the root) |
 | `list_examples`, `list_themes`, `list_icons` | optional `path`/`domain` | lists |
 
-An agent with no file-write tool starts with `describe_api` and `get_example`, then calls `render_source` with script text it wrote. `source` is arbitrary Python: it runs in the sandbox below, not in the server process. Minimal exchange (one JSON message per line):
+An agent with no file-write tool can describe the diagram as data and call `render_spec` (see [diagram-spec.md](diagram-spec.md)): nothing in a spec is executed, it is validated first, and its layout runs in the same limited child process. For anything a spec cannot express, start with `describe_api` and `get_example`, then call `render_source` with script text it wrote. `source` is arbitrary Python: it runs in the sandbox below, not in the server process. Minimal exchange (one JSON message per line):
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
@@ -224,7 +239,7 @@ An agent with no file-write tool starts with `describe_api` and `get_example`, t
 {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"render_source","arguments":{"source":"from diagrams_as_code import Diagram\ndef diagram():\n    d = Diagram('Hello')\n    d.shape('A', id='a')\n    return d\n"}}}
 ```
 
-The reply's `structuredContent.svg` holds the SVG. **Errors** come back with `isError: true` and `{"error": {"code", "message", "line"?}}` as both text and `structuredContent`. `line` is the line of the submitted script that raised. Codes: `invalid_argument` (bad or missing argument, unknown key, value outside an enum), `path_outside_root`, `not_found`, `no_scripts`, `script_error` (the script raised, exited, or defined no `diagram()`), `timeout`, `resource_limit` (killed for CPU or memory), `sandbox_failure`, `output_error` (unsafe or unwritable output) and `internal_error`. A missing required argument is a JSON-RPC `-32602` error instead.
+The reply's `structuredContent.svg` holds the SVG. **Errors** come back with `isError: true` and `{"error": {"code", "message", "line"?}}` as both text and `structuredContent`. `line` is the line of the submitted script that raised. Codes: `invalid_argument` (bad or missing argument, unknown key, value outside an enum), `invalid_spec` (a declarative spec failed to parse or validate; the error also carries `issues`, a list of `{path, message}` with a JSON pointer each, and `line` for a JSON syntax error), `path_outside_root`, `not_found`, `no_scripts`, `script_error` (the script raised, exited, or defined no `diagram()`), `timeout`, `resource_limit` (killed for CPU or memory), `sandbox_failure`, `output_error` (unsafe or unwritable output) and `internal_error`. A missing required argument is a JSON-RPC `-32602` error instead.
 
 The path-based tools map onto the CLI (`render`, `lint`, `themes`, `icons`) and the Python API (`render_all`, `audit_findings`); `render` writes beside the script unless `out` is given. Because rendering imports the script, which is arbitrary Python, all script and output paths are confined to `--root` (default: the current directory). Each script runs in a resource-limited child process (`diagrams_as_code.sandbox`): a wall-clock `--timeout` kills the whole process group, CPU and memory caps apply on POSIX (`--memory-mb`; address space is only enforced on Linux), stdin is closed, stdout is discarded, stderr is capped and the environment is scrubbed. That limits resources and protects the protocol stream; it is not file or network isolation, so run it only over scripts you trust, or in a container.
 

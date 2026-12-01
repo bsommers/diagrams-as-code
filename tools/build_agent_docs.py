@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Regenerate the agent-facing documentation from the code, so it cannot drift.
 
-Writes four files:
+Writes five files:
 
 * ``docs/api-reference.md``  every public name, with signature, docstring and location
 * ``docs/llms.txt``         the llmstxt.org index (absolute URLs)
-* ``docs/llms-full.txt``    the guide, API, CLI, MCP tools, math markup and examples in one file
+* ``docs/llms-full.txt``    the guide, API, CLI, MCP tools, spec, math markup and examples in one file
+* ``docs/diagram-spec.schema.json``  the JSON Schema of the declarative diagram spec
 * ``examples/index.json``   one record per example script
 
 The CLI section is read from ``cli.build_parser()`` and the MCP section from ``mcp.TOOLS``
@@ -39,6 +40,7 @@ OUT_API = ROOT / "docs" / "api-reference.md"
 OUT_LLMS = ROOT / "docs" / "llms.txt"
 OUT_FULL = ROOT / "docs" / "llms-full.txt"
 OUT_INDEX = ROOT / "examples" / "index.json"
+OUT_SCHEMA = ROOT / "docs" / "diagram-spec.schema.json"
 
 #: Modules documented beyond ``diagrams_as_code.__all__``.
 KIT_MODULES = [
@@ -47,6 +49,7 @@ KIT_MODULES = [
     "diagrams_as_code.sequence",
     "diagrams_as_code.gantt",
     "diagrams_as_code.text.math",
+    "diagrams_as_code.spec",
 ]
 
 #: (file under docs/, one-line description) for the llms.txt "Docs" section.
@@ -55,6 +58,7 @@ DOCS = [
     ("api-reference.md", "Signature and docstring of every public name, generated from the code"),
     ("user-guide.md", "Task-oriented guide to writing and rendering diagrams"),
     ("how-to.md", "Recipes for layout, routing, themes and output"),
+    ("diagram-spec.md", "Declarative JSON diagram specs: describe a diagram as data, no Python"),
     ("math-markup.md", "The TeX-like math subset accepted between dollar signs in any label"),
     ("sequence-diagrams.md", "UML sequence diagrams: participants, messages, frames"),
     ("gantt-timelines.md", "Gantt charts, critical path and timelines"),
@@ -371,7 +375,8 @@ def build_cli_section() -> str:
     parser = build_parser()
     body = _describe_parser(parser, "diagrams-as-code")
     contract = (
-        "Exit codes: 0 success; 1 a script failed, lint found defects, or no diagram script was found; "
+        "Exit codes: 0 success; 1 a script failed, a spec was invalid, lint found defects, or no diagram "
+        "script was found; "
         "2 usage error. Failures print `error: <path>: <message>` on stderr; `render` prints `wrote <path>` on stdout."
     )
     return "\n".join(["## Command-line interface", "", contract, ""] + body).rstrip() + "\n"
@@ -450,6 +455,8 @@ def build_llms(index: dict[str, Any]) -> str:
         f"- [examples/index.json]({link('examples/index.json')}): one record per example script "
         "(path, domain, title, description, theme, formats, kits used)",
         f"- [docs/capabilities.json]({link('docs/capabilities.json')}): capabilities with their Python API and tests",
+        f"- [diagram-spec.schema.json]({SITE}diagram-spec.schema.json): JSON Schema of the declarative "
+        "diagram spec (`diagrams-as-code render-spec`, MCP `render_spec`)",
         "",
         "## Source",
         "",
@@ -479,7 +486,7 @@ def build_llms_full(index: dict[str, Any], api: str) -> str:
         f"Index: {link('docs/llms.txt')}",
         "",
         "Sections: 1 guide for agents; 2 API reference; 3 command-line interface; 4 MCP tools; "
-        "5 math markup reference; 6 examples index.",
+        "5 declarative JSON diagram spec; 6 math markup reference; 7 examples index.",
         "",
         "---",
         "",
@@ -495,6 +502,9 @@ def build_llms_full(index: dict[str, Any], api: str) -> str:
         build_mcp_section(),
         "---",
         "",
+        read("diagram-spec.md"),
+        "---",
+        "",
         read("math-markup.md"),
         "---",
         "",
@@ -508,7 +518,10 @@ def build() -> dict[Path, str]:
     index_text = build_index()
     index = json.loads(index_text)
     api = build_api_reference()
+    from diagrams_as_code.spec import spec_schema
+
     return {
+        OUT_SCHEMA: json.dumps(spec_schema(), indent=2) + "\n",
         OUT_INDEX: index_text,
         OUT_API: api,
         OUT_LLMS: build_llms(index),
