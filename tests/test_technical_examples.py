@@ -1,4 +1,4 @@
-"""The technical figures: ten figures; the reference reproduction lives in examples/ai/12 (EX-01, EX-02)."""
+"""The technical figures: eleven figures; the reference reproduction lives in examples/ai/12 (EX-01, EX-02)."""
 from __future__ import annotations
 
 import importlib.util
@@ -24,6 +24,7 @@ FIGURES = [
     "09_tensor_shapes",
     "10_geometric_construction",
     "11_constraint_region",
+    "12_cutaway_bearing_block",
 ]
 
 
@@ -34,7 +35,7 @@ def _load(path: Path):
     return module
 
 
-def test_the_reference_figure_and_ten_more_are_present():
+def test_the_reference_figure_and_eleven_more_are_present():
     assert [p.stem for p in SCRIPTS] == FIGURES
 
 

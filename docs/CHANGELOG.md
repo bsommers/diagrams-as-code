@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+- **Irregular (non-convex) solids.** `Solid.polyhedron(vertices, faces)` takes any closed polyhedron with faces as vertex loops wound either way; it checks each face is flat and every edge is shared by exactly two faces (a `ValueError` names the face or edge otherwise) and winds the faces outwards. `Solid.stepped([(width, height), ...], depth)` builds an L block or a stair, `Solid.prism` accepts a concave base (and rejects one that crosses itself), and `Solid.volume()`, `Solid.area()` and `Solid.convex` measure a solid.
+- **Hidden lines for concave solids.** `project()` on a solid that is not convex orders faces by which hides which where they overlap, and returns each edge as visible and hidden stretches, found by testing it against every nearer face; edges inside one flat face are left out. Convex solids keep the old path, so every existing figure is byte-identical.
+- **Clipping and cutaways with caps.** `Solid.clip(point, normal)` cuts face by face and closes the opening with cap faces (several for a concave solid); `Solid.cutaway(planes)` removes only the part in front of all the planes, and `corner_planes(point, toward)` builds the three for a corner (two for a wedge). Both return a `Cut` (`solid`, `caps`, `cap_polygons()`). `Solid.sections()` lists every section polygon; `section()` raises when a concave solid is cut in several pieces. `clipped()` keeps its convex result and uses `clip()` otherwise. A section with a hole is refused with a clear error.
+- `d.solid(cut, cap_fill=..., cap_hatch=45, cap_gap=5)` fills and hatches the cap faces (`caps=` for any face indices); `SolidShape.locate(point)` gives the canvas point of a model point, for leaders.
+- `examples/primitives/10_irregular_polyhedra.py`, `examples/primitives/11_clip_and_cutaway.py` and `examples/technical/12_cutaway_bearing_block.py` (with a golden image): 372 example scripts in all; 2385 tests. Tests: `tests/test_solids_polyhedra.py` (validation, divergence-theorem volume and area, manifoldness, clip and cutaway results, visibility of an L block in isometric and oblique, paint order checked against ray-cast depth, determinism, and the convex path compared with the old algorithm).
+
+### Changed
+- The mesh work lives in two new modules below `solids`: `solids_mesh.py` (checks, winding, plane cuts; layer 0.25) and `solids_view.py` (hidden lines; layer 0.3). `hatch_segments` moved to `drawing` so solids can hatch their caps; `diagrams_as_code.draft.hatch_segments` is unchanged.
+
 ## [v0.22.0] - 2026-12-01
 
 ### Added

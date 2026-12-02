@@ -27,6 +27,8 @@ LAYERS: dict[str, float] = {
     "labels": 0.5,
     "style": 0.5,
     "drawing": 0.5,
+    "solids_mesh": 0.25,
+    "solids_view": 0.3,
     "solids": 0.5,
     "arrange": 1.5,
     "primitives": 2.5,

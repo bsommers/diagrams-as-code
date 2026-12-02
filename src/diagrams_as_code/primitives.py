@@ -334,11 +334,15 @@ class Polyline(Path):
 
 
 class SolidShape(Primitive):
-    """A convex solid in parallel projection, hidden edges dashed.
+    """A solid in parallel projection, hidden edges dashed.
 
     ``scale`` is pixels per model unit. ``cut`` is an optional ``(point,
     normal)`` plane: its section through the solid is outlined and a patch of
     the plane is drawn through it. The label is set underneath.
+
+    ``solid`` may be a ``Cut`` (from ``Solid.clip`` or ``Solid.cutaway``), or
+    pass ``caps=`` face indices: those faces are filled with ``cap_fill`` and,
+    unless ``cap_hatch`` is None, lined at that angle every ``cap_gap`` px.
     """
 
     LABEL_GAP = 6.0
@@ -346,7 +350,7 @@ class SolidShape(Primitive):
     def __init__(
         self,
         id: str,
-        solid: solids.Solid,
+        solid: Union[solids.Solid, solids.Cut],
         label: str = "",
         *,
         projection: Optional[solids.Projection] = None,
@@ -356,6 +360,10 @@ class SolidShape(Primitive):
         cut: Optional[tuple[solids.Vec3, solids.Vec3]] = None,
         cut_size: Optional[float] = None,
         cut_fill: str = "#888888",
+        caps: Sequence[int] = (),
+        cap_fill: Optional[str] = None,
+        cap_hatch: Optional[float] = 45.0,
+        cap_gap: float = 5.0,
         font_size: float = 12.0,
         **kwargs: Any,
     ) -> None:
@@ -363,7 +371,12 @@ class SolidShape(Primitive):
             raise ValueError(f"hidden must be dashed, none or solid, got {hidden!r}")
         kwargs.setdefault("kind", "solid")
         super().__init__(id, label, **kwargs)
+        if isinstance(solid, solids.Cut):
+            caps = tuple(caps) or solid.caps
+            solid = solid.solid
         self.solid = solid
+        self.caps = frozenset(int(c) for c in caps)
+        self.cap_fill, self.cap_hatch, self.cap_gap = cap_fill, cap_hatch, float(cap_gap)
         self.projection = projection or solids.oblique()
         self.scale = float(scale)
         self.hidden = hidden
@@ -372,16 +385,25 @@ class SolidShape(Primitive):
         self.font_size = to_px(font_size)
         self.prepare()
 
-    def _geometry(self) -> tuple[list[solids.ProjectedFace], list[solids.ProjectedEdge], list[Point], list[Point]]:
+    def _geometry(
+        self,
+    ) -> tuple[list[solids.ProjectedFace], list[solids.ProjectedEdge], list[Point], list[list[Point]]]:
         faces, edges = self.solid.project(self.projection, self.scale)
         plane: list[Point] = []
-        section: list[Point] = []
+        sections: list[list[Point]] = []
         if self.cut is not None:
             point, normal = self.cut
-            section = solids.section_points(self.solid, point, normal, self.projection, self.scale)
+            if self.solid.convex:
+                one = solids.section_points(self.solid, point, normal, self.projection, self.scale)
+                sections = [one] if one else []
+            else:
+                sections = [
+                    [self.projection.point(p) * self.scale for p in piece]
+                    for piece in self.solid.sections(point, normal)
+                ]
             if self.cut_size:
                 plane = solids.plane_points(point, normal, self.cut_size, self.projection, self.scale)
-        return faces, edges, plane, section
+        return faces, edges, plane, sections
 
     def _extent(self) -> Rect:
         faces, _, plane, _ = self._geometry()
@@ -394,9 +416,15 @@ class SolidShape(Primitive):
         box = self._extent()
         self._resize(box.width, box.height)
 
+    def locate(self, point: solids.Vec3) -> Point:
+        """Where the model point is drawn on the canvas, for a leader or a label."""
+        box = self._extent()
+        p = self.projection.point(point) * self.scale
+        return Point(p.x + self.bounds.x - box.x, p.y + self.bounds.y - box.y)
+
     def draw(self, style: Style, theme: Any) -> list[DrawItem]:
         """Draw the projected faces, edges and any section, offset to the element's bounds."""
-        faces, edges, plane, section = self._geometry()
+        faces, edges, plane, sections = self._geometry()
         box = self._extent()
         dx, dy = self.bounds.x - box.x, self.bounds.y - box.y
 
@@ -408,13 +436,20 @@ class SolidShape(Primitive):
         fill = None if style.fill in (None, "none", "transparent") else style.fill
         opacity = style.fill_opacity if style.fill_opacity is not None else self.face_opacity
         items: list[DrawItem] = []
-        if fill:
-            # Seen faces only when opaque; every face when you can see through them.
-            items += [
-                PathItem(moved(f.points), fill=fill, fill_opacity=opacity)
-                for f in faces
-                if f.front or opacity < 1.0
-            ]
+        # Seen faces only when opaque; every face when you can see through them.
+        for f in faces:
+            if not (f.front or opacity < 1.0):
+                continue
+            capped = f.index in self.caps
+            face_fill = (self.cap_fill or fill) if capped else fill
+            if face_fill:
+                items.append(PathItem(moved(f.points), fill=face_fill, fill_opacity=opacity))
+            if capped and f.front and self.cap_hatch is not None:
+                outline = [(p.x + dx, p.y + dy) for p in f.points]
+                items += [
+                    PathItem(drawing.polyline([a, b]), stroke=stroke, stroke_width=width * 0.5, linecap="round")
+                    for a, b in drawing.hatch_segments(outline, self.cap_hatch, self.cap_gap)
+                ]
         if self.hidden != "none":
             items += [
                 PathItem(moved([e.a, e.b], False), stroke=stroke, stroke_width=width * 0.75,
@@ -425,7 +460,7 @@ class SolidShape(Primitive):
         if plane:
             items.append(PathItem(moved(plane), fill=self.cut_fill, fill_opacity=0.25,
                                   stroke=stroke, stroke_width=width * 0.75, linejoin="round"))
-        if section:
+        for section in sections:
             items.append(PathItem(moved(section), fill=self.cut_fill, fill_opacity=0.35,
                                   stroke=stroke, stroke_width=width * 0.75, dash="2,2", linejoin="round"))
         items += [

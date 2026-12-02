@@ -24,6 +24,8 @@ REQUIREMENTS = {
     "PRIM-07": "07_projected_solids",
     "PRIM-08": "08_z_order",
     "PRIM-09": "09_align_distribute_units",
+    "PRIM-10": "10_irregular_polyhedra",
+    "PRIM-11": "11_clip_and_cutaway",
 }
 
 
