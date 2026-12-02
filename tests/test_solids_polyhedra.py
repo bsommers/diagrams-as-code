@@ -373,11 +373,11 @@ def test_seams_inside_one_flat_face_are_not_drawn():
     faces = [(0, 1, 2), (0, 2, 3)] + CUBE_FACES[1:]
     split = Solid.polyhedron(v, faces)
     # Make it count as non-convex-path by checking the general projection directly.
-    from diagrams_as_code import solids_mesh
+    from diagrams_as_code import solids_view
 
     normals = [split.normal(i) for i in range(len(split.faces))]
     iso = isometric()
-    _, _, stretches = solids_mesh.visibility(split.vertices, split.faces, normals, iso.x_axis, iso.y_axis, iso.view)
+    _, _, stretches = solids_view.visibility(split.vertices, split.faces, normals, iso.x_axis, iso.y_axis, iso.view)
     assert len(stretches) == 12
 
 

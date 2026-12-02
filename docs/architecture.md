@@ -158,8 +158,9 @@ The routing subsystem computes collision-free trajectories between node ports, s
 
 ### 2.11 Primitives and Solids (`diagrams_as_code.primitives`, `solids`, `drawing`, `labels`, `arrange`)
 - **`primitives.py`**: free `Text`, `Caption`, `Bracket`, `Polygon`, `Polyline`, `Path`, `SolidShape` and `Band` elements, created through `Diagram` helpers such as `diag.text()`, `diag.polygon()` and `diag.band()`. They are drawing, not components, so they never appear in the BOM.
-- **`solids.py`**: `Solid` meshes (`Solid.box`, `.prism`, `.pyramid`, `.hull`, `.polyhedron`, `.stepped`), oblique and isometric `Projection`s, back-to-front face ordering and visible/hidden edge classification, with optional cutting planes, `clip` and `cutaway` returning a `Cut` with its cap faces. Convex solids keep a fast path; others go through `solids_mesh.py`.
-- **`solids_mesh.py`**: the mesh work for any closed polyhedron: closed-manifold and flatness checks, outward winding, cutting faces by planes with caps over the openings, and hidden lines by per-edge occlusion against nearer faces.
+- **`solids.py`**: `Solid` meshes (`Solid.box`, `.prism`, `.pyramid`, `.hull`, `.polyhedron`, `.stepped`), oblique and isometric `Projection`s, back-to-front face ordering and visible/hidden edge classification, with optional cutting planes, `clip` and `cutaway` returning a `Cut` with its cap faces. Convex solids keep a fast path; others go through `solids_mesh.py` and `solids_view.py`.
+- **`solids_mesh.py`**: the mesh work for any closed polyhedron: closed-manifold and flatness checks, outward winding, and cutting faces by planes with caps over the openings.
+- **`solids_view.py`**: hidden lines for any closed polyhedron: face order from pairwise overlaps, and each edge split into visible and hidden stretches by occlusion against nearer faces.
 - **`drawing.py` / `labels.py` / `arrange.py`**: the backend-neutral `PathItem`/`TextItem` model and SVG path parsing shared by the SVG and PDF writers; shared label, badge and title geometry; and the `align()` / `distribute()` helpers.
 
 ### 2.12 Data Plots (`diagrams_as_code.plot`)
@@ -241,7 +242,8 @@ src/
 │   ├── labels.py                   # Label, badge and group-title geometry shared by layout, drawing and audit
 │   ├── drawing.py                  # Backend-neutral PathItem/TextItem, SVG path parsing, arrowheads
 │   ├── solids.py                   # Solids, oblique/isometric projection, hidden-edge classification, clip/cutaway
-│   ├── solids_mesh.py              # Mesh checks, winding, plane cuts with caps, hidden lines for concave solids
+│   ├── solids_mesh.py              # Mesh checks, winding, plane cuts with caps
+│   ├── solids_view.py              # Hidden lines and face order for concave solids
 │   ├── plot.py                     # Plot: data-space axes, curves, areas, fields and bars on a Diagram
 │   ├── draft.py                    # Draft: dimensions, hatching, centerlines, GD&T frames, anatomy outlines
 │   ├── sequence.py                 # SequenceDiagram: UML lifelines, messages, activations, notes, frames

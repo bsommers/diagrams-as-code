@@ -8,7 +8,8 @@ a nearer face covers it.
 
 ``Solid.polyhedron`` checks and winds an irregular solid; ``clip`` and
 ``cutaway`` cut it and say which faces are the caps the cut leaves, so a
-figure can hatch them. The mesh work is in ``solids_mesh``.
+figure can hatch them. The mesh work is in ``solids_mesh``, hidden lines in
+``solids_view``.
 
 Model axes: x to the right, y up, z away from the viewer.
 """
@@ -20,6 +21,7 @@ from functools import cached_property
 from typing import Optional, Sequence
 
 from diagrams_as_code import solids_mesh as _mesh
+from diagrams_as_code import solids_view as _view
 from diagrams_as_code.geometry import Point
 
 Vec3 = tuple[float, float, float]
@@ -411,7 +413,7 @@ class Solid:
     ) -> tuple[list[ProjectedFace], list[ProjectedEdge]]:
         loops = self._outward or self.faces
         normals = [self.normal(i) for i in range(len(self.faces))]
-        front, order, stretches = _mesh.visibility(
+        front, order, stretches = _view.visibility(
             self.vertices, loops, normals, projection.x_axis, projection.y_axis, projection.view
         )
         faces = [
