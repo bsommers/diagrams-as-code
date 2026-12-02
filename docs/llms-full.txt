@@ -3429,6 +3429,7 @@ Full records, including description, theme and formats, are in `examples/index.j
 - examples/org/08_oncall_escalation_rotation.py - On-call escalation ladder with rotation
 - examples/org/09_hiring_funnel.py - Hiring funnel [plot]
 - examples/org/10_conways_law.py - Conway's law
+- examples/org/11_icon_set_reference.py - Organisation icon set
 - examples/physics/01_free_body_incline.py - Free-body diagram on an incline [math]
 - examples/physics/02_projectile_motion.py - Projectile motion [plot, math]
 - examples/physics/03_series_rlc_circuit.py - Series RLC circuit [math]

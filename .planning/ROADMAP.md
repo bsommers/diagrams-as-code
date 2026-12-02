@@ -89,3 +89,22 @@ Process: one plan per phase, no separate research / plan-check / Nyquist documen
 **Success criteria:**
 1. `render_pdf()` output for every technical example opens in standard viewers and matches the SVG.
 2. No runtime dependency added.
+
+## Current and planned milestones (added 2026-12-01)
+
+Shipped since the program above: v0.18.0 through **v0.21.0** (JSON diagram spec, real small caps, `org` icon set, agentic-dev and domain figures; see `docs/CHANGELOG.md`). Same phase gate applies; one PR per milestone, pushed only when the local gate is green and the user has said so.
+
+- [ ] **v0.22.0 — Housekeeping and org reference sheet** (in progress)
+  - `.DS_Store` in `.gitignore`.
+  - Spec MCP tools moved out of `mcp.py` into `mcp_spec.py`; behaviour and the 14-tool list unchanged.
+  - `org` icon reference sheet example, like `project_management/12_icon_set_reference`.
+  - Open decision for the user: delete `origin/main`, `origin/legacy-master`, `origin/feat/crisp-shadows-scale-fonts` or keep them.
+- [ ] **v0.23.0 — Solids: irregular polyhedra and partial clipping plane** (`solids.py`)
+  - Irregular polyhedron from vertices and faces, with painter's-order face sorting.
+  - A clipping plane that cuts a solid partway, with a section-face fill.
+  - Tests first, a focused `examples/primitives/` figure each, a technical figure that uses them, golden image.
+- [ ] **v0.24.0 — Technical figure renumbering** (gap at 01 in `examples/technical/`)
+  - Renumber with `git mv` so history follows; update golden images, `EXTRA_SCRIPTS`, docs links, `examples/index.json`.
+  - Risk: external links to old file names. Check `docs/` and the Pages site, keep a redirect note in the CHANGELOG.
+- [ ] **v0.25.0 — Domain figure growth** (fewest-diagram domains first)
+  - Pick domains from `examples/index.json` counts; rasterize and review every new figure; audit and lint counts stay at 0.

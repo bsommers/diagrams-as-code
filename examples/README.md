@@ -1,15 +1,15 @@
 # Diagrams-as-Code: Domain Examples Gallery
 
-This directory contains 368 example scripts: 144 production-grade architecture, workflow and technical diagrams across 13 primary domains, 121 more in twelve newer galleries (ten domain galleries of 10 plus three agentic-development figures, a clock-domain-crossing, a container supply-chain and a data-mesh figure, 3 sequence diagrams, 12 project-management figures), plus 4 top-level reference scripts, 9 primitive figures, 10 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures, all built entirely using the pure standard-library `diagrams_as_code` engine. Each example generates an SVG vector graphic, PNG rasterized image, and Bill of Materials (BOM) markdown document in `examples/<domain>/`.
+This directory contains 369 example scripts: 144 production-grade architecture, workflow and technical diagrams across 13 primary domains, 122 more in twelve newer galleries (ten domain galleries of 10 plus three agentic-development figures, a clock-domain-crossing, a container supply-chain and a data-mesh figure, 3 sequence diagrams, 12 project-management figures), plus 4 top-level reference scripts, 9 primitive figures, 10 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures, all built entirely using the pure standard-library `diagrams_as_code` engine. Each example generates an SVG vector graphic, PNG rasterized image, and Bill of Materials (BOM) markdown document in `examples/<domain>/`.
 
 ---
 
 ## Suite Summary & Metrics
 
-- **Total Example Scripts:** 368 (144 domain diagrams, 121 newer-gallery diagrams, 4 top-level, 9 primitives, 10 technical, 50 textbook, 30 medical/engineering/CAD)
+- **Total Example Scripts:** 369 (144 domain diagrams, 122 newer-gallery diagrams, 4 top-level, 9 primitives, 10 technical, 50 textbook, 30 medical/engineering/CAD)
 - **Example Directories:** 35 (13 primary domains, 12 newer galleries, `primitives`, `technical`, `medical`, `engineering`, `cad` and the five textbook galleries)
 - **Primary Domains Covered:** 13 (`cloud`, `ai`, `computer`, `datacenter`, `business_process`, `cybersecurity`, `network_engineering`, `iiot`, `database`, `enterprise_architecture`, `manufacturing`, `mind_map`, `computer_science`)
-- **Diagrams per Primary Domain:** 11 (10 manually placed + 1 auto-layout; `ai` has a twelfth, a hand-placed technical figure); the ten newer domain galleries have 10 each ((`agentic_dev` 13; `semiconductor`, `data_engineering` and `devops` 11)), `sequence` 3 and `project_management` 12
+- **Diagrams per Primary Domain:** 11 (10 manually placed + 1 auto-layout; `ai` has a twelfth, a hand-placed technical figure); the ten newer domain galleries have 10 each ((`agentic_dev` 13; `semiconductor`, `data_engineering` and `devops` 11)), `sequence` 3, `org` 11 and `project_management` 12
 - **Themes Available:** 14 (`iiot_dark_gold`, `iiot_light`, `blueprint`, `cyber_slate`, `nord`, `emerald`, `crimson`, `monochrome`, `solarized_light`, `pastel_light`, `dracula`, `synthwave`, `high_contrast`, `paper`); the primitives, technical, textbook, medical, engineering and CAD figures, and most of the newer galleries, use `paper`
 - **Theme Variety per Domain:** at least 3 distinct varieties per primary domain
 - **Built-in Domain Vector Icons:** 92 custom open-source SVG vector icons

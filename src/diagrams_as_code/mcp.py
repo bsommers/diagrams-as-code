@@ -34,6 +34,8 @@ from typing import Any, Callable, Optional, TextIO
 from diagrams_as_code import agent_api
 from diagrams_as_code.audit import DEFECTS
 from diagrams_as_code.cli import discover
+from diagrams_as_code.mcp_spec import (_ISSUES, _SPEC, _SPEC_PATH, _spec, tool_lint_spec,
+                                       tool_render_spec, tool_validate_spec)
 from diagrams_as_code.output import FORMATS
 from diagrams_as_code.sandbox import Limits, SandboxError
 from diagrams_as_code.sandbox import run as run_sandboxed
@@ -279,58 +281,6 @@ def tool_lint_source(root: Path, args: dict, limits: Limits = Limits()) -> Any:
     return {"checked": 1, "count": len(findings), "findings": findings}
 
 
-# --- tools that take a declarative spec (data, not code) ---------------------
-
-def _spec(root: Path, args: dict) -> dict:
-    """The validated spec named by ``spec`` (object or JSON text) or ``path`` (a file)."""
-    from diagrams_as_code import spec as dspec
-
-    if ("spec" in args) == ("path" in args):
-        raise ToolError("give exactly one of 'spec' (the spec itself) or 'path' (a spec file)")
-    try:
-        if "path" in args:
-            target = _inside(root, args["path"], "path")
-            if not target.is_file():
-                raise ToolError(f"{args['path']!r} is not a file", "not_found")
-            if target.stat().st_size > 4 * dspec.model.MAX_SPEC_CHARS:
-                raise ToolError(f"{args['path']!r} is too large to be a spec", "invalid_spec")
-            return dspec.load_spec(target.read_bytes())
-        return dspec.load_spec(args["spec"])
-    except dspec.SpecError as exc:
-        raise ToolError(str(exc), exc.code, exc.line, exc.issues) from None
-
-
-def tool_validate_spec(root: Path, args: dict, limits: Limits = Limits()) -> Any:
-    from diagrams_as_code import spec as dspec
-
-    spec = _spec(root, args)
-    return {**dspec.spec_summary(spec), "normalized": dspec.compact(spec)}
-
-
-def tool_render_spec(root: Path, args: dict, limits: Limits = Limits()) -> Any:
-    spec = _spec(root, {k: v for k, v in args.items() if k in ("spec", "path")})
-    formats, needed, theme, out_dir, inline, name = _render_plan(root, args)
-    if theme:
-        spec["theme"] = theme
-    try:
-        result = run_sandboxed({"op": "render", "spec": spec, "formats": needed,
-                                "stem": name}, limits)
-    except SandboxError as exc:
-        raise _from_sandbox(root, exc) from None
-    return _deliver(root, result, formats, out_dir, inline)
-
-
-def tool_lint_spec(root: Path, args: dict, limits: Limits = Limits()) -> Any:
-    spec = _spec(root, {k: v for k, v in args.items() if k in ("spec", "path")})
-    ignore = set(args.get("ignore") or [])
-    try:
-        result = run_sandboxed({"op": "lint", "spec": spec, "ignore": sorted(ignore)}, limits)
-    except SandboxError as exc:
-        raise _from_sandbox(root, exc) from None
-    findings = result["findings"] + agent_api.findings_json((), result["warnings"])
-    return {"checked": 1, "count": len(findings), "findings": findings}
-
-
 # --- discovery tools ---------------------------------------------------------
 
 def _examples_dir(root: Path) -> Path:
@@ -381,9 +331,6 @@ def _out(props: dict) -> dict:
 
 _STR = {"type": "string"}
 _BOOL = {"type": "boolean"}
-_ISSUES = {"type": "array", "description": "invalid_spec only: every problem found",
-           "items": {"type": "object", "properties": {
-               "path": {**_STR, "description": "JSON pointer into the spec"}, "message": _STR}}}
 _ERROR = {"type": "object", "description": "Present only on failure.",
           "properties": {"code": {"enum": list(agent_api.ERROR_CODES)}, "message": _STR,
                          "line": {"type": "integer", "description": "line of the script "
@@ -398,10 +345,6 @@ _IGNORE = {"type": "array", "items": {"enum": list(DEFECTS)},
 _SOURCE = {**_STR, "description": "Python text defining diagram() -> Diagram (see describe_api, "
            f"get_example); at most {agent_api.MAX_SOURCE_CHARS} characters. It RUNS as arbitrary "
            "Python in the resource-limited sandbox"}
-_SPEC = {"type": ["object", "string"], "description": "A declarative diagram spec (version 1): "
-         "the JSON object itself, or its JSON text. Schema: docs/diagram-spec.schema.json. It "
-         "is data; nothing in it is executed. Give this or 'path'"}
-_SPEC_PATH = {**_STR, "description": "a .json spec file relative to the root, instead of 'spec'"}
 _FINDING = {"type": "object", "properties": {
     "kind": {"enum": list(DEFECTS) + ["layout_warning"]}, "detail": _STR,
     "ids": {"type": "array", "items": _STR, "description": "ids of the elements involved, where known"}}}
