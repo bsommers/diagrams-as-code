@@ -3,7 +3,7 @@
 **Status:** LIVING OPERATIONAL MANIFEST  
 **Specification:** Standard 43 / Tenet 45  
 **Machine-Readable Twin:** [`docs/capabilities.json`](capabilities.json) (Root symlink: `capabilities.json`)  
-**Last Updated:** 2026-12-01 (v0.22.0)  
+**Last Updated:** 2026-12-02 (v0.23.0)  
 
 ---
 
@@ -345,7 +345,7 @@
 
 #### `CAP-DIAG-SPEC`: Declarative JSON Diagram Spec
 - **Status:** `OPERATIONAL`
-- **Target Release:** `v0.22.0`
+- **Target Release:** `v0.23.0`
 - **Python API:** `diagrams_as_code.spec.load_diagram(spec)`, `load_spec`, `validate_spec`, `build_diagram`, `to_spec`, `spec_schema`, `SpecError`
 - **CLI:** `diagrams-as-code render-spec|lint-spec|validate-spec SPEC... [--json]` (`-` reads stdin)
 - **Features:** A diagram described as JSON data, version 1: title, theme, layout (`auto` or `manual`), direction, caption, nodes (id, label, kind, icon, group, size, `at` pin, metadata), edges (from, to, label, style, colour, routing, arrow ends) and nested groups. A layered pipeline (parse, validate, build) produces the same `Diagram` the Python API builds, so output is byte-identical; `to_spec` goes back from a `Diagram` and raises on anything a spec cannot express. Nothing is evaluated. Input is untrusted: text over 1,000,000 characters, nesting over 12 levels, duplicate keys, `NaN`/`Infinity`, unknown keys, more than 250 nodes / 500 edges / 100 groups and over-long strings are refused, and every problem comes back at once as `invalid_spec` with a JSON pointer per issue. MCP: `validate_spec` (in-process), `render_spec` and `lint_spec` (layout runs in the sandbox child for its time and memory limits, since auto-layout cost grows faster than linearly with edges). The JSON Schema [`diagram-spec.schema.json`](diagram-spec.schema.json) is generated from the same constants. JSON only; YAML is not supported. Guide: [diagram-spec.md](diagram-spec.md); examples in `examples/specs/`.

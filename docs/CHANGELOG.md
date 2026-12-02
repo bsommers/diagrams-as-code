@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [v0.23.0] - 2026-12-02
+
 ### Added
 - **Irregular (non-convex) solids.** `Solid.polyhedron(vertices, faces)` takes any closed polyhedron with faces as vertex loops wound either way; it checks each face is flat and every edge is shared by exactly two faces (a `ValueError` names the face or edge otherwise) and winds the faces outwards. `Solid.stepped([(width, height), ...], depth)` builds an L block or a stair, `Solid.prism` accepts a concave base (and rejects one that crosses itself), and `Solid.volume()`, `Solid.area()` and `Solid.convex` measure a solid.
 - **Hidden lines for concave solids.** `project()` on a solid that is not convex orders faces by which hides which where they overlap, and returns each edge as visible and hidden stretches, found by testing it against every nearer face; edges inside one flat face are left out. Convex solids keep the old path, so every existing figure is byte-identical.
