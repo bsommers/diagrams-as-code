@@ -416,6 +416,12 @@ class SolidShape(Primitive):
         box = self._extent()
         self._resize(box.width, box.height)
 
+    def locate(self, point: solids.Vec3) -> Point:
+        """Where the model point is drawn on the canvas, for a leader or a label."""
+        box = self._extent()
+        p = self.projection.point(point) * self.scale
+        return Point(p.x + self.bounds.x - box.x, p.y + self.bounds.y - box.y)
+
     def draw(self, style: Style, theme: Any) -> list[DrawItem]:
         """Draw the projected faces, edges and any section, offset to the element's bounds."""
         faces, edges, plane, sections = self._geometry()

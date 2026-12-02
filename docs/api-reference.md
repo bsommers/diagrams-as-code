@@ -864,6 +864,7 @@ unless ``cap_hatch`` is None, lined at that angle every ``cap_gap`` px.
 Public members:
 
 - `prepare(self) -> None`: Size the element to the projected solid's extent.
+- `locate(self, point: solids.Vec3) -> Point`: Where the model point is drawn on the canvas, for a leader or a label.
 - `draw(self, style: Style, theme: Any) -> list[DrawItem]`: Draw the projected faces, edges and any section, offset to the element's bounds.
 
 ### `Style`

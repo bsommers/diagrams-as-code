@@ -1250,6 +1250,7 @@ unless ``cap_hatch`` is None, lined at that angle every ``cap_gap`` px.
 Public members:
 
 - `prepare(self) -> None`: Size the element to the projected solid's extent.
+- `locate(self, point: solids.Vec3) -> Point`: Where the model point is drawn on the canvas, for a leader or a label.
 - `draw(self, style: Style, theme: Any) -> list[DrawItem]`: Draw the projected faces, edges and any section, offset to the element's bounds.
 
 ### `Style`
@@ -3486,6 +3487,8 @@ Full records, including description, theme and formats, are in `examples/index.j
 - examples/primitives/07_projected_solids.py - Projected solids
 - examples/primitives/08_z_order.py - Z-order
 - examples/primitives/09_align_distribute_units.py - Alignment, grid and units
+- examples/primitives/10_irregular_polyhedra.py - Irregular polyhedra
+- examples/primitives/11_clip_and_cutaway.py - Clipping and cutaways
 - examples/project_management/01_gantt_critical_path.py - Launch plan Gantt chart [gantt]
 - examples/project_management/02_release_train_timeline.py - Release trains 2026 [gantt]
 - examples/project_management/03_incident_timeline.py - Incident timeline [gantt, math]
@@ -3522,3 +3525,4 @@ Full records, including description, theme and formats, are in `examples/index.j
 - examples/technical/09_tensor_shapes.py - Tensor shapes through a small CNN [math]
 - examples/technical/10_geometric_construction.py - Circumcircle of a triangle [math]
 - examples/technical/11_constraint_region.py - Feasible region of a linear program [math]
+- examples/technical/12_cutaway_bearing_block.py - Cutaway of a stepped bearing block [math]

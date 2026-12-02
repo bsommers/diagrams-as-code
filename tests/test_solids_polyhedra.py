@@ -473,3 +473,12 @@ def test_a_ring_is_a_valid_solid_but_a_section_with_a_hole_is_refused():
     _assert_closed_and_wound(cut.solid)
     assert len(cut.caps) == 2 and cut.solid.volume() == pytest.approx(4.0)
     assert _paint_order_is_right(ring, isometric()) > 50
+
+
+def test_locate_puts_model_points_on_the_drawn_solid():
+    with Diagram("t", theme="paper") as d:
+        shape = d.solid(L, scale=20, projection=isometric()).at(50, 70)
+    pts = [shape.locate(v) for v in L.vertices]
+    assert min(p.x for p in pts) == pytest.approx(shape.bounds.x)
+    assert min(p.y for p in pts) == pytest.approx(shape.bounds.y)
+    assert max(p.x for p in pts) == pytest.approx(shape.bounds.right)
