@@ -26,6 +26,7 @@ import math
 from typing import Callable, Optional, Sequence
 
 from diagrams_as_code.diagram import Diagram
+from diagrams_as_code import drawing
 from diagrams_as_code.style import Style
 
 Pt = tuple[float, float]
@@ -68,30 +69,7 @@ def catmull_rom(points: Sequence[Pt], closed: bool = False, tension: float = 1.0
 
 def hatch_segments(polygon: Sequence[Pt], angle: float = 45.0, gap: float = 6.0) -> list[tuple[Pt, Pt]]:
     """Parallel chords of ``polygon`` at ``angle`` degrees, ``gap`` pixels apart (even-odd)."""
-    pts = [(float(x), float(y)) for x, y in polygon]
-    if len(pts) < 3 or gap <= 0:
-        return []
-    th = math.radians(angle)
-    ux, uy = math.cos(th), -math.sin(th)  # along the lines (screen y points down)
-    nx, ny = -uy, ux  # across the lines
-    along = [(x * ux + y * uy, x * nx + y * ny) for x, y in pts]
-    lo = min(a[1] for a in along)
-    hi = max(a[1] for a in along)
-    out: list[tuple[Pt, Pt]] = []
-    k = math.floor(lo / gap) + 1
-    while k * gap < hi:
-        c = k * gap
-        xs: list[float] = []
-        for i in range(len(along)):
-            (s0, t0), (s1, t1) = along[i], along[(i + 1) % len(along)]
-            if (t0 <= c < t1) or (t1 <= c < t0):
-                xs.append(s0 + (c - t0) * (s1 - s0) / (t1 - t0))
-        xs.sort()
-        for a, b in zip(xs[0::2], xs[1::2]):
-            if b - a > 0.5:
-                out.append(((a * ux + c * nx, a * uy + c * ny), (b * ux + c * nx, b * uy + c * ny)))
-        k += 1
-    return out
+    return drawing.hatch_segments(polygon, angle, gap)
 
 
 #: ``gdt_frame`` cell that draws the circular-runout arrow (no font glyph needed).

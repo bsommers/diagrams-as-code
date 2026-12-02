@@ -743,8 +743,10 @@ class Diagram:
         """A point for edges to meet at, drawn as a dot if ``dot``."""
         return self._adopt(Junction("_", x, y, dot=dot, **kwargs), id, "point")
 
-    def solid(self, solid: _solids.Solid, label: str = "", id: Optional[str] = None, **kwargs: Any) -> SolidShape:
-        """A convex solid in parallel projection, hidden edges dashed."""
+    def solid(
+        self, solid: Union[_solids.Solid, _solids.Cut], label: str = "", id: Optional[str] = None, **kwargs: Any
+    ) -> SolidShape:
+        """A solid in parallel projection, hidden edges dashed; a ``Cut`` has its caps hatched."""
         return self._adopt(SolidShape("_", solid, label, **kwargs), id, "solid", group=True)
 
     def cuboid(
