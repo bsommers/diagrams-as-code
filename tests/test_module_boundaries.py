@@ -53,6 +53,7 @@ LAYERS: dict[str, float] = {
     "cli_spec": 6.9,
     "cli": 7,
     "sandbox": 7.2,
+    "mcp_spec": 7.4,
     "mcp": 7.5,
     "__main__": 8,
     "__init__": 8,
@@ -61,7 +62,8 @@ LAYERS: dict[str, float] = {
 #: Upward imports that are known and justified. Shrink it; do not grow it.
 ALLOWED_UPWARD: dict[tuple[str, str], str] = {
     ("elements", "connections"): "a diagram-less `a >> b` builds a bare Edge",
-    ("cli", "mcp"): "`diagrams-as-code mcp` imports the server lazily; mcp reuses cli's discover/load_script",
+    ("mcp_spec", "mcp"): "the spec tools share mcp's ToolError and path/sandbox helpers, imported lazily to avoid a cycle",
+    ("cli", "mcp"):"`diagrams-as-code mcp` imports the server lazily; mcp reuses cli's discover/load_script",
 }
 
 #: Explicitly forbidden imports even if layer numbers would allow them.
