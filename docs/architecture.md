@@ -158,7 +158,8 @@ The routing subsystem computes collision-free trajectories between node ports, s
 
 ### 2.11 Primitives and Solids (`diagrams_as_code.primitives`, `solids`, `drawing`, `labels`, `arrange`)
 - **`primitives.py`**: free `Text`, `Caption`, `Bracket`, `Polygon`, `Polyline`, `Path`, `SolidShape` and `Band` elements, created through `Diagram` helpers such as `diag.text()`, `diag.polygon()` and `diag.band()`. They are drawing, not components, so they never appear in the BOM.
-- **`solids.py`**: convex `Solid` meshes (`Solid.box`, `.prism`, `.pyramid`, `.hull`), oblique and isometric `Projection`s, back-to-front face ordering and visible/hidden edge classification, with optional cutting planes.
+- **`solids.py`**: `Solid` meshes (`Solid.box`, `.prism`, `.pyramid`, `.hull`, `.polyhedron`, `.stepped`), oblique and isometric `Projection`s, back-to-front face ordering and visible/hidden edge classification, with optional cutting planes, `clip` and `cutaway` returning a `Cut` with its cap faces. Convex solids keep a fast path; others go through `solids_mesh.py`.
+- **`solids_mesh.py`**: the mesh work for any closed polyhedron: closed-manifold and flatness checks, outward winding, cutting faces by planes with caps over the openings, and hidden lines by per-edge occlusion against nearer faces.
 - **`drawing.py` / `labels.py` / `arrange.py`**: the backend-neutral `PathItem`/`TextItem` model and SVG path parsing shared by the SVG and PDF writers; shared label, badge and title geometry; and the `align()` / `distribute()` helpers.
 
 ### 2.12 Data Plots (`diagrams_as_code.plot`)
@@ -239,7 +240,8 @@ src/
 │   ├── style.py                    # Style value object and theme -> group -> element cascade
 │   ├── labels.py                   # Label, badge and group-title geometry shared by layout, drawing and audit
 │   ├── drawing.py                  # Backend-neutral PathItem/TextItem, SVG path parsing, arrowheads
-│   ├── solids.py                   # Convex solids, oblique/isometric projection, hidden-edge classification
+│   ├── solids.py                   # Solids, oblique/isometric projection, hidden-edge classification, clip/cutaway
+│   ├── solids_mesh.py              # Mesh checks, winding, plane cuts with caps, hidden lines for concave solids
 │   ├── plot.py                     # Plot: data-space axes, curves, areas, fields and bars on a Diagram
 │   ├── draft.py                    # Draft: dimensions, hatching, centerlines, GD&T frames, anatomy outlines
 │   ├── sequence.py                 # SequenceDiagram: UML lifelines, messages, activations, notes, frames
@@ -306,7 +308,7 @@ examples/
 └── 01_*.py ... 04_*.py             # 4 top-level reference scripts
 ```
 
-In total 369 example scripts in 35 directories: 144 domain diagrams, 107 in the ten newer domain galleries, 3 sequence diagrams, 12 project-management figures, 4 top-level scripts, 9 primitives, 10 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures.
+In total 372 example scripts in 35 directories: 144 domain diagrams, 107 in the ten newer domain galleries, 3 sequence diagrams, 12 project-management figures, 4 top-level scripts, 11 primitives, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures.
 
 ---
 

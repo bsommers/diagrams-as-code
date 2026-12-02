@@ -197,7 +197,7 @@
       "target_release": "v0.1.0",
       "python_api": "examples/",
       "classes": ["Diagram"],
-      "details": "144 executable domain reference diagrams across cloud, ai, computer, datacenter, business_process, cybersecurity, network_engineering, iiot, database, enterprise_architecture, manufacturing, mind_map, and computer_science demonstrating multi-theme styling, BOM generation, and automated test verification. Twelve newer galleries add 122 more (agentic_dev, semiconductor, chemistry, data_engineering, ml_models, devops, biology, chemical_engineering, org, electronics at 10 each, except semiconductor, data_engineering and devops at 11; sequence 3; project_management 11), for 369 example scripts in all.",
+      "details": "144 executable domain reference diagrams across cloud, ai, computer, datacenter, business_process, cybersecurity, network_engineering, iiot, database, enterprise_architecture, manufacturing, mind_map, and computer_science demonstrating multi-theme styling, BOM generation, and automated test verification. Twelve newer galleries add 122 more (agentic_dev, semiconductor, chemistry, data_engineering, ml_models, devops, biology, chemical_engineering, org, electronics at 10 each, except semiconductor, data_engineering and devops at 11; sequence 3; project_management 11), for 372 example scripts in all.",
       "verification": "uv run pytest tests/test_domain_examples.py tests/test_textbook_examples.py"
     },
     {
@@ -316,9 +316,9 @@
       "status": "OPERATIONAL",
       "target_release": "v0.11.0",
       "python_api": "diagrams_as_code.primitives",
-      "classes": ["Text", "Caption", "Bracket", "Polygon", "Polyline", "Path", "Band", "SolidShape", "Solid", "Junction", "AnchorRef", "PathItem", "TextItem"],
-      "details": "Free text, captions and brackets; polygons, polylines and SVG paths; dashed layer bands with side notes; shapes nested in shapes and double borders; edge stroke weight, seven arrowhead styles, two-way arrows and ellipsis connectors; edge ends at fractional side anchors or bare points, shared-trunk fan-out, leaders and splines through given points; convex solids in oblique and isometric projection with hidden-edge dashing, translucent faces and cutting planes; z-order; align(), distribute(), grid snap and px/pt/mm lengths. Nine focused figures in examples/primitives.",
-      "verification": "uv run pytest tests/test_primitives.py tests/test_edge_options.py tests/test_solids.py tests/test_drawing.py tests/test_primitive_examples.py"
+      "classes": ["Text", "Caption", "Bracket", "Polygon", "Polyline", "Path", "Band", "SolidShape", "Solid", "Cut", "Junction", "AnchorRef", "PathItem", "TextItem"],
+      "details": "Free text, captions and brackets; polygons, polylines and SVG paths; dashed layer bands with side notes; shapes nested in shapes and double borders; edge stroke weight, seven arrowhead styles, two-way arrows and ellipsis connectors; edge ends at fractional side anchors or bare points, shared-trunk fan-out, leaders and splines through given points; solids in oblique and isometric projection, convex or not, with hidden-edge dashing, translucent faces, cutting planes, clip and cutaway with hatched cap faces; z-order; align(), distribute(), grid snap and px/pt/mm lengths. Eleven focused figures in examples/primitives.",
+      "verification": "uv run pytest tests/test_primitives.py tests/test_edge_options.py tests/test_solids.py tests/test_solids_polyhedra.py tests/test_drawing.py tests/test_primitive_examples.py"
     },
     {
       "id": "CAP-DIAG-TECHNICAL-FIGURES",
