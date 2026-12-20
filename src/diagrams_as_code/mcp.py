@@ -6,7 +6,9 @@ same operations as the CLI and the Python API: ``list_examples``, ``render``,
 ``lint``, ``list_themes`` and ``list_icons``; and, so a client with no file-write
 tool can still create a diagram, ``render_source`` and ``lint_source`` (script
 text in, result out) plus the discovery tools ``get_example``, ``list_domains``,
-``describe_api`` and ``capabilities``.
+``describe_api`` and ``capabilities``; and ``validate_spec``, ``render_spec`` and
+``lint_spec``, which take a declarative JSON diagram spec (data, not code; see
+:mod:`diagrams_as_code.spec`).
 
 Rendering runs a diagram script, which is arbitrary Python (this includes the
 ``source`` text given to ``render_source`` / ``lint_source``), so every script and
@@ -32,6 +34,8 @@ from typing import Any, Callable, Optional, TextIO
 from diagrams_as_code import agent_api
 from diagrams_as_code.audit import DEFECTS
 from diagrams_as_code.cli import discover
+from diagrams_as_code.mcp_spec import (_ISSUES, _SPEC, _SPEC_PATH, _spec, tool_lint_spec,
+                                       tool_render_spec, tool_validate_spec)
 from diagrams_as_code.output import FORMATS
 from diagrams_as_code.sandbox import Limits, SandboxError
 from diagrams_as_code.sandbox import run as run_sandboxed
@@ -52,10 +56,11 @@ class ToolError(Exception):
     """A failure the client should see as a tool result with ``isError`` set."""
 
     def __init__(self, message: str, code: str = "invalid_argument",
-                 line: Optional[int] = None) -> None:
+                 line: Optional[int] = None, issues: Optional[list] = None) -> None:
         super().__init__(message)
         self.code = code
         self.line = line
+        self.issues = issues
 
 
 def _inside(root: Path, raw: Any, what: str) -> Path:
@@ -200,8 +205,11 @@ def _source(args: dict) -> str:
     return src
 
 
-def tool_render_source(root: Path, args: dict, limits: Limits = Limits()) -> Any:
-    src = _source(args)
+def _render_plan(root: Path, args: dict) -> tuple:
+    """Check the output arguments of render_source / render_spec.
+
+    Returns ``(formats, needed, theme, out_dir, inline, name)``.
+    """
     formats = args.get("formats") or ["svg"]
     bad = sorted(set(formats) - set(FORMATS))
     if bad:
@@ -221,13 +229,25 @@ def tool_render_source(root: Path, args: dict, limits: Limits = Limits()) -> Any
             agent_api.plain_name(name, "name")
         except ValueError as exc:
             raise ToolError(str(exc)) from None
-    wanted = set(formats)
-    needed = [f for f in FORMATS if f in wanted | ({"svg"} if inline else set())]
+    needed = [f for f in FORMATS if f in set(formats) | ({"svg"} if inline else set())]
+    return formats, needed, theme, out_dir, inline, name
+
+
+def tool_render_source(root: Path, args: dict, limits: Limits = Limits()) -> Any:
+    src = _source(args)
+    formats, needed, theme, out_dir, inline, name = _render_plan(root, args)
     try:
         result = run_sandboxed({"op": "render", "source": src, "formats": needed,
                                 "theme": theme, "stem": name}, limits)
     except SandboxError as exc:
         raise _from_sandbox(root, exc) from None
+    return _deliver(root, result, formats, out_dir, inline)
+
+
+def _deliver(root: Path, result: dict, formats: list, out_dir: Optional[Path],
+             inline: bool) -> dict:
+    """Write a sandbox render result under ``out_dir`` and/or return its text inline."""
+    wanted = set(formats)
     stem = result["stem"]
     out: dict = {"stem": stem, "written": []}
     if out_dir is not None:
@@ -313,7 +333,9 @@ _STR = {"type": "string"}
 _BOOL = {"type": "boolean"}
 _ERROR = {"type": "object", "description": "Present only on failure.",
           "properties": {"code": {"enum": list(agent_api.ERROR_CODES)}, "message": _STR,
-                         "line": {"type": "integer", "description": "line of the script that raised"}},
+                         "line": {"type": "integer", "description": "line of the script "
+                                  "that raised, or of a JSON syntax error in a spec"},
+                         "issues": _ISSUES},
           "required": ["code", "message"]}
 _FORMATS = {"type": "array", "items": {"enum": list(FORMATS)}, "uniqueItems": True,
             "description": "svg, png, pdf (binary: need out) and bom (a Markdown bill of materials)"}
@@ -382,6 +404,39 @@ TOOLS: dict[str, tuple[str, dict, Optional[dict], ToolFn]] = {
         _out({"checked": {"type": "integer"}, "count": {"type": "integer"},
               "findings": {"type": "array", "items": _FINDING}}),
         tool_lint_source),
+    "validate_spec": (
+        "Check a declarative JSON diagram spec without rendering it: every problem comes back "
+        "at once as error.issues (JSON pointer and message, code invalid_spec). On success, "
+        "the counts and the normalized spec with defaults left out. Cheap; nothing runs.",
+        _schema({"spec": _SPEC, "path": _SPEC_PATH}),
+        _out({"valid": _BOOL, "version": {"type": "integer"}, "title": _STR, "theme": _STR,
+              "layout": _STR, "direction": _STR, "nodes": {"type": "integer"},
+              "edges": {"type": "integer"}, "groups": {"type": "integer"},
+              "normalized": {"type": "object"}}),
+        tool_validate_spec),
+    "render_spec": (
+        "Render a declarative JSON diagram spec (nodes, edges, groups: data, not Python). "
+        "The spec is validated first (errors as in validate_spec); its layout runs under the "
+        "same time and memory limits as render_source. Returns the SVG inline (default when "
+        "'out' is omitted) and/or writes files under 'out'. Output is byte-identical to "
+        "`diagrams-as-code render-spec`.",
+        _schema({"spec": _SPEC, "path": _SPEC_PATH, "formats": _FORMATS, "theme": _THEME,
+                 "inline": {**_BOOL, "description": "return the SVG (and bom) text; default "
+                            "true when 'out' is omitted, false otherwise"},
+                 "out": {**_STR, "description": "directory under the root to write files into"},
+                 "name": {**_STR, "description": "output file stem; default 'spec'"}}),
+        _out({"stem": _STR, "written": {"type": "array", "items": {"type": "object", "properties": {
+                  "format": _STR, "file": _STR}}},
+              "svg": _STR, "svg_truncated": _BOOL, "svg_chars": {"type": "integer"},
+              "bom": _STR, "bom_truncated": _BOOL}),
+        tool_render_spec),
+    "lint_spec": (
+        "Lay out a declarative JSON diagram spec and report visual defects as structured "
+        "findings (kind, detail, element ids). Validation errors as in validate_spec.",
+        _schema({"spec": _SPEC, "path": _SPEC_PATH, "ignore": _IGNORE}),
+        _out({"checked": {"type": "integer"}, "count": {"type": "integer"},
+              "findings": {"type": "array", "items": _FINDING}}),
+        tool_lint_spec),
     "get_example": (
         "Return one gallery example's script text and its committed SVG: a working template to "
         "adapt for render_source. Find names with list_domains.",
@@ -435,9 +490,11 @@ def _validate(args: dict, schema: dict) -> None:
         if key not in props:
             raise ToolError(f"unknown argument {key!r}; allowed: {', '.join(props) or 'none'}")
         spec = props[key]
-        want = _JSON_TYPES.get(spec.get("type", ""))
-        if want and (not isinstance(value, want) or (want is int and isinstance(value, bool))):
-            raise ToolError(f"{key} must be a {spec['type']}")
+        kinds = spec.get("type", [])
+        kinds = [kinds] if isinstance(kinds, str) else kinds
+        wants = tuple(_JSON_TYPES[k] for k in kinds if k in _JSON_TYPES)
+        if wants and (not isinstance(value, wants) or (int in wants and isinstance(value, bool))):
+            raise ToolError(f"{key} must be a {' or '.join(kinds)}")
         if "enum" in spec and value not in spec["enum"]:
             raise ToolError(f"{key} {value!r} is not one of: {', '.join(map(str, spec['enum']))}")
         if isinstance(value, list) and "enum" in spec.get("items", {}):
@@ -500,6 +557,8 @@ class Server:
                 data = fn(self.root, args, self.limits)
         except ToolError as exc:
             error = agent_api.error_dict(exc.code, _clean(self.root, str(exc)), exc.line)
+            if exc.issues:
+                error["issues"] = exc.issues
         except Exception as exc:
             error = agent_api.error_dict("internal_error",
                                          _clean(self.root, f"{type(exc).__name__}: {exc}"))

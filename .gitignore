@@ -12,3 +12,6 @@ scratch/
 # which rasterizer backend is installed, so they are not a reliable artifact.
 examples/**/*.png
 graphify-out/
+
+# macOS
+.DS_Store

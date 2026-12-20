@@ -171,6 +171,8 @@ For figures in papers and specifications. Each has a focused example in [`exampl
 
 **Solids.** `d.cuboid("label", 120, 80, 90)` draws a box in oblique projection with the edges behind it dashed. `d.solid(Solid.hull(points), projection=isometric(), style=Style(fill="#DCE6F2", fill_opacity=0.55))` draws any convex solid; `Solid.box`, `.prism` and `.pyramid` build common ones. `cut=((0, 15, 0), (0, 1, 0)), cut_size=95` draws a cutting plane through a point with a normal, and outlines the section. Model axes: x right, y up, z away from the viewer.
 
+**Irregular solids and cutaways.** `Solid.polyhedron(vertices, faces)` builds any closed solid, convex or not; it raises `ValueError` naming the face or edge when a face is not flat or an edge is not shared by exactly two faces. `Solid.stepped([(90, 30), (35, 100)], 70)` is an L block and `Solid.prism` accepts a concave base. `solid.clip(point, normal)` keeps the part behind a plane and `solid.cutaway(corner_planes((60, 40, 50)))` removes one corner; both return a `Cut` whose `caps` are the faces the cut left. `d.solid(cut, cap_fill="#D9D9D9", cap_hatch=45)` fills and hatches them. `solid.sections(point, normal)` lists every section polygon (a U cut across its prongs has two), and `volume()` and `area()` measure a solid.
+
 **Paint order.** Shapes are painted in the order declared; `z=` overrides it. A shape with `z` below zero, or one that contains other shapes, goes under the edges, and an edge with `z` above zero goes over the nodes. `obstacle=False` lets edges cross a shape instead of going round it, as for a backdrop.
 
 **Arranging and units.** `distribute([a, b, c], "right", gap=30, align="bottom")` chains elements with equal gaps and `align([a, b], "left")` lines edges up; position the first element yourself. `Diagram(grid=10)` snaps every corner to a 10 px grid. Sizes and positions accept units: `d.shape("A", "30mm", "12mm").at("15mm", "15mm")`, `size="9pt"`; `mm()`, `pt()` and `to_px()` convert numbers.
@@ -253,7 +255,7 @@ Select with `Diagram(..., theme="nord")`, override single colours with `theme_ov
 
 ## Icons
 
-Seventy-three built-in 24×24 vector icons across nine domains: `ai`, `business_process`, `cloud`, `computer`, `cybersecurity`, `datacenter`, `iiot`, `network_engineering`, `project_management`.
+Ninety-two built-in 24×24 vector icons across ten domains: `ai`, `business_process`, `cloud`, `computer`, `cybersecurity`, `datacenter`, `iiot`, `network_engineering`, `org`, `project_management`.
 
 ```bash
 uv run diagrams-as-code icons                    # all icons: name, domain, description
@@ -307,7 +309,7 @@ uv run diagrams-as-code mcp --root .     # stdio server; confine it to this dire
 {"mcpServers": {"diagrams-as-code": {"command": "uv", "args": ["run", "diagrams-as-code", "mcp"]}}}
 ```
 
-It offers eleven tools: `list_examples`, `render`, `lint`, `list_themes` and `list_icons`, which map onto the CLI commands of the same names, plus `render_source`, `lint_source`, `get_example`, `list_domains`, `describe_api` and `capabilities`, which need no file system. Failures come back as `{error: {code, message}}`. `render` writes beside the script unless `out` is given. Every path is confined to `--root` (default: the current directory), and each script runs in a resource-limited child process (`--timeout`, default 60 s; `--memory-mb`, default 2048). That is a resource limit, not file or network isolation, so only point it at scripts you trust. Details: [running.md](running.md#7-driving-it-from-an-mcp-client).
+It offers fourteen tools: `list_examples`, `render`, `lint`, `list_themes` and `list_icons`, which map onto the CLI commands of the same names, plus `render_source`, `lint_source`, `get_example`, `list_domains`, `describe_api` and `capabilities`, which need no file system, and `validate_spec`, `render_spec` and `lint_spec`, which take a declarative JSON diagram spec (data, not code; see [diagram-spec.md](diagram-spec.md)). Failures come back as `{error: {code, message}}`. `render` writes beside the script unless `out` is given. Every path is confined to `--root` (default: the current directory), and each script runs in a resource-limited child process (`--timeout`, default 60 s; `--memory-mb`, default 2048). That is a resource limit, not file or network isolation, so only point it at scripts you trust. Details: [running.md](running.md#7-driving-it-from-an-mcp-client).
 
 ## Troubleshooting
 

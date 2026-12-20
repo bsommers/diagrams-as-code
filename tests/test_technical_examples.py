@@ -1,4 +1,4 @@
-"""The technical figures: ten figures; the reference reproduction lives in examples/ai/12 (EX-01, EX-02)."""
+"""The technical figures: eleven figures; the reference reproduction lives in examples/ai/12 (EX-01, EX-02)."""
 from __future__ import annotations
 
 import importlib.util
@@ -24,6 +24,7 @@ FIGURES = [
     "09_tensor_shapes",
     "10_geometric_construction",
     "11_constraint_region",
+    "12_cutaway_bearing_block",
 ]
 
 
@@ -34,7 +35,7 @@ def _load(path: Path):
     return module
 
 
-def test_the_reference_figure_and_ten_more_are_present():
+def test_the_reference_figure_and_eleven_more_are_present():
     assert [p.stem for p in SCRIPTS] == FIGURES
 
 
@@ -87,7 +88,7 @@ def test_reference_figure_has_every_element_of_the_reference():
         "Local Agent Runtime", "Agentic Runtime & Local Orchestrator", "Dispatched AI Agents / Swarms",
         "Proposed Transition", "2-way", "Policy Decision Function", "Compute safe execution space",
         "Approved Execution / Side Effects", "Deterministic Truncation",
-        "FIGURE 1: Endpoint-Native Composition Enforcement Architecture for Agentic Trajectories",
+        "Figure 1: Endpoint-Native Composition Enforcement Architecture for Agentic Trajectories",
     ):
         assert wanted in flat, wanted
     kinds = [s.kind for s in diagram.shapes]

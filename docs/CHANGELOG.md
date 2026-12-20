@@ -13,8 +13,43 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 - `Diagram(shadow=, scale=, font_family=, font_file=)` and the same keywords on `Diagram.configure()`; CLI flags `--shadow`, `--scale`, `--font`, `--font-file` on `render`; env vars `DIAGRAMS_AS_CODE_SHADOW`, `DIAGRAMS_AS_CODE_SCALE`, `DIAGRAMS_AS_CODE_FONT`, `DIAGRAMS_AS_CODE_FONT_FILE`. `font_file` embeds a local `.woff2/.woff/.ttf/.otf` as a base64 `@font-face`, or links an http(s) URL.
+
+## [v0.23.0] - 2026-12-02
+
+### Added
+- **Irregular (non-convex) solids.** `Solid.polyhedron(vertices, faces)` takes any closed polyhedron with faces as vertex loops wound either way; it checks each face is flat and every edge is shared by exactly two faces (a `ValueError` names the face or edge otherwise) and winds the faces outwards. `Solid.stepped([(width, height), ...], depth)` builds an L block or a stair, `Solid.prism` accepts a concave base (and rejects one that crosses itself), and `Solid.volume()`, `Solid.area()` and `Solid.convex` measure a solid.
+- **Hidden lines for concave solids.** `project()` on a solid that is not convex orders faces by which hides which where they overlap, and returns each edge as visible and hidden stretches, found by testing it against every nearer face; edges inside one flat face are left out. Convex solids keep the old path, so every existing figure is byte-identical.
+- **Clipping and cutaways with caps.** `Solid.clip(point, normal)` cuts face by face and closes the opening with cap faces (several for a concave solid); `Solid.cutaway(planes)` removes only the part in front of all the planes, and `corner_planes(point, toward)` builds the three for a corner (two for a wedge). Both return a `Cut` (`solid`, `caps`, `cap_polygons()`). `Solid.sections()` lists every section polygon; `section()` raises when a concave solid is cut in several pieces. `clipped()` keeps its convex result and uses `clip()` otherwise. A section with a hole is refused with a clear error.
+- `d.solid(cut, cap_fill=..., cap_hatch=45, cap_gap=5)` fills and hatches the cap faces (`caps=` for any face indices); `SolidShape.locate(point)` gives the canvas point of a model point, for leaders.
+- `examples/primitives/10_irregular_polyhedra.py`, `examples/primitives/11_clip_and_cutaway.py` and `examples/technical/12_cutaway_bearing_block.py` (with a golden image): 372 example scripts in all; 2385 tests. Tests: `tests/test_solids_polyhedra.py` (validation, divergence-theorem volume and area, manifoldness, clip and cutaway results, visibility of an L block in isometric and oblique, paint order checked against ray-cast depth, determinism, and the convex path compared with the old algorithm).
+
+### Changed
+- The mesh work lives in two new modules below `solids`: `solids_mesh.py` (checks, winding, plane cuts; layer 0.25) and `solids_view.py` (hidden lines; layer 0.3). `hatch_segments` moved to `drawing` so solids can hatch their caps; `diagrams_as_code.draft.hatch_segments` is unchanged.
+
+## [v0.22.0] - 2026-12-01
+
+### Added
+- `examples/org/11_icon_set_reference.py`: a reference sheet of the 19 `org` icons (name, description, a 56 px and a native 24 px copy; read from `ShapeLibrary._ICON_CATALOG`, so a new icon appears automatically), modelled on `project_management/12_icon_set_reference` (369 example scripts in all; 2313 tests). No engine change.
+
+### Changed
+- The declarative-spec MCP handlers (`validate_spec`, `render_spec`, `lint_spec`) moved from `mcp.py` into `mcp_spec.py` (661 to 604 lines). Tool names, schemas, error codes and the 14-tool list are unchanged.
+- `.DS_Store` is git-ignored.
+
+## [v0.21.0] - 2026-11-30
+
+### Changed
+- `small_caps=True` (`Text`, `Caption`, `TextStyle`) is now real small caps: lower-case letters are drawn as upper-case glyphs at 0.8 em of the text size, capitals, numerals and punctuation at full size, as separate sized runs, so SVG, PDF and PNG agree and measurement, centring and wrapping are exact. It only upper-cased before, so output changes wherever the flag is used. `examples/ai/12` now sets its caption in small caps ("Figure 1: ..."); its golden image needs regenerating.
+
+### Added
+- **Declarative JSON diagram specs** (`diagrams_as_code.spec`, capability `CAP-DIAG-SPEC`): describe a diagram as data (version 1: title, theme, layout, direction, caption, nodes with kind/icon/group/size/pin/metadata, edges with label/style/colour/routing/arrow ends, nested groups) and render it without writing or executing Python. A layered pipeline: `parse_spec` (JSON only; size, nesting-depth, duplicate-key and NaN checks), `validate_spec` (every problem at once, each with a JSON pointer; checks icons, themes and label math too) and `build_diagram` (public API only, so output is byte-identical to the equivalent script); `to_spec` exports a `Diagram` back and refuses what a spec cannot express. Untrusted-input caps: 1,000,000 characters, 12 nesting levels, 250 nodes, 500 edges, 100 groups, 8 group levels.
+- CLI `render-spec`, `lint-spec` and `validate-spec` (files, directories or `-` for stdin; same flags and `--json` contract as `render`/`lint`, plus `--name`). MCP tools `validate_spec`, `render_spec` and `lint_spec` (14 tools in all), taking the spec as an object, JSON text or a file under `--root`; layout runs in the existing sandbox child for its timeout and memory caps, since auto-layout time grows faster than linearly with edges. New stable error code `invalid_spec`, whose error object also carries `issues`.
+- `docs/diagram-spec.md` (guide) and `docs/diagram-spec.schema.json` (JSON Schema draft 2020-12, generated by `tools/build_agent_docs.py` from the same constants as the validator); a spec section in `docs/for-agents.md`; three example specs in `examples/specs/` with rendered SVG and BOM. Tests: `tests/test_spec.py`, `tests/test_spec_interfaces.py`.
 - **Moved** the composition-enforcement reference figure from `examples/technical/01` to `examples/ai/12` (technical figures now 10, numbered 02-11).
 - `examples/ai/12_composition_enforcement_architecture.py`: the endpoint-native composition enforcement figure (four dashed layer bands, formulas, cuboid, clipped polyhedron, policy decision function) as a hand-placed `paper` figure in the AI gallery (363 example scripts in all). No engine change.
+- **Golden image for `examples/ai/12`**: `tools/golden_images.py` gains an explicit `EXTRA_SCRIPTS` list (only that script, not all of `examples/ai`), so the composition-enforcement figure is pinned again (`tests/golden/ai/12_composition_enforcement_architecture.png`; 11 golden images). The stray-image test checks technical + ai/12.
+- **`org` icon domain, 19 icons** (92 icons across 10 domains): `team`, `department`, `org_chart`, `manager`, `reporting_line`, `role`, `headcount`, `committee`, `approval`, `handoff`, `raci`, `policy`, `inspection`, `budget`, `objective`, `onboarding`, `vendor`, `customer`, `escalation`. Same 24x24 grid, 2 px stroke and `currentColor` as the existing set; no new aliases. `icons/` regenerated by `tools/generate_icons.py`; `tests/test_org_icons.py` checks each icon renders, is catalogued, has a generated file and stays inside the viewBox.
+- `examples/agentic_dev/11-13`: an MCP client/server session (sequence diagram: initialize, tools/list, tools/call with progress notifications, list-changed), an agent evaluation loop (dataset, run, trace, graders, metrics, regression gate, feedback) and an OpenTelemetry span waterfall for one agent run (368 example scripts in all with the agentic_dev figures). No engine change.
+- Three new example figures (368 example scripts in all with the agentic_dev figures), all `paper` theme with computed values and no engine change: `examples/semiconductor/11_clock_domains_and_cdc.py` (PLL, dividers, synchronous and asynchronous clock domains, and the timing of a two-flop synchronizer crossing), `examples/devops/11_container_supply_chain_slsa.py` (source, hermetic build, SBOM, provenance, cosign signing, registry, admission policy and SLSA build levels) and `examples/data_engineering/11_data_mesh_scd2.py` (a data mesh with an SCD Type 2 `dim_customer` table showing `valid_from`, `valid_to` and `is_current`).
 
 ## [v0.20.0] - 2026-11-24
 

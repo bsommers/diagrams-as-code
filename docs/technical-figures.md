@@ -1,6 +1,6 @@
 # Technical figures
 
-How to draw a precise, paper-style figure: black on white, typeset formulas, layer bands, nested panels, solids, leader lines and a caption. Ten worked examples are in [`examples/technical/`](../examples/technical/), with the rendered SVG, PNG and BOM beside each script.
+How to draw a precise, paper-style figure: black on white, typeset formulas, layer bands, nested panels, solids, leader lines and a caption. Eleven worked examples are in [`examples/technical/`](../examples/technical/), with the rendered SVG, PNG and BOM beside each script.
 
 | Figure | Script | Shows |
 |---|---|---|
@@ -14,6 +14,7 @@ How to draw a precise, paper-style figure: black on white, typeset formulas, lay
 | 9 | `09_tensor_shapes.py` | Tensor shapes through a convolutional network, as solids. |
 | 10 | `10_geometric_construction.py` | A geometric construction from computed coordinates. |
 | 11 | `11_constraint_region.py` | A feasible region with constraints and an objective, beside a block diagram. |
+| 12 | `12_cutaway_bearing_block.py` | A concave part cut open by a corner cutaway and a half section, with hatched caps. |
 
 The primitives these use are described one at a time in the [user guide](user-guide.md#technical-drawing-primitives) and shown in [`examples/primitives/`](../examples/primitives/). Formulas are covered in the [math markup reference](math-markup.md).
 
@@ -26,6 +27,8 @@ with Diagram("Control loop", theme="paper") as diag:
     ...
     diag.caption("**Figure 2:** Closed-loop control", small_caps=True)
 ```
+
+`small_caps=True` sets real small caps: lower-case letters become upper-case glyphs at 0.8 of the caption size, while capitals, numerals and punctuation keep full size. These are ordinary text runs in the same font, so SVG, PDF and PNG all draw them alike and the width used for centring and wrapping includes the smaller letters. (Before v0.21 the flag only upper-cased the text, so every letter was full height.)
 
 `paper` gives black hairlines on white, square corners and no shadows. Leave the canvas size off: it is fitted to the drawing, caption included. Add `pixel_snap=True` if 1 px lines must fall exactly on pixels in a PNG.
 
@@ -74,6 +77,8 @@ A leader or a curve may end at a point inside the shape it refers to: `diag.lead
 ## 6. Solids and free outlines
 
 - `diag.cuboid("label", width, height, depth)` and `diag.solid(Solid.hull(points), projection=oblique(35, 0.55))` draw convex solids with hidden edges dashed. `cut=(point, normal)` draws a cutting plane and its section.
+- Solids need not be convex. `Solid.polyhedron(vertices, faces)` takes any closed solid (faces as vertex loops, wound either way; it checks they are flat and close up), `Solid.stepped([(w, h), ...], depth)` builds an L or a stair, and `Solid.prism` takes a concave base. Faces are painted in the order they hide each other, and an edge partly behind a nearer face is dashed only where it is hidden.
+- To cut one open, `solid.clip(point, normal)` keeps the part behind a plane and `solid.cutaway(corner_planes((x, y, z)))` takes out one corner (two planes take out a wedge). Both return a `Cut`; pass it to `diag.solid(cut, cap_fill="#D6D6D6", cap_hatch=45)` and the cut faces are filled and lined as a section. `shape.locate((x, y, z))` gives the canvas point of a model point, for a leader. See [`12_cutaway_bearing_block.py`](../examples/technical/12_cutaway_bearing_block.py).
 - `diag.polygon(points)`, `diag.polyline(points)` and `diag.path("M ... A ... Z")` draw free outlines: waveforms, regions, circles and arcs. They are drawing, not nodes, so they may overlap each other and be written on.
 
 ## 7. Check the figure
@@ -112,7 +117,7 @@ What the linter does not count: shapes nested with `inside()`, captions and poin
 uv run python examples/technical/02_control_loop.py     # writes svg, png and a README
 ```
 
-**Pin it.** Each figure in `examples/technical/` has a golden image in `tests/golden/technical/`. The test suite renders the figure and compares the two, so an engine change that moves a line fails a test and shows up as a changed picture in review.
+**Pin it.** Each figure in `examples/technical/` has a golden image in `tests/golden/technical/`, as does `examples/ai/12_composition_enforcement_architecture.py` in `tests/golden/ai/`. The test suite renders the figure and compares the two, so an engine change that moves a line fails a test and shows up as a changed picture in review.
 
 ```bash
 uv run python tools/golden_images.py            # compare and print a table

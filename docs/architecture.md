@@ -52,7 +52,7 @@
 +---------------------------------------+ +-----------------------------------------+
 |            SVGRenderer                | |             BOMGenerator                |
 |  - Theme Palette Injection (14)       | |  - Component Inventory Assembly         |
-|  - Standalone Vector Icons (73)       | |  - Metadata Attribute Extraction        |
+|  - Standalone Vector Icons (92)       | |  - Metadata Attribute Extraction        |
 |  - Dynamic SVG Defs & Shadow Filters  | |  - Protocol & Connection Mapping        |
 |  - Multi-line <tspan> Anti-Spill Wrap | |  - Markdown Table & JSON Serialization  |
 |  - Interactive Pan/Zoom & Minimap HUD | +-----------------------------------------+
@@ -87,7 +87,7 @@
 
 ### 2.3 Vector Shape & Icon Library (`diagrams_as_code.shapes`)
 - Pure SVG path emitters for boxes (with customizable corner radii), database cylinders (multi-tiered storage drums), server racks (individual blade unit partitions), decision diamonds, and clouds.
-- Built-in library of 73 handcrafted 24x24 open-source vector icons spanning 9 domains (`cloud`, `ai`, `computer`, `datacenter`, `business_process`, `cybersecurity`, `network_engineering`, `iiot`, `project_management`).
+- Built-in library of 92 handcrafted 24x24 open-source vector icons spanning 10 domains (`cloud`, `ai`, `computer`, `datacenter`, `business_process`, `cybersecurity`, `network_engineering`, `iiot`, `project_management`, `org`).
 - Extensible custom icon loading via SVG files or entire directories.
 
 ### 2.4 Hierarchical Grouping (`diagrams_as_code.groups`)
@@ -158,7 +158,9 @@ The routing subsystem computes collision-free trajectories between node ports, s
 
 ### 2.11 Primitives and Solids (`diagrams_as_code.primitives`, `solids`, `drawing`, `labels`, `arrange`)
 - **`primitives.py`**: free `Text`, `Caption`, `Bracket`, `Polygon`, `Polyline`, `Path`, `SolidShape` and `Band` elements, created through `Diagram` helpers such as `diag.text()`, `diag.polygon()` and `diag.band()`. They are drawing, not components, so they never appear in the BOM.
-- **`solids.py`**: convex `Solid` meshes (`Solid.box`, `.prism`, `.pyramid`, `.hull`), oblique and isometric `Projection`s, back-to-front face ordering and visible/hidden edge classification, with optional cutting planes.
+- **`solids.py`**: `Solid` meshes (`Solid.box`, `.prism`, `.pyramid`, `.hull`, `.polyhedron`, `.stepped`), oblique and isometric `Projection`s, back-to-front face ordering and visible/hidden edge classification, with optional cutting planes, `clip` and `cutaway` returning a `Cut` with its cap faces. Convex solids keep a fast path; others go through `solids_mesh.py` and `solids_view.py`.
+- **`solids_mesh.py`**: the mesh work for any closed polyhedron: closed-manifold and flatness checks, outward winding, and cutting faces by planes with caps over the openings.
+- **`solids_view.py`**: hidden lines for any closed polyhedron: face order from pairwise overlaps, and each edge split into visible and hidden stretches by occlusion against nearer faces.
 - **`drawing.py` / `labels.py` / `arrange.py`**: the backend-neutral `PathItem`/`TextItem` model and SVG path parsing shared by the SVG and PDF writers; shared label, badge and title geometry; and the `align()` / `distribute()` helpers.
 
 ### 2.12 Data Plots (`diagrams_as_code.plot`)
@@ -239,7 +241,9 @@ src/
 │   ├── style.py                    # Style value object and theme -> group -> element cascade
 │   ├── labels.py                   # Label, badge and group-title geometry shared by layout, drawing and audit
 │   ├── drawing.py                  # Backend-neutral PathItem/TextItem, SVG path parsing, arrowheads
-│   ├── solids.py                   # Convex solids, oblique/isometric projection, hidden-edge classification
+│   ├── solids.py                   # Solids, oblique/isometric projection, hidden-edge classification, clip/cutaway
+│   ├── solids_mesh.py              # Mesh checks, winding, plane cuts with caps
+│   ├── solids_view.py              # Hidden lines and face order for concave solids
 │   ├── plot.py                     # Plot: data-space axes, curves, areas, fields and bars on a Diagram
 │   ├── draft.py                    # Draft: dimensions, hatching, centerlines, GD&T frames, anatomy outlines
 │   ├── sequence.py                 # SequenceDiagram: UML lifelines, messages, activations, notes, frames
@@ -298,7 +302,7 @@ examples/
 ├── technical/                      # 11 complete paper-style figures
 ├── calculus_math/ differential_equations/ physics/ finance/ logic/   # 50 textbook figures (10 each, Plot-based)
 ├── medical/ engineering/ cad/      # 30 Draft/Plot figures (10 each)
-├── agentic_dev/ data_engineering/ ml_models/ devops/   # 10 figures each (agent patterns, pipelines, models, delivery)
+├── agentic_dev/ data_engineering/ ml_models/ devops/   # 10 figures each, agentic_dev 13 (agent patterns, pipelines, models, delivery)
 ├── semiconductor/ chemistry/ biology/ chemical_engineering/ electronics/   # 10 figures each (Draft/Plot, paper theme)
 ├── org/                            # 10 organisation figures (paper theme)
 ├── sequence/                       # 3 SequenceDiagram figures
@@ -306,7 +310,7 @@ examples/
 └── 01_*.py ... 04_*.py             # 4 top-level reference scripts
 ```
 
-In total 362 example scripts in 35 directories: 144 domain diagrams, 100 in the ten newer domain galleries, 3 sequence diagrams, 12 project-management figures, 4 top-level scripts, 9 primitives, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures.
+In total 372 example scripts in 35 directories: 144 domain diagrams, 107 in the ten newer domain galleries, 3 sequence diagrams, 12 project-management figures, 4 top-level scripts, 11 primitives, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures.
 
 ---
 

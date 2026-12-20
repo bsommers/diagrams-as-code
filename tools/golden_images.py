@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Golden images: a stored picture of every technical figure, compared on each test run.
+"""Golden images: a stored picture of every technical figure (and the ai/12 figure), compared on each test run.
 
     uv run python tools/golden_images.py            # compare, print a table
     uv run python tools/golden_images.py --check    # the same, exit 1 on a difference
@@ -34,6 +34,8 @@ GOLDEN_DIR = REPO / "tests" / "golden"
 FONT_DIR = REPO / "tests" / "fixtures" / "fonts"
 #: Example folders whose figures have a golden image.
 FOLDERS = ("technical",)
+#: Single scripts outside those folders that also have a golden image.
+EXTRA_SCRIPTS = ("ai/12_composition_enforcement_architecture.py",)
 
 WIDTH = 800
 CHANNEL_TOLERANCE = 48
@@ -43,7 +45,9 @@ _SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 def scripts() -> list[Path]:
-    return sorted(p for folder in FOLDERS for p in (REPO / "examples" / folder).glob("*.py"))
+    found = [p for folder in FOLDERS for p in (REPO / "examples" / folder).glob("*.py")]
+    found += [REPO / "examples" / extra for extra in EXTRA_SCRIPTS]
+    return sorted(found)
 
 
 def golden_path(script: Path) -> Path:

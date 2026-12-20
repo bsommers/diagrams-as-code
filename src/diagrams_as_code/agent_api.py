@@ -24,6 +24,7 @@ from typing import Any, Iterable, Optional
 #: Stable machine-readable error codes. A client may switch on these.
 ERROR_CODES: tuple[str, ...] = (
     "invalid_argument",    # a missing, mistyped or out-of-range argument
+    "invalid_spec",        # a declarative diagram spec failed to parse or validate
     "path_outside_root",   # a path resolves outside the server root
     "not_found",           # a named path, example or capability does not exist
     "no_scripts",          # a directory holds no diagram scripts

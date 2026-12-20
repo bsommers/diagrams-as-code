@@ -25,7 +25,7 @@ from diagrams_as_code.primitives import (
     Text,
 )
 from diagrams_as_code.pdf import PDFExportError, svg_to_pdf
-from diagrams_as_code.solids import Projection, Solid, isometric, oblique
+from diagrams_as_code.solids import Cut, Projection, Solid, corner_planes, isometric, oblique
 from diagrams_as_code.geometry import (
     Anchor,
     CubicBezier,
@@ -89,7 +89,7 @@ from diagrams_as_code.theme import (
 
 from diagrams_as_code.style import Style  # noqa: E402
 
-__version__ = "0.20.0"
+__version__ = "0.23.0"
 __all__ = [
     "AbsoluteConstraint",
     "AlignConstraint",
@@ -106,6 +106,7 @@ __all__ = [
     "ConstraintSolver",
     "CubicBezier",
     "CurveRouter",
+    "Cut",
     "DRACULA",
     "Diagram",
     "EMERALD",
@@ -161,6 +162,7 @@ __all__ = [
     "UnitBasis",
     "VerticalFlowLayout",
     "align",
+    "corner_planes",
     "create_theme",
     "distribute",
     "export_layout",
