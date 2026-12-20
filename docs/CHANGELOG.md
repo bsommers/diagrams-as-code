@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [v0.24.0] - 2026-12-20
+
 ### Changed
 - **Crisp output by default.** The per-node `feDropShadow` blur made rasterized text soft at small sizes. The new `shadow` option (`none` | `offset` | `soft`, default `none`) removes it; `offset` is a hard unblurred shadow and `soft` restores the previous look. SVG `width`/`height` are now 1.5x the `viewBox` by default (`scale`), so diagrams and PNGs render larger without changing layout geometry; PDFs keep the diagram's own size. Every generated SVG changes.
 - Default font stack is `Inter, 'DejaVu Sans', 'Liberation Sans', ...` (Inter is OFL; no font binary is bundled).
