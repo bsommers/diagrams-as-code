@@ -42,7 +42,7 @@ MAX_API_CHARS = 60_000       # budget for one API reference document
 MAX_MEMBERS = 80             # methods listed for one class
 
 #: Kit modules documented beside the names in ``diagrams_as_code.__all__``.
-KIT_MODULES: tuple[str, ...] = ("plot", "draft", "sequence", "gantt")
+KIT_MODULES: tuple[str, ...] = ("plot", "draft", "sequence", "gantt", "transportation", "petri_nets", "electrical_power")
 
 _PLAIN = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*$")
 

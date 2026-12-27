@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 ### Added
+
+- Transit, Petri net and electrical single-line kits include six examples, CLI and MCP discovery and [a guide](domain-kits.md).
 - Two provenance examples trace a dataset revision and a release archive to their inputs.
 - Python callers can supply a per-diagram layout factory. The default placement engine and the JSON spec remain unchanged.
 - The optional `png` extra installs resvg-py. Base installs still use only the standard library.

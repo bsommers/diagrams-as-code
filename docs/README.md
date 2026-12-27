@@ -9,7 +9,7 @@
 ║                 ██████╗  ██████╗ ██████╗ ███████╗                                        ║
 ║                ██╔════╝ ██╔═══██╗██╔══██╗██╔════╝     [ DOCUMENTATION & ARCHITECTURE ]   ║
 ║                ██║      ██║   ██║██║  ██║█████╗       [ ZERO C-DEPS • ZERO GRAPHVIZ  ]   ║
-║                ██║      ██║   ██║██║  ██║██╔══╝       [ 2400+ TESTS • 374 EXAMPLES  ]   ║
+║                ██║      ██║   ██║██║  ██║██╔══╝       [ 2400+ TESTS • 380 EXAMPLES  ]   ║
 ║                ╚██████╗ ╚██████╔╝██████╔╝███████╗     [ CUBIC BEZIER • CORNER FILLETS]   ║
 ║                 ╚═════╝  ╚═════╝ ╚═════╝ ╚══════╝     [ INTERACTIVE SVG • BOM ENGINE ]   ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════╝
@@ -37,6 +37,7 @@ Welcome to the comprehensive documentation suite for `diagrams-as-code`. This hu
 | [**Technical Figures**](technical-figures.md) | Building paper-style figures: the `paper` theme, layers, formulas, solids, `lint`, golden images and PDF export. |
 | [**Declarative JSON Specs**](diagram-spec.md) | Describe a diagram as JSON data (nodes, edges, groups) instead of Python; the [JSON Schema](diagram-spec.schema.json), CLI, MCP tools, errors and limits. |
 | [**Sequence Diagrams**](sequence-diagrams.md) | UML sequence diagrams with `SequenceDiagram`: participants, messages, activations, notes, `loop`/`alt` frames, and how the layout works. |
+| [**Domain kits**](domain-kits.md) | Transportation, Petri nets and electrical power in Python, the CLI and MCP. |
 | [**Gantt Charts & Timelines**](gantt-timelines.md) | `GanttChart` (durations, dependencies with lag, phases, milestones, progress, a computed critical path) and `Timeline` (dated events with non-overlapping labels), and how their layout works. |
 | [**Math Markup Reference**](math-markup.md) | Every supported TeX-like command in labels and captions. |
 | [**Development Guidelines**](development.md) | Contributor workflow: `uv` rules, repository layout, local-first verification gate, testing, generated artifacts, and doc sync. |

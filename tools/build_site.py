@@ -44,6 +44,11 @@ PICKS: dict[str, dict[str, list[str]]] = {
         "datacenter": ["03_leaf_spine_clos_network"],
         "database": ["03_primary_replica_failover"],
     },
+    "Domain schematics": {
+        "transportation": ["02_interchange"],
+        "petri_nets": ["02_join"],
+        "electrical_power": ["02_feeders"],
+    },
     "Industrial & Hardware": {
         "semiconductor": ["01_rtl_to_gdsii_flow", "08_cowos_s_package_stack"],
         "electronics": ["04_buck_converter", "10_pdn_impedance"],

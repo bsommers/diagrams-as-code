@@ -127,7 +127,7 @@ filters to one domain (`{"icons": [{"name", "domain", "description"}]}` with `--
 
 **`api [NAME] [--json]`**
 
-The public Python API as a reference: every name in `diagrams_as_code.__all__` plus the `plot`, `draft`, `sequence` and `gantt` kits, each with kind, signature and a one-line summary. `NAME` is a class, function, kit module (`gantt`) or substring; a class also lists its methods. Exits `1` if nothing matches. The JSON is the same document the MCP `describe_api` tool returns.
+The public Python API as a reference: every name in `diagrams_as_code.__all__` plus the `plot`, `draft`, `sequence`, `gantt`, `transportation`, `petri_nets` and `electrical_power` kits, each with kind, signature and a one-line summary. `NAME` is a class, function, kit module (`gantt`) or substring; a class also lists its methods. Exits `1` if nothing matches. The JSON is the same document the MCP `describe_api` tool returns.
 
 **`examples [--domain DOMAIN] [--dir DIR] [--json]`**
 

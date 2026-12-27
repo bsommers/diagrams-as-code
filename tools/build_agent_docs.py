@@ -59,6 +59,7 @@ DOCS = [
     ("diagram-spec.md", "Declarative JSON diagram specs: describe a diagram as data, no Python"),
     ("math-markup.md", "The TeX-like math subset accepted between dollar signs in any label"),
     ("sequence-diagrams.md", "UML sequence diagrams: participants, messages, frames"),
+    ("domain-kits.md", "Transportation, Petri nets and electrical power with Python, CLI and MCP"),
     ("gantt-timelines.md", "Gantt charts, critical path and timelines"),
     ("technical-figures.md", "Paper-style technical figures: plots, drafting, solids"),
     ("architecture.md", "Layers, modules and data flow of the engine"),
@@ -132,7 +133,7 @@ def example_record(script: Path) -> dict[str, Any]:
     number = int(m.group(1)) if (m := re.match(r"(\d+)_", stem)) else None
 
     calls = sorted((n for n in ast.walk(tree) if isinstance(n, ast.Call) and _call_name(n) in
-                    {"Diagram", "SequenceDiagram", "GanttChart"}), key=lambda n: (n.lineno, n.col_offset))
+                    {"Diagram", "SequenceDiagram", "GanttChart", "route_map", "petri_net", "single_line"}), key=lambda n: (n.lineno, n.col_offset))
     title = theme = None
     for call in calls:
         first = call.args[0] if call.args else next((k.value for k in call.keywords if k.arg == "title"), None)

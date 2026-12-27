@@ -1,13 +1,14 @@
 {
  "version": "0.24.0",
- "diagrams": 374,
- "domains": 36,
+ "diagrams": 380,
+ "domains": 39,
  "themes": 14,
  "icons": 92,
  "repo": "https://github.com/bsommers/diagrams-as-code",
  "groups": [
   "AI & Software",
   "Cloud & Network",
+  "Domain schematics",
   "Industrial & Hardware",
   "Science & Math",
   "Business & Org"
@@ -124,6 +125,27 @@
    "title": "Primary replica failover",
    "image": "assets/gallery/database__03_primary_replica_failover.svg",
    "source": "https://github.com/bsommers/diagrams-as-code/blob/master/examples/database/03_primary_replica_failover.py"
+  },
+  {
+   "group": "Domain schematics",
+   "domain": "transportation",
+   "title": "Interchange",
+   "image": "assets/gallery/transportation__02_interchange.svg",
+   "source": "https://github.com/bsommers/diagrams-as-code/blob/master/examples/transportation/02_interchange.py"
+  },
+  {
+   "group": "Domain schematics",
+   "domain": "petri_nets",
+   "title": "Join",
+   "image": "assets/gallery/petri_nets__02_join.svg",
+   "source": "https://github.com/bsommers/diagrams-as-code/blob/master/examples/petri_nets/02_join.py"
+  },
+  {
+   "group": "Domain schematics",
+   "domain": "electrical_power",
+   "title": "Feeders",
+   "image": "assets/gallery/electrical_power__02_feeders.svg",
+   "source": "https://github.com/bsommers/diagrams-as-code/blob/master/examples/electrical_power/02_feeders.py"
   },
   {
    "group": "Industrial & Hardware",

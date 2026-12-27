@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from diagrams_as_code.agent_api import KIT_MODULES
+
 import diagrams_as_code
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,7 +109,7 @@ def test_examples_index_covers_every_example_script():
 def test_examples_index_records_are_complete_and_sane():
     index = json.loads((ROOT / "examples" / "index.json").read_text(encoding="utf-8"))
     keys = {"path", "domain", "number", "title", "description", "theme", "formats", "svg",
-            "uses_plot", "uses_draft", "uses_sequence", "uses_gantt", "uses_math"}
+            *("uses_" + kit for kit in KIT_MODULES), "uses_math"}
     themes = set(diagrams_as_code.list_themes())
     for rec in index["examples"]:
         assert set(rec) == keys, rec["path"]
@@ -115,7 +117,7 @@ def test_examples_index_records_are_complete_and_sane():
         assert rec["theme"] in themes, rec
         assert rec["formats"] and set(rec["formats"]) <= {"svg", "png", "pdf", "bom"}
         assert (ROOT / rec["path"]).is_file()
-        for kit in ("plot", "draft", "sequence", "gantt", "math"):
+        for kit in (*KIT_MODULES, "math"):
             assert isinstance(rec[f"uses_{kit}"], bool)
 
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 272" width="750" height="408">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 129 104 L 237 104" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 249 104 L 357 104" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="171" y="95" width="24" height="18" rx="9" fill="#FFFFFF" />
+  <text x="183" y="107.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">2</text>
+</g>
+  <g id="parts">
+    <path d="M 129 104 C 129 117.25 118.25 128 105 128 C 91.75 128 81 117.25 81 104 C 81 90.75 91.75 80 105 80 C 118.25 80 129 90.75 129 104 Z" fill="#E3F6F0" stroke="#007465" stroke-width="2" />
+    <path d="M 102 96 C 102 98.76 99.76 101 97 101 C 94.24 101 92 98.76 92 96 C 92 93.24 94.24 91 97 91 C 99.76 91 102 93.24 102 96 Z" fill="#005349" />
+    <path d="M 118 96 C 118 98.76 115.76 101 113 101 C 110.24 101 108 98.76 108 96 C 108 93.24 110.24 91 113 91 C 115.76 91 118 93.24 118 96 Z" fill="#005349" />
+    <path d="M 102 112 C 102 114.76 99.76 117 97 117 C 94.24 117 92 114.76 92 112 C 92 109.24 94.24 107 97 107 C 99.76 107 102 109.24 102 112 Z" fill="#005349" />
+    <path d="M 118 112 C 118 114.76 115.76 117 113 117 C 110.24 117 108 114.76 108 112 C 108 109.24 110.24 107 113 107 C 115.76 107 118 109.24 118 112 Z" fill="#005349" />
+    <text x="105" y="141.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Parts</text>
+  </g>
+  <g id="boxes">
+    <path d="M 405 104 C 405 117.25 394.25 128 381 128 C 367.75 128 357 117.25 357 104 C 357 90.75 367.75 80 381 80 C 394.25 80 405 90.75 405 104 Z" fill="#E3F6F0" stroke="#007465" stroke-width="2" />
+    <path d="M 386 104 C 386 106.76 383.76 109 381 109 C 378.24 109 376 106.76 376 104 C 376 101.24 378.24 99 381 99 C 383.76 99 386 101.24 386 104 Z" fill="#005349" />
+    <text x="381" y="141.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Boxes</text>
+  </g>
+  <g id="pack">
+    <path d="M 237 80 L 249 80 L 249 128 L 237 128 Z" fill="#000000" />
+    <text x="243" y="141.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Pack</text>
+  </g>
+  <g id="caption_1">
+    <text x="10.81" y="186.93" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="464.38" lengthAdjust="spacingAndGlyphs">Packing one box consumes two parts. Dots show the current marking.</text>
+  </g>
+</svg>

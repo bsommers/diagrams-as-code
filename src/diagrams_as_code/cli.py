@@ -156,8 +156,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     api = sub.add_parser(
         "api", help="reference of the public Python API (names, signatures, summaries)",
-        description="List every name in diagrams_as_code.__all__ and the plot, draft, sequence "
-        "and gantt kits with kind, signature and a one-line summary. NAME narrows it "
+        description="List every name in diagrams_as_code.__all__ and the "
+        f"{', '.join(agent_api.KIT_MODULES)} "
+        "kits with kind, signature and a one-line summary. NAME narrows it "
         "(a class, function, kit module or substring); a class also lists its methods. "
         "Exits 1 if NAME matches nothing.")
     api.add_argument("name", nargs="?", metavar="NAME")

@@ -18,3 +18,12 @@ Read [the executable guide](../../../docs/for-agents.md) when using the library.
 ## Repository changes
 
 Use [development checks](../../../docs/development.md#local-first-verification) from the checkout. Run uv run python tools/verify.py --json for the full suite in a trusted tree. Check the exit code, passed and each failing check's tail. Re-run truncated diagnostics with the listed command. Regenerate a stale site with uv run python tools/build_site.py after intentional example changes. Review generated diffs. Never refresh baselines just to clear failures.
+
+## Domain schematics
+
+Use the [domain guide](../../../docs/domain-kits.md) for trusted Python.
+Look up transportation (route_map), petri_nets (petri_net) or electrical_power
+(single_line) with CLI api or MCP describe_api. Start from get_example with the
+same domain and 02_interchange, 02_join or 02_feeders respectively. Review
+source, lint_source, then render_source. Check transfer rings, arc directions
+and switch positions against the inputs. Keep these figures schematic.

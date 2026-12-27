@@ -2,7 +2,7 @@
 
 > Pure-Python diagrams as code: describe a diagram in a script, get deterministic SVG, PNG, PDF and a bill of materials with zero runtime dependencies. Drive it from the Python API, the `diagrams-as-code` CLI or an MCP server; a visual linter finds overlaps, clipped labels and lines through nodes.
 
-Version 0.24.0. Requires Python 3.10+; install with `uv sync`. 374 example scripts across 36 domains. The API is `d = Diagram(title)`, `d.shape(label)` or `d.add(Shape(id, label))`, and `a >> d.edge(label) >> b`; there is no `add_node` or `add_edge`.
+Version 0.24.0. Requires Python 3.10+; install with `uv sync`. 380 example scripts across 39 domains. The API is `d = Diagram(title)`, `d.shape(label)` or `d.add(Shape(id, label))`, and `a >> d.edge(label) >> b`; there is no `add_node` or `add_edge`.
 
 ## Start here
 
@@ -18,6 +18,7 @@ Version 0.24.0. Requires Python 3.10+; install with `uv sync`. 374 example scrip
 - [diagram-spec.md](https://bsommers.github.io/diagrams-as-code/diagram-spec.md): Declarative JSON diagram specs: describe a diagram as data, no Python
 - [math-markup.md](https://bsommers.github.io/diagrams-as-code/math-markup.md): The TeX-like math subset accepted between dollar signs in any label
 - [sequence-diagrams.md](https://bsommers.github.io/diagrams-as-code/sequence-diagrams.md): UML sequence diagrams: participants, messages, frames
+- [domain-kits.md](https://bsommers.github.io/diagrams-as-code/domain-kits.md): Transportation, Petri nets and electrical power with Python, CLI and MCP
 - [gantt-timelines.md](https://bsommers.github.io/diagrams-as-code/gantt-timelines.md): Gantt charts, critical path and timelines
 - [technical-figures.md](https://bsommers.github.io/diagrams-as-code/technical-figures.md): Paper-style technical figures: plots, drafting, solids
 - [architecture.md](https://bsommers.github.io/diagrams-as-code/architecture.md): Layers, modules and data flow of the engine

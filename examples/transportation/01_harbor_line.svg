@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 244" width="1116" height="366">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-008477" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#008477"/>
+    </marker>
+    <marker id="arrow-008477-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#008477"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 115 90 L 233 90" fill="none" stroke="#008477" stroke-width="6" />
+  <path d="M 253 90 L 371 90" fill="none" stroke="#008477" stroke-width="6" />
+  <path d="M 391 90 L 509 90" fill="none" stroke="#008477" stroke-width="6" />
+  <path d="M 529 90 L 647 90" fill="none" stroke="#008477" stroke-width="6" />
+  <g class="badge">
+  <rect x="162" y="81" width="24" height="18" rx="9" fill="#FFFFFF" />
+  <text x="174" y="93.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">H</text>
+</g>
+  <g id="p">
+    <path d="M 115 90 C 115 95.52 110.52 100 105 100 C 99.48 100 95 95.52 95 90 C 95 84.48 99.48 80 105 80 C 110.52 80 115 84.48 115 90 Z" fill="#FFFFFF" stroke="#008477" stroke-width="4" />
+    <text x="105" y="113.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Pier 9</text>
+  </g>
+  <g id="m">
+    <path d="M 253 90 C 253 95.52 248.52 100 243 100 C 237.48 100 233 95.52 233 90 C 233 84.48 237.48 80 243 80 C 248.52 80 253 84.48 253 90 Z" fill="#FFFFFF" stroke="#008477" stroke-width="4" />
+    <text x="243" y="113.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Market</text>
+  </g>
+  <g id="q">
+    <path d="M 391 90 C 391 95.52 386.52 100 381 100 C 375.48 100 371 95.52 371 90 C 371 84.48 375.48 80 381 80 C 386.52 80 391 84.48 391 90 Z" fill="#FFFFFF" stroke="#008477" stroke-width="4" />
+    <text x="381" y="113.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Queen St</text>
+  </g>
+  <g id="c">
+    <path d="M 529 90 C 529 95.52 524.52 100 519 100 C 513.48 100 509 95.52 509 90 C 509 84.48 513.48 80 519 80 C 524.52 80 529 84.48 529 90 Z" fill="#FFFFFF" stroke="#008477" stroke-width="4" />
+    <text x="519" y="113.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Central</text>
+  </g>
+  <g id="u">
+    <path d="M 667 90 C 667 95.52 662.52 100 657 100 C 651.48 100 647 95.52 647 90 C 647 84.48 651.48 80 657 80 C 662.52 80 667 84.48 667 90 Z" fill="#FFFFFF" stroke="#008477" stroke-width="4" />
+    <text x="657" y="113.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">University</text>
+  </g>
+  <g id="caption_1">
+    <text x="271.7" y="158.93" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="229.26" lengthAdjust="spacingAndGlyphs">Local service calls at all five stops.</text>
+  </g>
+</svg>

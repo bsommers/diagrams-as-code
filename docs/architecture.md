@@ -173,6 +173,14 @@ The routing subsystem computes collision-free trajectories between node ports, s
 
 ### 2.13a Sequence Diagrams (`diagrams_as_code.sequence`)
 - **`SequenceDiagram(title, theme=...)`** records participants and events (messages, replies, self-calls, activations, notes, `loop`/`alt`/`opt`/`par`/`critical`/`break` frames) and lays them out deterministically: one column per participant, one row per event, column gaps grown until every measured label fits. `build()` returns a `Diagram`; `draw(diag, origin)` adds to an existing one; `layout()` returns the geometry. See [sequence-diagrams.md](sequence-diagrams.md).
+### Domain kits
+
+[Three kits](domain-kits.md) validate their own inputs and construct ordinary
+diagrams. The private `_schematic` module shares label drawing and an equal-width
+extension of `LayeredLayout`. Symbols emit standard paths and text for SVG and
+PDF. Register new public kits in `agent_api.KIT_MODULES` for CLI and MCP
+discovery, example indexing and reference generation.
+
 ### 2.13b Gantt Charts and Timelines (`diagrams_as_code.gantt`)
 - **`GanttChart(diagram, today=..., scale="auto")`** schedules tasks and milestones from durations and finish-to-start dependencies (critical path method: forward and backward pass, zero slack is critical), then draws a two-tier date header, gridlines, bars with percent complete, milestones, phases with summary bars, orthogonal dependency arrows routed clear of bars and labels, and a today line. Arrows are ordinary edges with fixed waypoints, so the visual audit checks them.
 - **`Timeline(diagram)`** places dated events (dates or naive datetimes) on a ruler with flag labels stacked by `pack_levels` so that no two labels overlap and no stem crosses a label, and shades spans labelled in lanes. See [gantt-timelines.md](gantt-timelines.md).
@@ -311,7 +319,7 @@ examples/
 └── 01_*.py ... 04_*.py             # 4 top-level reference scripts
 ```
 
-In total 374 example scripts across 36 directories and the gallery root: 2 provenance examples, 144 domain diagrams, 107 in the ten newer domain galleries, 3 sequence diagrams, 12 project-management figures, 4 top-level scripts, 11 primitives, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures.
+In total 380 example scripts across 39 directories and the gallery root: 6 schematic kit examples, 2 provenance examples, 144 domain diagrams, 107 in the ten newer domain galleries, 3 sequence diagrams, 12 project-management figures, 4 top-level scripts, 11 primitives, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures.
 
 ---
 
@@ -321,5 +329,5 @@ In total 374 example scripts across 36 directories and the gallery root: 2 prove
 2. **Always Use `uv`:** All environment setup, script runs, and testing must use `uv run`.
 3. **Decoupled Lifecycle:** Elements exist independently of positioning constraints; positions can be declared late or updated dynamically.
 4. **Guaranteed Solve:** Rendering functions (`render_svg`, `render_png`, `render_pdf`, `generate_readme`) automatically resolve layout constraints and normalize bounds before emitting output.
-5. **Layered imports:** enforced by `tests/test_module_boundaries.py`. `plot`, `draft`, `sequence` and `gantt` sit above `diagram`, and `cli` sits above `mcp`. Both adapters use the same script loader.
+5. **Layered imports:** enforced by `tests/test_module_boundaries.py`. `plot`, `draft`, `sequence`, `gantt`, `transportation`, `petri_nets` and `electrical_power` sit above `diagram`, and `cli` sits above `mcp`. Both adapters use the same script loader.
 6. **Confined execution:** the MCP server only runs scripts under its `--root`.
