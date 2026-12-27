@@ -9,7 +9,7 @@
 ║                 ██████╗  ██████╗ ██████╗ ███████╗                                        ║
 ║                ██╔════╝ ██╔═══██╗██╔══██╗██╔════╝     [ PURE PYTHON STANDARD LIBRARY ]   ║
 ║                ██║      ██║   ██║██║  ██║█████╗       [ ZERO C-DEPS • ZERO GRAPHVIZ  ]   ║
-║                ██║      ██║   ██║██║  ██║██╔══╝       [ 2385 TESTS • 372 FIGURES ]       ║
+║                ██║      ██║   ██║██║  ██║██╔══╝       [ 2400+ TESTS • 374 FIGURES ]       ║
 ║                ╚██████╗ ╚██████╔╝██████╔╝███████╗     [ CUBIC BEZIER • CORNER FILLETS]   ║
 ║                 ╚═════╝  ╚═════╝ ╚═════╝ ╚══════╝     [ INTERACTIVE SVG • BOM ENGINE ]   ║
 ╚══════════════════════════════════════════════════════════════════════════════════════════╝
@@ -74,7 +74,7 @@ The reference architecture that `main.py` renders is [`examples/main_architectur
 - **Technical Drawing Primitives**: free text, captions, brackets, polygons and SVG paths, dashed layer bands with side notes, shapes nested in shapes, double borders, line weights and arrowhead styles, lines attached anywhere on a side or at bare points, shared trunks, leaders, splines, and solids in oblique or isometric projection, convex or not, with hidden edges dashed, clipping planes and corner cutaways with hatched section faces. Eleven focused figures in [`examples/primitives/`](examples/primitives/).
 - **Technical Figures, Lint & Golden Images**: eleven complete paper-style figures in [`examples/technical/`](examples/technical/) (a control loop, a transformer block, a state machine, a protocol stack, a memory layout, a timing diagram, a training pipeline, tensor shapes, a geometric construction, a constraint region, a cutaway part). `diagrams-as-code lint` reports visual defects by name, and golden-image tests catch any change to how a figure looks. See the [technical figures guide](docs/technical-figures.md) and the [math markup reference](docs/math-markup.md).
 - **Vector PDF Export**: `diag.render_pdf("figure.pdf")` or `--format pdf` writes a one-page vector PDF with the standard library alone — no Cairo, Ghostscript or LaTeX. It is drawn from the same SVG, so lines, arrowheads, text and formulas match; see [Export a PDF](docs/technical-figures.md#8-export-a-pdf).
-- **372 Example Figures**: 144 reference diagrams across 13 domains (11 each, one auto-laid-out per domain; `ai` has a twelfth, the composition-enforcement figure), 107 more in ten newer domain galleries (agentic development, semiconductor, chemistry, data engineering, ML models, DevOps, biology, chemical engineering, organisations, electronics; 10 each, plus a clock-domain-crossing figure in semiconductor, a container supply-chain figure in DevOps and a data mesh figure in data engineering), 3 sequence diagrams and 12 project-management figures (Gantt charts, timelines, kanban, burndown, risk matrix, PERT), plus 50 textbook, 30 medical/engineering/CAD, 11 technical, 11 primitive and 4 top-level figures, all in [`examples/`](examples/README.md) with the rendered SVG and BOM beside each script.
+- **374 Example Figures**: 144 reference diagrams across 13 domains (11 each, one auto-laid-out per domain; `ai` has a twelfth, the composition-enforcement figure), two provenance diagrams, 107 more in ten newer domain galleries (agentic development, semiconductor, chemistry, data engineering, ML models, DevOps, biology, chemical engineering, organisations, electronics; 10 each, plus a clock-domain-crossing figure in semiconductor, a container supply-chain figure in DevOps and a data mesh figure in data engineering), 3 sequence diagrams and 12 project-management figures (Gantt charts, timelines, kanban, burndown, risk matrix, PERT), plus 50 textbook, 30 medical/engineering/CAD, 11 technical, 11 primitive and 4 top-level figures, all in [`examples/`](examples/README.md) with the rendered SVG and BOM beside each script.
 - **Sequence Diagrams**: `SequenceDiagram` draws UML sequence diagrams (participants, sync/async/reply messages, self-calls, activation bars, notes, and `loop`/`alt`/`opt`/`par`/`critical`/`break` frames) with the standard library alone; the layout is computed, not hand-placed. See the [sequence diagram guide](docs/sequence-diagrams.md) and [`examples/sequence/`](examples/sequence/).
 - **Gantt Charts & Timelines**: `GanttChart` schedules tasks from durations and dependencies (lag, phases, milestones, percent done, a status line) and computes and highlights the critical path; `Timeline` stacks dated event labels so none overlap. Both draw on an ordinary `Diagram`, so themes, lint, SVG, PNG and PDF all apply. See the [Gantt and timeline guide](docs/gantt-timelines.md) and [`examples/project_management/`](examples/project_management/).
 - **MCP Server**: `diagrams-as-code mcp [--root DIR]` serves `list_examples`, `render`, `lint`, `list_themes` and `list_icons` to any MCP client over stdio, with the standard library alone. Each script runs in a resource-limited child process (wall-clock `--timeout`, CPU and `--memory-mb` caps, closed stdin, discarded stdout, scrubbed environment). That limits resources; it is not file or network isolation, so use a trusted root or a container. See [Running](docs/running.md).
@@ -116,6 +116,7 @@ Ten figures per domain unless noted. Most use the `paper` theme and computed val
 | [**Agentic Development**](examples/agentic_dev/) | The five Anthropic agent patterns (chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer), supervisor vs swarm, planner-executor, agentic RAG, spec-driven loop, coding-agent harness, MCP session, evaluation loop, OTel span waterfall. |
 | [**Semiconductor**](examples/semiconductor/) | RTL-to-GDSII flow, lithography steps, CMOS/FinFET/GAA cross-sections, BEOL stack, damascene, wafer map, CoWoS package, chiplet floorplan, clock tree. |
 | [**Chemistry**](examples/chemistry/) | Reaction energy profiles, titration curves, Maxwell-Boltzmann, water phase diagram, SN2, distillation and titration apparatus, molecular orbitals, reaction orders (uses `\ce{}` and `\rightleftharpoons`). |
+| [**Provenance**](examples/provenance/) | Two examples trace a revised rainfall dataset to its original release and a build artifact to source code, a lockfile and a runner. |
 | [**Data Engineering**](examples/data_engineering/) | dbt lineage, Airflow task states, Kafka partitions, stream windows, Lambda vs Kappa, column lineage, data contracts, backfill, exactly-once, ingestion to BI. |
 | [**ML Models**](examples/ml_models/) | Decoder block, multi-head attention, mixture of experts, diffusion, PPO, RLHF/DPO, CNN feature pyramid, VAE, LoRA, KV cache and speculative decoding. |
 | [**DevOps**](examples/devops/) | GitOps, CI quality gates, trunk vs GitFlow, canary vs blue-green, Kubernetes, ingress, OpenTelemetry, SLO burn, incident timeline, Terraform. |
@@ -154,6 +155,8 @@ git clone https://github.com/bsommers/diagrams-as-code.git
 cd diagrams-as-code
 uv sync
 ```
+
+For a minimal runtime use `uv sync --no-dev`. Add `--extra png` when exporting PNG. See [installation options](docs/running.md) and the [custom placement example](docs/for-agents.md#custom-placement-in-trusted-python).
 
 ### 2. Generate a Diagram
 
@@ -250,9 +253,11 @@ uv run pytest
 uv run diagrams-as-code mcp --root .
 ```
 
-The client can call `list_examples`, `render`, `lint`, `list_themes` and `list_icons`, the file-free `render_source`, `lint_source`, `get_example`, `list_domains`, `describe_api` and `capabilities`, and `validate_spec`, `render_spec` and `lint_spec` for [declarative JSON specs](docs/diagram-spec.md). Paths are confined to `--root`, and each script runs in a resource-limited child process (`--timeout`, default 60 s; `--memory-mb`, default 2048). That is a resource limit, not file or network isolation, so point `--root` only at content you trust, or run the server in a container.
+The client can call `list_examples`, `render`, `lint`, `list_themes` and `list_icons`, the file-free `render_source`, `lint_source`, `get_example`, `list_domains`, `describe_api` and `capabilities`, and `get_spec_schema`, `validate_spec`, `render_spec` and `lint_spec` for [declarative JSON specs](docs/diagram-spec.md). Paths are confined to `--root`, and each script runs in a resource-limited child process (`--timeout`, default 60 s; `--memory-mb`, default 2048). That is a resource limit, not file or network isolation, so point `--root` only at content you trust, or run the server in a container.
 
 ### 6. For AI Agents and Tools
+
+For repository checks, run `uv run python tools/verify.py` or add `--json` for a pipeline. See [report fields and exit codes](docs/development.md#local-first-verification) and the [diagram workflow skill](.agents/skills/diagram-workflow/SKILL.md).
 
 Writing diagrams from an agent or a program? Start with [`docs/for-agents.md`](docs/for-agents.md): which interface to use, a verified quickstart, the calls you need, the render-and-lint feedback loop and the pitfalls. Machine-readable entry points:
 

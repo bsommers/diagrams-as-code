@@ -1,7 +1,7 @@
 {
  "version": "0.24.0",
- "diagrams": 372,
- "domains": 35,
+ "diagrams": 374,
+ "domains": 36,
  "themes": 14,
  "icons": 92,
  "repo": "https://github.com/bsommers/diagrams-as-code",
@@ -68,6 +68,13 @@
    "title": "Observability otel stack",
    "image": "assets/gallery/devops__07_observability_otel_stack.svg",
    "source": "https://github.com/bsommers/diagrams-as-code/blob/master/examples/devops/07_observability_otel_stack.py"
+  },
+  {
+   "group": "AI & Software",
+   "domain": "provenance",
+   "title": "Build artifact",
+   "image": "assets/gallery/provenance__02_build_artifact.svg",
+   "source": "https://github.com/bsommers/diagrams-as-code/blob/master/examples/provenance/02_build_artifact.py"
   },
   {
    "group": "AI & Software",
