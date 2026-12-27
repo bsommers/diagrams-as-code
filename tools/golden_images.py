@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Golden images: a stored picture of every technical figure (and the ai/12 figure), compared on each test run.
+"""Compare technical figures and representative domain examples with stored PNGs.
 
     uv run python tools/golden_images.py            # compare, print a table
     uv run python tools/golden_images.py --check    # the same, exit 1 on a difference
@@ -35,7 +35,14 @@ FONT_DIR = REPO / "tests" / "fixtures" / "fonts"
 #: Example folders whose figures have a golden image.
 FOLDERS = ("technical",)
 #: Single scripts outside those folders that also have a golden image.
-EXTRA_SCRIPTS = ("ai/12_composition_enforcement_architecture.py",)
+EXTRA_SCRIPTS = (
+    "ai/12_composition_enforcement_architecture.py",
+    "cad/08_extrude_revolve_sweep.py",
+    "engineering/10_bode_second_order.py",
+    "iiot/11_auto_uns_backbone.py",
+    "project_management/02_release_train_timeline.py",
+    "sequence/01_http_retry.py",
+)
 
 WIDTH = 800
 CHANNEL_TOLERANCE = 48

@@ -1,4 +1,4 @@
-"""Every technical figure is compared with a stored picture of itself (VIS-01).
+"""Compare all technical figures and selected domain examples with stored PNGs (VIS-01).
 
 A failure here means the picture changed. Look at the new render (written to
 the path the failure names), and if the change is intended run
@@ -84,8 +84,10 @@ def test_a_size_change_is_reported():
     assert not result.same and "size changed: 10 x 10 -> 10 x 12" in str(result)
 
 
-def test_every_technical_figure_and_ai_12_has_a_golden_image_and_no_strays():
-    assert len(SCRIPTS) >= 11
+def test_golden_images_cover_expected_domains_without_strays():
+    assert {"technical", "cad", "engineering", "iiot", "project_management", "sequence"} <= {
+        s.parent.name for s in SCRIPTS
+    }
     assert any(s.parent.name == "ai" and s.stem.startswith("12_") for s in SCRIPTS)
     wanted = {golden.golden_path(s) for s in SCRIPTS}
     assert wanted == set(golden.GOLDEN_DIR.glob("*/*.png"))
