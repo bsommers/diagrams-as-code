@@ -1,16 +1,43 @@
-# Diagrams-as-Code: Domain Examples Gallery
+# Example gallery
 
-This directory contains 380 example scripts: 6 domain kit examples, 2 provenance diagrams, 144 production-grade architecture, workflow and technical diagrams across 13 primary domains, 122 more in twelve newer galleries (ten domain galleries of 10 plus three agentic-development figures, a clock-domain-crossing, a container supply-chain and a data-mesh figure, 3 sequence diagrams, 12 project-management figures), plus 4 top-level reference scripts, 11 primitive figures, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures, all built entirely using the pure standard-library `diagrams_as_code` engine. Each example ships with an SVG vector graphic and Bill of Materials (BOM) markdown document in `examples/<domain>/`.
+**380 runnable examples across 39 domains.** Open any figure at full size, follow its Python source or inspect the generated bill of materials.
 
----
+[**Browse by topic ↗**](https://bsommers.github.io/diagrams-as-code/#gallery) · [Domain kit guide](../docs/domain-kits.md) · [Machine-readable index](index.json)
 
-## Domain kits
+## From transit lines to power lines
 
-Use the [domain guide](../docs/domain-kits.md) for Python, CLI and MCP workflows.
+<table>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="transportation/02_interchange.svg"><img width="100%" src="transportation/02_interchange.svg" alt="Teal and orange lines cross at the double ring for Central station."></a><br>
+      <strong>Transit · Crosstown services</strong><br>
+      Follow the H and S lines to the transfer at Central.<br>
+      <a href="transportation/02_interchange.py">Python</a> · <a href="transportation/02_interchange_README.md">Bill of materials</a> · <a href="transportation/">More examples</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="bottom">
+      <a href="petri_nets/02_join.svg"><img width="100%" src="petri_nets/02_join.svg" alt="Paid has one token. Reserved is empty, so Release must wait."></a><br>
+      <strong>Petri nets · Order release</strong><br>
+      Release waits for a stock reservation.<br>
+      <a href="petri_nets/02_join.py">Python</a> · <a href="petri_nets/02_join_README.md">Bill of materials</a> · <a href="petri_nets/">More examples</a>
+    </td>
+    <td width="50%" align="center" valign="bottom">
+      <a href="electrical_power/02_feeders.svg"><img width="100%" src="electrical_power/02_feeders.svg" alt="The lab switch is closed and the hall switch is open."></a><br>
+      <strong>Power · Campus distribution</strong><br>
+      One bus, two buildings and an open switch at the hall.<br>
+      <a href="electrical_power/02_feeders.py">Python</a> · <a href="electrical_power/02_feeders_README.md">Bill of materials</a> · <a href="electrical_power/">More examples</a>
+    </td>
+  </tr>
+</table>
 
-- [Transportation](transportation/) covers a local line and a transfer.
-- [Petri nets](petri_nets/) covers weighted arcs and a join.
-- [Electrical power](electrical_power/) covers a transformer and branching feeders.
+## Render a figure
+
+```sh
+uv run diagrams-as-code render examples/transportation/02_interchange.py --out build --format svg,bom
+```
+
+Run from the repository root. Substitute any linked Python script to explore another example.
 
 ## Provenance
 
@@ -21,7 +48,7 @@ Run `uv run diagrams-as-code render examples/provenance --out build --format svg
 ## Suite Summary & Metrics
 
 - **Total Example Scripts:** 380 (6 domain kit examples, 2 provenance, 144 domain diagrams, 122 newer-gallery diagrams, 4 top-level, 11 primitives, 11 technical, 50 textbook, 30 medical/engineering/CAD)
-- **Example Directories:** 36 (provenance, 13 primary domains, 12 newer galleries, `primitives`, `technical`, `medical`, `engineering`, `cad` and the five textbook galleries)
+- **Example Directories:** 39 (transportation, Petri nets, electrical power, provenance, 13 primary domains, 12 newer galleries, `primitives`, `technical`, `medical`, `engineering`, `cad` and the five textbook galleries)
 - **Primary Domains Covered:** 13 (`cloud`, `ai`, `computer`, `datacenter`, `business_process`, `cybersecurity`, `network_engineering`, `iiot`, `database`, `enterprise_architecture`, `manufacturing`, `mind_map`, `computer_science`)
 - **Diagrams per Primary Domain:** 11 (10 manually placed + 1 auto-layout; `ai` has a twelfth, a hand-placed technical figure); the ten newer domain galleries have 10 each ((`agentic_dev` 13; `semiconductor`, `data_engineering` and `devops` 11)), `sequence` 3, `org` 11 and `project_management` 12
 - **Themes Available:** 14 (`iiot_dark_gold`, `iiot_light`, `blueprint`, `cyber_slate`, `nord`, `emerald`, `crimson`, `monochrome`, `solarized_light`, `pastel_light`, `dracula`, `synthwave`, `high_contrast`, `paper`); the primitives, technical, textbook, medical, engineering and CAD figures, and most of the newer galleries, use `paper`

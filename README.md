@@ -1,27 +1,7 @@
-```text
-╔══════════════════════════════════════════════════════════════════════════════════════════╗
-║  ██████╗ ██╗ █████╗  ██████╗ ██████╗  █████╗ ███╗   ███╗███████╗     █████╗ ███████╗     ║
-║  ██╔══██╗██║██╔══██╗██╔════╝ ██╔══██╗██╔══██╗████╗ ████║██╔════╝    ██╔══██╗██╔════╝     ║
-║  ██║  ██║██║███████║██║  ███╗██████╔╝███████║██╔████╔██║███████╗    ███████║███████╗     ║
-║  ██║  ██║██║██╔══██║██║   ██║██╔══██╗██╔══██║██║╚██╔╝██║╚════██║    ██╔══██║╚════██║     ║
-║  ██████╔╝██║██║  ██║╚██████╔╝██║  ██║██║  ██║██║ └──═╝██║███████║    ██║  ██║███████║     ║
-║  ╚═════╝ ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝      ╚═╝╚══════╝    ╚═╝  ╚═╝╚══════╝     ║
-║                 ██████╗  ██████╗ ██████╗ ███████╗                                        ║
-║                ██╔════╝ ██╔═══██╗██╔══██╗██╔════╝     [ PURE PYTHON STANDARD LIBRARY ]   ║
-║                ██║      ██║   ██║██║  ██║█████╗       [ ZERO C-DEPS • ZERO GRAPHVIZ  ]   ║
-║                ██║      ██║   ██║██║  ██║██╔══╝       [ 2400+ TESTS • 380 FIGURES ]       ║
-║                ╚██████╗ ╚██████╔╝██████╔╝███████╗     [ CUBIC BEZIER • CORNER FILLETS]   ║
-║                 ╚═════╝  ╚═════╝ ╚═════╝ ╚══════╝     [ INTERACTIVE SVG • BOM ENGINE ]   ║
-╚══════════════════════════════════════════════════════════════════════════════════════════╝
-```
+# Diagrams as Code
 
-<p align="center">
-  <img src="docs/assets/logo.svg" alt="Diagrams-as-Code Retro DOS CRT Banner" width="100%">
-</p>
+**Draw diagrams in Python.** Export SVG, PDF and PNG, or generate a bill of materials from the same script. The core runs on the Python standard library.
 
-# Diagrams-as-Code
-
-[![Tests Passing](https://img.shields.io/badge/tests-2384%20passed-success)](tests/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
 [![Zero C-Dependencies](https://img.shields.io/badge/core%20deps-zero%20C--libraries-brightgreen)](src/diagrams_as_code/)
 [![Package Manager](https://img.shields.io/badge/package%20manager-uv-purple)](https://docs.astral.sh/uv/)
@@ -29,9 +9,34 @@
 [![Vector Icons](https://img.shields.io/badge/icons-92%20SVG-informational)](icons/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-A pure-Python declarative vector diagramming framework. Generate publication-quality architecture diagrams, high-resolution rasterized images, and living Bill of Materials (BOM) documentation from code — with **zero Graphviz**, **zero Cairo**, and **zero external C-library runtime dependencies**.
+[**Explore the interactive gallery ↗**](https://bsommers.github.io/diagrams-as-code/) · [Quickstart](docs/user-guide.md) · [For agents & MCP](docs/for-agents.md) · [All examples](examples/README.md)
 
----
+## Three diagrams to try
+
+<table>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="examples/transportation/02_interchange.svg"><img width="100%" src="examples/transportation/02_interchange.svg" alt="Teal and orange lines cross at the double ring for Central station."></a><br>
+      <strong>Transit · Crosstown services</strong><br>
+      Follow the H and S lines to the transfer at Central.<br>
+      <a href="examples/transportation/02_interchange.py">Python</a> · <a href="examples/transportation/02_interchange_README.md">Bill of materials</a> · <a href="examples/transportation/">More examples</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="bottom">
+      <a href="examples/petri_nets/02_join.svg"><img width="100%" src="examples/petri_nets/02_join.svg" alt="Paid has one token. Reserved is empty, so Release must wait."></a><br>
+      <strong>Petri nets · Order release</strong><br>
+      Release waits for a stock reservation.<br>
+      <a href="examples/petri_nets/02_join.py">Python</a> · <a href="examples/petri_nets/02_join_README.md">Bill of materials</a> · <a href="examples/petri_nets/">More examples</a>
+    </td>
+    <td width="50%" align="center" valign="bottom">
+      <a href="examples/electrical_power/02_feeders.svg"><img width="100%" src="examples/electrical_power/02_feeders.svg" alt="The lab switch is closed and the hall switch is open."></a><br>
+      <strong>Power · Campus distribution</strong><br>
+      One bus, two buildings and an open switch at the hall.<br>
+      <a href="examples/electrical_power/02_feeders.py">Python</a> · <a href="examples/electrical_power/02_feeders_README.md">Bill of materials</a> · <a href="examples/electrical_power/">More examples</a>
+    </td>
+  </tr>
+</table>
 
 ## See What It Draws
 

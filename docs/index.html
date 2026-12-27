@@ -6,20 +6,20 @@
 <title>Diagrams as Code</title>
 <meta name="description" content="Pure-Python diagrams as code: deterministic, lintable SVG, PNG and PDF from a script. 380 diagrams, 39 domains, zero dependencies.">
 <meta property="og:title" content="Diagrams as Code">
-<meta property="og:description" content="Deterministic, lintable diagrams from plain Python. SVG, PNG and PDF with zero dependencies.">
+<meta property="og:description" content="Deterministic, lintable diagrams from plain Python. SVG and PDF with a standard-library core and optional PNG output.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <style>
-:root{--bg:#02040a;--line:rgba(255,255,255,.14);--line-hi:rgba(255,255,255,.34);--glow:#d9f3ff;--cyan:#5ce1ff;--text:#f2f7fb;--mute:#8aa0b2;--panel:rgba(6,12,22,.72)}
+:root{--bg:#02040a;--line:rgba(255,255,255,.075);--line-hi:rgba(255,255,255,.34);--glow:#d9f3ff;--cyan:#5ce1ff;--text:#f2f7fb;--mute:#8aa0b2;--panel:rgba(6,12,22,.72)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
 /* Tron grid: fixed white grid, a vanishing-point floor, a soft horizon glow */
 body::before{content:"";position:fixed;inset:0;z-index:-3;
  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(92,225,255,.16),transparent 70%),
  linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),
- linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+ linear-gradient(rgba(255,255,255,.023) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.023) 1px,transparent 1px);
  background-size:100% 100%,80px 80px,80px 80px,16px 16px,16px 16px}
-.floor{position:fixed;left:-50%;right:-50%;bottom:-8vh;height:62vh;z-index:-2;pointer-events:none;
+.floor{opacity:.32;position:fixed;left:-50%;right:-50%;bottom:-8vh;height:62vh;z-index:-2;pointer-events:none;
  background:linear-gradient(var(--line-hi) 1px,transparent 1px),linear-gradient(90deg,var(--line-hi) 1px,transparent 1px);
  background-size:70px 70px;transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;
  -webkit-mask-image:linear-gradient(to top,#000 5%,transparent 85%);mask-image:linear-gradient(to top,#000 5%,transparent 85%);
@@ -33,23 +33,39 @@ nav .wrap{display:flex;gap:18px;align-items:center;height:52px}
 nav b{letter-spacing:.14em;text-transform:uppercase;font-size:13px}
 nav a{color:var(--mute);text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase}nav a:hover{color:#fff}
 nav .sp{flex:1}
-header.hero{padding:84px 0 56px;text-align:center}
-.eyebrow{display:inline-block;border:1px solid var(--line-hi);padding:3px 12px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--glow);box-shadow:0 0 14px rgba(217,243,255,.25),inset 0 0 14px rgba(217,243,255,.08)}
-h1{font-size:clamp(40px,8vw,92px);line-height:1;margin:22px 0 14px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;
- text-shadow:0 0 6px #fff,0 0 24px rgba(92,225,255,.65),0 0 60px rgba(92,225,255,.35)}
+header.hero{padding:68px 0 16px}
+nav .links{display:flex;gap:18px}
+section{scroll-margin-top:48px}
+.intro{display:grid;grid-template-columns:4fr minmax(0,5fr);align-items:center;gap:5%}
+.eyebrow,.showcase small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(58px,6.7vw,84px);line-height:.99;margin:18px 0 22px;letter-spacing:-.035em}
 h1 span{color:var(--cyan)}
-.lead{max-width:720px;margin:0 auto 28px;color:#c4d4e0;font-size:19px}
+.lead{max-width:445px;margin:0 0 26px;color:#c4d4e0;font-size:18px}
+.showcase{background:#091724;border:1px solid #41717f;border-radius:16px;overflow:hidden;box-shadow:0 22px 70px #0008,0 0 48px #5ce1ff16}
+.choices{display:flex;padding:8px;gap:4px}
+.choices button{flex:1;border:none;border-radius:8px;background:none;color:#ccdeea;font:inherit;font-size:15px;font-weight:600;padding:10px 2px;cursor:pointer}
+.choices button::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-right:8px}
+.choices button:hover{background:#203445}
+.choices button[aria-pressed=true]{background:#254254;color:white}
+.showcase img{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:white}
+.showcase .legend{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px}
+.legend strong{display:block;font-size:18px}
+.legend a{color:var(--cyan);font-size:14px}
+.intro .cta{justify-content:flex-start}
+.intro .btn{border-radius:7px;letter-spacing:.04em;text-transform:none;font-size:15px;box-shadow:none;padding:10px 18px}
+.intro .btn:first-child{background:var(--cyan);border-color:var(--cyan);color:#04121b}
+.intro .btn:first-child:hover{background:white}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-block;padding:11px 22px;border:1px solid #fff;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:600;
  box-shadow:0 0 12px rgba(255,255,255,.35),inset 0 0 12px rgba(255,255,255,.08);transition:.15s;background:transparent;cursor:pointer;font-family:inherit}
 .btn:hover{background:#fff;color:#02040a;box-shadow:0 0 28px rgba(255,255,255,.8)}
 .btn.alt{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(92,225,255,.35),inset 0 0 12px rgba(92,225,255,.08)}
 .btn.alt:hover{background:var(--cyan);color:#02040a}
-.install{margin:34px auto 0;max-width:640px;display:flex;border:1px solid var(--line-hi);background:var(--panel);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
-.install code{flex:1;padding:12px 16px;text-align:left;overflow-x:auto;white-space:nowrap}.install button{border:0;border-left:1px solid var(--line-hi);background:transparent;color:var(--glow);padding:0 16px;cursor:pointer;font:inherit}
+.install{margin:34px auto 0;max-width:900px;display:flex;border:1px solid var(--line-hi);background:var(--panel);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.install code{flex:1;padding:12px 16px;text-align:left;overflow-wrap:anywhere;white-space:normal;text-wrap:pretty}.install button{border:0;border-left:1px solid var(--line-hi);background:transparent;color:var(--glow);padding:0 16px;cursor:pointer;font:inherit}
 .install button:hover{background:rgba(255,255,255,.1)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:48px 0 0}
-.stat{border:1px solid var(--line-hi);background:var(--panel);padding:16px 10px;position:relative}
+.stat{text-align:center;border:1px solid var(--line-hi);background:var(--panel);padding:16px 10px;position:relative}
 .stat::before,.stat::after{content:"";position:absolute;width:10px;height:10px;border:1px solid #fff}
 .stat::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.stat::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
 .stat b{display:block;font-size:34px;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(92,225,255,.7)}
@@ -80,7 +96,7 @@ pre{background:rgba(0,0,0,.55);border:1px solid var(--line-hi);padding:16px;over
 .rec{margin-bottom:18px}.rec .bar{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line-hi);border-bottom:0;background:var(--panel);padding:6px 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .rec button{background:none;border:1px solid var(--line-hi);color:var(--glow);padding:2px 10px;cursor:pointer;font:inherit;font-size:11px}.rec button:hover{background:rgba(255,255,255,.12)}
 .kw{color:#8be9ff}.st{color:#b9f6ca}.cm{color:#6c8296}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+.two>*{min-width:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:820px){.two{grid-template-columns:1fr}}
 .credit{border:1px solid var(--line-hi);background:var(--panel);padding:26px;text-align:center;box-shadow:0 0 30px rgba(255,255,255,.08)}
 .credit p{margin:6px 0;color:#c4d4e0}
 footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--mute);font-size:13px;text-align:center}
@@ -89,20 +105,70 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--mute);fo
 #lb img{display:block;max-width:none;width:min(94vw,1500px)}#lb img.fit{width:auto;max-width:92vw;max-height:78vh}
 #lb p{color:#fff;margin:12px 0 0;letter-spacing:.08em}
 @media (prefers-reduced-motion:reduce){.floor{animation:none}html{scroll-behavior:auto}.tile,.btn,a.card{transition:none}}
-@media(max-width:600px){nav .links{display:none}header.hero{padding-top:56px}}
+@media(max-width:900px){
+ nav .links{display:none}
+ header.hero{padding-top:32px}
+ .intro{grid-template-columns:100%;gap:28px;text-align:center}
+ .intro .cta{justify-content:center}
+ .lead{margin:0 auto 20px;font-size:16px}
+ h1{font-size:clamp(32px,8vw,62px);margin:12px 0}
+ h1 br{display:none}
+ .showcase{width:min(100%,620px);margin:auto}
+ .stats{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+ .stat b{font-size:24px}.stat span{font-size:10px;letter-spacing:.06em}
+ .stat:nth-child(n+4){display:none}
+ .install{margin-top:22px}.install code{min-width:0;font-size:12px;padding:10px}
+ section{padding:30px 0}
+}
+@media(max-width:500px){
+ .wrap{padding:0 14px}.choices button{font-size:13px}
+ .intro .btn{font-size:14px;padding:9px 12px}
+ .showcase .legend{padding:12px}.legend strong{font-size:15px}
+ .showcase small{font-size:10px}
+ .showcase img{aspect-ratio:1.55}
+ .gallery{grid-template-columns:100%}
+}
 </style>
 </head>
 <body>
 <div class="floor" aria-hidden="true"></div><div class="scan" aria-hidden="true"></div>
 <nav><div class="wrap"><b>Diagrams&nbsp;as&nbsp;Code</b><span class="sp"></span>
-<span class="links" style="display:flex;gap:18px"><a href="#gallery">Gallery</a><a href="#kits">Kits</a><a href="#start">Quickstart</a><a href="#agents">Agents</a><a href="#docs">Docs</a><a href="#credits">Credits</a></span>
+<span class="links"><a href="#gallery">Gallery</a><a href="#kits">Kits</a><a href="#start">Quickstart</a><a href="#agents">Agents</a><a href="#docs">Docs</a><a href="#credits">Credits</a></span>
 <a href="https://github.com/bsommers/diagrams-as-code">GitHub ↗</a></div></nav>
 
 <header class="hero"><div class="wrap">
- <span class="eyebrow" id="ver">v0.0.0</span>
- <h1>Diagrams <span>as</span> Code</h1>
- <p class="lead">Describe a diagram in plain Python. Get deterministic, lintable SVG, PNG and PDF. No Graphviz, no Cairo, no dependencies. Drive it from the CLI, the API, or an MCP server.</p>
- <div class="cta"><a class="btn" href="#gallery">Explore the gallery</a><a class="btn alt" href="https://github.com/bsommers/diagrams-as-code">View on GitHub</a><a class="btn alt" href="https://github.com/bsommers/diagrams-as-code/blob/master/docs/user-guide.md">User guide</a></div>
+ <div class="intro">
+  <div>
+   <span class="eyebrow" id="ver">Pure Python</span>
+   <h1>Diagrams <br><span>as</span> Code</h1>
+   <p class="lead">Turn a Python script into crisp, reproducible diagrams. Export SVG, PDF and PNG from your editor, pipeline or MCP client.</p>
+   <div class="cta"><a class="btn" href="#gallery">Explore gallery ↓</a><a class="btn alt" href="#start">Quickstart</a></div>
+  </div>
+  <div class="showcase">
+   <div class="choices" role="group" aria-label="Featured diagrams">
+    <button style="--dot:#5ce1ff" aria-pressed="true" aria-controls="sample-0">Transit</button>
+    <button style="--dot:#6fe3ae" aria-pressed="false" aria-controls="sample-1">Petri nets</button>
+    <button style="--dot:#ffb26d" aria-pressed="false" aria-controls="sample-2">Power</button>
+   </div>
+   <div aria-live="polite">
+    <div id="sample-0">
+     <a href="assets/gallery/transportation__02_interchange.svg"><img src="assets/gallery/transportation__02_interchange.svg" alt="Teal and orange lines cross at the double ring for Central station."></a>
+     <div class="legend"><div><small>01 / transportation</small><strong>Crosstown services</strong></div>
+      <a href="https://github.com/bsommers/diagrams-as-code/blob/master/examples/transportation/02_interchange.py">Python ↗</a></div>
+    </div>
+    <div id="sample-1" hidden>
+     <a href="assets/gallery/petri_nets__02_join.svg"><img src="assets/gallery/petri_nets__02_join.svg" alt="Paid has one token. Reserved is empty, so Release must wait."></a>
+     <div class="legend"><div><small>02 / petri nets</small><strong>Order release</strong></div>
+      <a href="https://github.com/bsommers/diagrams-as-code/blob/master/examples/petri_nets/02_join.py">Python ↗</a></div>
+    </div>
+    <div id="sample-2" hidden>
+     <a href="assets/gallery/electrical_power__02_feeders.svg"><img src="assets/gallery/electrical_power__02_feeders.svg" alt="The lab switch is closed and the hall switch is open."></a>
+     <div class="legend"><div><small>03 / electrical power</small><strong>Campus distribution</strong></div>
+      <a href="https://github.com/bsommers/diagrams-as-code/blob/master/examples/electrical_power/02_feeders.py">Python ↗</a></div>
+    </div>
+   </div>
+  </div>
+ </div>
  <div class="install"><code id="inst">git clone https://github.com/bsommers/diagrams-as-code &amp;&amp; cd diagrams-as-code &amp;&amp; uv sync</code><button data-copy="inst" aria-label="Copy install command">Copy</button></div>
  <div class="stats" id="stats"></div>
 </div></header>
@@ -117,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--mute);fo
 
 <section id="kits">
  <h2>What is in the box</h2>
- <p class="sub">A drawing engine, a few focused kits, and a gallery wide enough to be a reference.</p>
+ <p class="sub">Draw a transit map, model a Petri net or sketch a power grid with the <a href="https://github.com/bsommers/diagrams-as-code/blob/master/docs/domain-kits.md">domain kits</a>.</p>
  <div class="cards">
   <div class="card"><h3>Layered engine</h3><p>Shapes, groups, orthogonal routing, auto-layout and constraints. Pure standard library, enforced by import-layer tests.</p></div>
   <div class="card"><h3>Sequence diagrams</h3><p>Participants, lifelines, activations, notes and loop / alt / par frames, laid out with measured text.</p></div>
@@ -209,6 +275,15 @@ uv run diagrams-as-code mcp --root .</pre></div>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
+var choices=document.querySelectorAll('.choices button');
+choices.forEach(function(button){
+ button.addEventListener('click',function(){
+  choices.forEach(function(choice){
+   choice.setAttribute('aria-pressed',choice===button);
+   document.getElementById(choice.getAttribute('aria-controls')).hidden=choice!==button;
+  });
+ });
+});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var data=null,group="All",q="";
 function count(el,to){var t0=null,dur=900;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=to;return}
@@ -221,7 +296,7 @@ function pills(d){var all=["All"].concat(d.groups);var t=$('#tools');
  t.addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;group=b.dataset.g;
   t.querySelectorAll('.pill').forEach(function(p){p.setAttribute('aria-pressed',p===b)});draw()})}
 function draw(){var items=data.gallery.filter(function(i){
-  return (group==="All"||i.group===group)&&(!q||(i.title+' '+i.domain).toLowerCase().indexOf(q)>=0)});
+  return (group==="All"||i.group===group)&&(!q||(i.title+' '+i.domain+' '+i.domain.replace(/_/g,' ')+' '+i.group).toLowerCase().indexOf(q)>=0)});
  $('#grid').innerHTML=items.map(function(i,n){return '<div class="tile"><button class="img" data-i="'+n+'" aria-label="Preview '+esc(i.title)+'"><img loading="lazy" src="'+esc(i.image)+'" alt="'+esc(i.title)+'"></button>'+
   '<div class="meta"><span class="dom">'+esc(i.domain.replace(/_/g,' '))+'</span><span>'+esc(i.title)+'</span><a class="src" href="'+esc(i.source)+'">view script ↗</a></div></div>'}).join('');
  $('#none').hidden=items.length>0;window._items=items}

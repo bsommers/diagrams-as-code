@@ -66,3 +66,20 @@ def test_page_has_metadata_and_no_absolute_docs_paths():
 @pytest.mark.parametrize("cmd", ["render examples --out build", "lint examples", "mcp --root ."])
 def test_cli_commands_shown_on_the_page_exist(cmd):
     assert f"diagrams-as-code {cmd}" in PAGE
+
+
+def test_featured_examples_match_gallery_and_both_readmes():
+    data = json.loads((DOCS / "assets" / "site-data.json").read_text())
+    featured = [item for item in data["gallery"] if item["group"] == "Domain schematics"]
+    assert {item["domain"] for item in featured} == {"transportation", "petri_nets", "electrical_power"}
+    controls = re.findall(r'aria-controls="(sample-\d+)"', PAGE)
+    assert len(set(controls)) == len(featured)
+    for item in featured:
+        assert f'src="{item["image"]}"' in PAGE
+        assert f'href="{item["source"]}"' in PAGE
+        stem = item["source"].split("/examples/")[1].removesuffix(".py")
+        for folder, prefix in [(ROOT, "examples/"), (ROOT / "examples", "")]:
+            readme = (folder / "README.md").read_text()
+            for suffix in (".svg", ".py", "_README.md"):
+                path = prefix + stem + suffix
+                assert f'href="{path}"' in readme and (folder / path).is_file()
