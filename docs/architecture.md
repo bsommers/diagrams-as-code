@@ -143,7 +143,7 @@ The routing subsystem computes collision-free trajectories between node ports, s
 - Serializes complete Bill of Materials to machine-readable JSON schemas for integration with asset tracking, procurement, or configuration management databases (CMDB).
 
 ### 2.9 Layout (`diagrams_as_code.layout`)
-- **`base.py`**: Shared data model — `LayoutNode`, `LayoutEdge`, `LayoutGraph` (one scope's nodes and edges), the `LayoutEngine` protocol, and the `LayoutWarning` (`UserWarning`) class used whenever a layout result is probably not what the author intended.
+- **`base.py`**: Shared data model — `LayoutNode`, `LayoutEdge`, `LayoutGraph` (one scope's nodes and edges), the `LayoutEngine` and `LayoutFactory` protocols, and the `LayoutWarning` (`UserWarning`) class used whenever a layout result is probably not what the author intended.
 - **`graph.py`**: Turns one scope of a diagram (the canvas, or a single group) into a `LayoutGraph` — collecting that scope's unpinned children and the edges between them, duck-typed against `solver.elements`/`edges` so it never imports `diagram`.
 - **`layered.py`**: `LayeredLayout` — deterministic Sugiyama-style placement. Ranks nodes by edge direction (`LR` or `TB`), orders each rank to reduce crossings, and spaces ranks evenly; ties always break by declaration index, so a re-run of the same script reproduces the same layout.
 - **`sidecar.py`**: The editable layout file. `element_key()` derives a stable key (explicit `id=`, else the ancestor-label path joined by `/`); `load_layout_file()` / `export_layout()` round-trip a JSON file of `{key: {x, y}}` entries; `apply_entries()` inserts each entry as the winning constraint, warning on any stale key that matches no element.
@@ -184,7 +184,8 @@ The routing subsystem computes collision-free trajectories between node ports, s
 
 ### 2.15 MCP Server (`diagrams_as_code.mcp`)
 - A stdlib-only JSON-RPC 2.0 server over stdio (newline-delimited, MCP revision 2025-06-18), started with `diagrams-as-code mcp [--root DIR]`.
-- Tools: `list_examples`, `render`, `lint`, `list_themes`, `list_icons`, mapping onto `cli.discover`/`load_script`, `output.render_all`, `audit.audit_findings`, `theme.list_themes` and `ShapeLibrary`.
+- The CLI, MCP server and sandbox share discovery and loading in `scripts.py`. Discovery parses Python syntax. Loading executes trusted code. The CLI retains `discover` and `load_script` aliases.
+- `mcp_common.py` holds path checks, errors and output delivery shared by script and spec tools. `output.OUTPUT_FORMATS` defines file suffixes, order and which formats can be returned inline. Use `tools/list` to discover server tools and `get_spec_schema` to author specs.
 - Rendering runs a diagram script, which is arbitrary Python, so every script and output path is confined to `--root` (default: the current directory). See [purpose.md](purpose.md#4-the-mcp-server-runs-scripts).
 
 ---
@@ -197,7 +198,7 @@ The routing subsystem computes collision-free trajectories between node ports, s
 4. **Layout & Constraint Solving** (`run_layout()`):
    - Drops the previous run's auto-generated constraints and restores pre-layout bounds.
    - Applies layout-file overrides, if any, as each element's leading absolute constraint.
-   - With `layout="auto"`, places unpinned shapes/groups scope-by-scope (deepest groups first) via `LayeredLayout`.
+   - With `layout="auto"`, places unpinned shapes/groups scope-by-scope (deepest groups first) using `LayeredLayout` by default. A [per-diagram layout factory](for-agents.md#custom-placement-in-trusted-python) can replace placement while retaining solving and routing.
    - Runs the constraint solver: topological ordering of relative constraints (`right_of`, `below`, `above`, `left_of`).
    - Computes group bounds from leaf elements upwards.
    - Detects any negative bounds and translates canvas into visible viewport coordinates `(60.0, 80.0)`.
@@ -205,7 +206,7 @@ The routing subsystem computes collision-free trajectories between node ports, s
    - With `layout="auto"`, warns (`LayoutWarning`) about any pinned element overlapping an auto-placed sibling.
 5. **Path Routing**: `run_layout()` dispatches edge routing to `OrthogonalRouter` (for Manhattan routing and corner filleting) or `CurveRouter` (for cubic Bezier curves, obstacle collision deflection, and reverse-flow escape corridors). Port waypoints and badge rects are computed and cached on the diagram.
 6. **SVG Assembly**: SVGRenderer generates the XML document with markers, filters, groups, paths, icons, multi-line wrapped labels (`<tspan>`), and interactive HUD controllers (pan/zoom, search, minimap) when interactive mode is active.
-7. **Output Writing**: `render_svg()`/`render_png()`/`render_pdf()`/`generate_readme()`/`generate_bom_json()` write individually, or `output.render_all()` writes every requested format (`svg,bom` by default; `png` and `pdf` are opt-in) in one call — the CLI always uses `render_all()`. PNG rasterization tries `rasterize.py`'s four backends in order (`resvg-py` → CairoSVG → Inkscape → ImageMagick) until one is available; `BOMGenerator` emits the living Markdown and JSON documentation.
+7. **Output Writing**: `render_svg()`/`render_png()`/`render_pdf()`/`generate_readme()`/`generate_bom_json()` write individually, or `output.render_all()` writes every requested format (Python defaults to `svg,png,bom` and CLI defaults to `svg,bom`) in one call — the CLI always uses `render_all()`. PNG rasterization tries `rasterize.py`'s four backends in order (`resvg-py` → CairoSVG → Inkscape → ImageMagick) until one is available; `BOMGenerator` emits the living Markdown and JSON documentation.
 
 ---
 
@@ -310,7 +311,7 @@ examples/
 └── 01_*.py ... 04_*.py             # 4 top-level reference scripts
 ```
 
-In total 372 example scripts in 35 directories: 144 domain diagrams, 107 in the ten newer domain galleries, 3 sequence diagrams, 12 project-management figures, 4 top-level scripts, 11 primitives, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures.
+In total 374 example scripts across 36 directories and the gallery root: 2 provenance examples, 144 domain diagrams, 107 in the ten newer domain galleries, 3 sequence diagrams, 12 project-management figures, 4 top-level scripts, 11 primitives, 11 technical figures, 50 textbook figures and 30 medical, engineering and CAD figures.
 
 ---
 
@@ -320,5 +321,5 @@ In total 372 example scripts in 35 directories: 144 domain diagrams, 107 in the 
 2. **Always Use `uv`:** All environment setup, script runs, and testing must use `uv run`.
 3. **Decoupled Lifecycle:** Elements exist independently of positioning constraints; positions can be declared late or updated dynamically.
 4. **Guaranteed Solve:** Rendering functions (`render_svg`, `render_png`, `render_pdf`, `generate_readme`) automatically resolve layout constraints and normalize bounds before emitting output.
-5. **Layered imports:** enforced by `tests/test_module_boundaries.py`. `plot`, `draft`, `sequence` and `gantt` sit above `diagram`, and `mcp` above `cli`.
+5. **Layered imports:** enforced by `tests/test_module_boundaries.py`. `plot`, `draft`, `sequence` and `gantt` sit above `diagram`, and `cli` sits above `mcp`. Both adapters use the same script loader.
 6. **Confined execution:** the MCP server only runs scripts under its `--root`.

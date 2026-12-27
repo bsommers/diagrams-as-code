@@ -59,7 +59,7 @@ diagrams-as-code render hello.py --out out --format svg,png,bom
 diagrams-as-code lint hello.py
 ```
 
-`out/hello.svg`, `out/hello.png` and `out/hello_README.md` (the bill of materials) now exist. PNG needs one rasteriser (`resvg-py`, `cairosvg`, `inkscape` or `magick`); `uv sync` installs `resvg-py` for development. SVG, PDF and BOM need nothing.
+`out/hello.svg`, `out/hello.png` and `out/hello_README.md` (the bill of materials) now exist. PNG needs one rasteriser (`resvg-py`, `cairosvg`, `inkscape` or `magick`); `uv sync` installs `resvg-py` for development. SVG, PDF and BOM use only the standard library. When installing the package from a checkout, use `uv sync --no-dev --extra png` for the optional rasterizer. In a minimal installation, explicitly request `formats=("svg", "bom")` from `render_all` because its Python default also requests PNG.
 
 ## 3. API cheat sheet: the 15 calls you will use most
 
@@ -256,6 +256,37 @@ def build():
 
 assert build().render_svg() == build().render_svg()
 ```
+
+### Custom placement in trusted Python
+
+For a specific ordering, pass a factory to `Diagram(layout="auto", layout_factory=...)`. The factory receives keyword arguments for each scope with free nodes. Its engine receives a `LayoutGraph` and returns one finite top-left `Point` per node ID. Groups and the canvas have separate local origins. The pipeline handles pins, group offsets, framing and routing. For example, place a short chain in declaration order.
+
+```python runnable
+from diagrams_as_code import Diagram, LayeredLayout, LayoutGraph, Point
+
+class InOrder:
+    def __init__(self, *, direction, rank_gap, node_gap):
+        self.horizontal = direction == "LR"
+        self.gap = rank_gap
+
+    def arrange(self, graph: LayoutGraph) -> dict[str, Point]:
+        offset = 0.0
+        positions = {}
+        for node in graph.nodes:
+            positions[node.id] = Point(offset, 0) if self.horizontal else Point(0, offset)
+            offset += (node.width if self.horizontal else node.height) + self.gap
+        return positions
+
+with Diagram("Queue", layout="auto", layout_factory=InOrder) as diagram:
+    first = diagram.shape("Accept")
+    last = diagram.shape("Persist")
+    first >> last
+assert first.bounds.right < last.bounds.left
+diagram.configure(layout_factory=LayeredLayout)
+assert diagram.render_svg().startswith("<svg")
+```
+
+Use `describe_api` with `name="LayoutGraph"` for the installed type signature. Only trusted Python can supply a callable. Version 1 JSON specs and MCP spec tools use the built-in engine. Exporting a diagram that uses a custom automatic factory with `to_spec` raises `ValueError`.
 
 ## 7. The MCP server: determinism and sandbox limits
 

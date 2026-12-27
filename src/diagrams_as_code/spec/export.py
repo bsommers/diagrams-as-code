@@ -131,7 +131,11 @@ def _edge(edge: Any) -> dict[str, Any]:
 
 def to_spec(diagram: Any) -> dict[str, Any]:
     """The compact version-1 spec of ``diagram``; ``ValueError`` if it cannot be expressed."""
+    from diagrams_as_code.layout.layered import LayeredLayout
     from diagrams_as_code.theme import list_themes
+
+    if diagram.layout == "auto" and diagram.layout_factory is not LayeredLayout:
+        raise ValueError("spec version 1 cannot represent a custom layout_factory")
 
     if diagram.theme.name not in list_themes():
         raise ValueError(f"theme {diagram.theme.name!r} is not a built-in theme")

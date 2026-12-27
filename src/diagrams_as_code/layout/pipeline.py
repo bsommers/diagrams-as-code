@@ -46,7 +46,6 @@ from diagrams_as_code.labels import (
     node_label,
 )
 from diagrams_as_code.layout.lanes import separate_lanes
-from diagrams_as_code.layout.layered import LayeredLayout
 from diagrams_as_code.layout.sidecar import apply_entries, load_layout_file
 from diagrams_as_code.router import EdgeRouter, RoutingScene, path_collides
 
@@ -406,12 +405,14 @@ def _auto_constraint(x: float, y: float) -> AbsoluteConstraint:
     )
 
 
-def _place(diagram: Any, group: Optional[Group], pinned: set[str], engine: LayeredLayout,
-           origin: Point) -> set[str]:
+def _place(diagram: Any, group: Optional[Group], pinned: set[str], origin: Point) -> set[str]:
     graph = build_scope_graph(diagram, group, pinned)
+    free = {n.id for n in graph.nodes}
+    if not free:
+        return set()
+    rank_gap = diagram.rank_gap
     if diagram.direction == "LR":
         # A badge sits in the gap between two ranks; make the gap wide enough.
-        free = {n.id for n in graph.nodes}
         widest = 0.0
         for edge in diagram.edges:
             if not edge.label:
@@ -419,29 +420,36 @@ def _place(diagram: Any, group: Optional[Group], pinned: set[str], engine: Layer
             s, t = lift(edge.source, group), lift(edge.target, group)
             if s is not None and t is not None and s is not t and s.id in free and t.id in free:
                 widest = max(widest, badge_size(edge.label)[0])
-        if widest + BADGE_MARGIN * 2.0 > engine.rank_gap:
-            engine = LayeredLayout(
-                engine.direction, widest + BADGE_MARGIN * 2.0, engine.node_gap, engine.sweeps
-            )
+        rank_gap = max(rank_gap, widest + BADGE_MARGIN * 2.0)
+    engine = diagram.layout_factory(
+        direction=diagram.direction, rank_gap=rank_gap, node_gap=diagram.node_gap
+    )
+    if not callable(getattr(engine, "arrange", None)):
+        raise TypeError("layout_factory must return an engine with arrange(graph)")
     positions = engine.arrange(graph)
+    # Validate the whole scope before adding any generated constraints.
+    if not isinstance(positions, dict) or positions.keys() != free:
+        raise ValueError("layout engine must return a dict with exactly the graph's node IDs")
+    for node_id, pos in positions.items():
+        if not isinstance(pos, Point) or not (math.isfinite(pos.x) and math.isfinite(pos.y)):
+            raise ValueError(f"layout engine must return a finite Point for node {node_id!r}")
     for child in scope_children(diagram, group):
         pos = positions.get(child.id)
         if pos is not None:
             child.constraints.append(
                 _auto_constraint(origin.x + pos.x + node_inset(child), origin.y + pos.y)
             )
-    return set(positions)
+    return free
 
 
 def _auto_place(diagram: Any, elements: list[Element]) -> set[str]:
-    engine = LayeredLayout(diagram.direction, diagram.rank_gap, diagram.node_gap)
     pinned = pinned_ids(elements)
     placed: set[str] = set()
     for group in _deepest_first(diagram.groups):
         if not group.children:
             continue
         origin = Point(group.padding, group.padding + group.header_height)
-        placed |= _place(diagram, group, pinned, engine, origin)
+        placed |= _place(diagram, group, pinned, origin)
         if group.id in pinned:
             # A pinned group is not a node in its parent's graph, so no size
             # estimate is needed -- and its descendants may reference elements
@@ -454,7 +462,7 @@ def _auto_place(diagram: Any, elements: list[Element]) -> set[str]:
         local.add(group)
         local.solve(strict=False)
         group.calculate_bounds()
-    placed |= _place(diagram, None, pinned, engine, Point(FRAME_X, FRAME_Y))
+    placed |= _place(diagram, None, pinned, Point(FRAME_X, FRAME_Y))
     return placed
 
 

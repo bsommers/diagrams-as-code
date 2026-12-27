@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import diagrams_as_code  # noqa: E402
+from diagrams_as_code.agent_api import KIT_MODULES as KITS  # noqa: E402
 
 SITE = "https://bsommers.github.io/diagrams-as-code/"
 BLOB = "https://github.com/bsommers/diagrams-as-code/blob/master/"
@@ -44,10 +45,7 @@ OUT_SCHEMA = ROOT / "docs" / "diagram-spec.schema.json"
 
 #: Modules documented beyond ``diagrams_as_code.__all__``.
 KIT_MODULES = [
-    "diagrams_as_code.plot",
-    "diagrams_as_code.draft",
-    "diagrams_as_code.sequence",
-    "diagrams_as_code.gantt",
+    *(f"diagrams_as_code.{kit}" for kit in KITS),
     "diagrams_as_code.text.math",
     "diagrams_as_code.spec",
 ]
@@ -179,10 +177,7 @@ def example_record(script: Path) -> dict[str, Any]:
         "theme": theme or "iiot_dark_gold",
         "formats": formats,
         "svg": script.with_name(f"{out_stem}.svg").relative_to(ROOT).as_posix() if "svg" in formats else None,
-        "uses_plot": uses("plot"),
-        "uses_draft": uses("draft"),
-        "uses_sequence": uses("sequence"),
-        "uses_gantt": uses("gantt"),
+        **{f"uses_{kit}": uses(kit) for kit in KITS},
         "uses_math": _uses_math(tree),
     }
 
@@ -417,7 +412,7 @@ def examples_compact(index: dict[str, Any]) -> str:
            "Full records, including description, theme and formats, are in `examples/index.json`. "
            "Format: `path - title [kits used]`.", ""]
     for rec in index["examples"]:
-        kits = [k for k in ("plot", "draft", "sequence", "gantt", "math") if rec[f"uses_{k}"]]
+        kits = [k for k in (*KITS, "math") if rec[f"uses_{k}"]]
         out.append(f"- {rec['path']} - {rec['title']}" + (f" [{', '.join(kits)}]" if kits else ""))
     return "\n".join(out) + "\n"
 
