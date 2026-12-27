@@ -27,3 +27,9 @@ Look up transportation (route_map), petri_nets (petri_net) or electrical_power
 same domain and 02_interchange, 02_join or 02_feeders respectively. Review
 source, lint_source, then render_source. Check transfer rings, arc directions
 and switch positions against the inputs. Keep these figures schematic.
+
+## PDF verification
+
+For PDF fidelity checks, follow [strict PDF verification](../../../docs/development.md#strict-pdf-verification).
+Check pdftoppm -v, then run DAC_REQUIRE_POPPLER=1 uv run python tools/verify.py --json.
+Inspect test skips separately. The MCP address-space check needs Linux.

@@ -55,8 +55,17 @@ jobs:
       - name: Install dependencies
         run: uv sync --python ${{ matrix.python-version }}
 
+      - name: Install Poppler for PDF comparisons
+        if: matrix.python-version == '3.13'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pdftoppm -v
+
       - name: Run test suite
-        run: uv run pytest
+        env:
+          DAC_REQUIRE_POPPLER: ${{ matrix.python-version == '3.13' && '1' || '0' }}
+        run: uv run pytest -rs
 
       - name: Run evaluation and benchmark suite
         timeout-minutes: 5
