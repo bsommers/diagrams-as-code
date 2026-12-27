@@ -66,7 +66,7 @@ uv run python tools/audit_gallery.py --check --json > gallery.json
 uv run python tools/benchmark_layout.py --sizes 8 16 --repeat 5 > layout.json
 ```
 
-- **Verification** returns `schema_version: 1`, `passed` and an ordered `checks` array. Each record includes `name`, `command`, `exit_code`, `tail` (last 4096 bytes, decoded as UTF-8) and `truncated`. Run the listed command to see full diagnostics. A missing executable gives the check code 127. Test skips appear in the pytest summary. Linux with Poppler's `pdftoppm` covers the memory-limit and rendered PDF tests.
+- **Verification** returns `schema_version: 1`, `passed` and an ordered `checks` array. Each record includes `name`, `command`, `exit_code`, `tail` (last 4096 bytes, decoded as UTF-8) and `truncated`. Run the listed command to see full diagnostics. A missing executable gives the check code 127. Test skips appear in the pytest summary. Use [strict PDF verification](#strict-pdf-verification) for raster comparisons. The MCP address-space test runs only on Linux.
 - **Gallery** returns `schema_version: 1`, `passed`, `diagrams`, `counts`, `baseline`, `regressions` and sorted `affected_scripts` by defect. On failure check `error` before reading counts. Use `--check` to fail on a regression. Without it the report is informational. Use `--update` only after reviewing an improvement.
 - **Benchmarks** return `schema_version: 1`, interpreter and platform metadata, `repeat` and `results`. Each case records `solve_ns` and `peak_bytes` samples, their medians and defect counts. Use `--format text` for a table in milliseconds and KiB. Memory measures Python allocations during a separate solve. Defects and timings are informational. Compare the same workloads on the same machine.
 - **Exit codes** for verification are 0 for success, 1 for a failed check and 2 for argument errors. The gallery also exits 2 for invalid baseline data. Check the process status even if no JSON is available. Restrict repository checks to trusted code because tests and examples execute Python. For a single diagram, use the [CLI or MCP spec workflow](diagram-spec.md).
@@ -87,6 +87,30 @@ git diff --exit-code -- examples/ icons/ README.md docs/   # must produce no dif
 ```
 
 Do not push WIP or intermediate commits; batch work and push only green changesets. Planning notes and agent files do not trigger CI (`paths-ignore` in `.github/workflows/`).
+
+### Strict PDF verification
+
+Poppler is a collection of PDF utilities. Tests use its `pdftoppm` command
+to rasterize exported PDFs at 96 dpi. They compare the result with the same
+SVG rendered independently by resvg. PDF generation itself uses only the
+Python standard library.
+
+Install Poppler with `brew install poppler` on macOS or
+`sudo apt-get install poppler-utils` on Debian and Ubuntu. Run `uv sync`
+to install the development dependencies, including resvg-py.
+
+```sh
+pdftoppm -v
+DAC_REQUIRE_POPPLER=1 uv run pytest tests/test_pdf.py -rs
+DAC_REQUIRE_POPPLER=1 uv run python tools/verify.py --json > verification.json
+```
+
+The environment variable makes missing rasterizers fail the comparison tests.
+Include the tests check when selecting verification steps. Without the variable,
+missing rasterizers skip these tests. The Python 3.13 Linux CI job requires them.
+The suite compares 11 technical drawings and six domain schematics. Less than
+1% of tiles may differ significantly. A deliberately missing shape checks that
+the comparison detects a visible defect.
 
 ## Testing
 

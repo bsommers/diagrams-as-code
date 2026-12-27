@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import re
 import shutil
 import subprocess
@@ -507,15 +508,53 @@ def _blocks(png: bytes, width: int, height: int) -> list[float]:
     return out
 
 
-def _rendered_difference(svg_path: Path, tmp_path: Path) -> float:
+@pytest.fixture(scope="module")
+def svg_rasterizer():
+    """Allow small developer installs but never silently skip a required comparison."""
+    required = os.environ.get("DAC_REQUIRE_POPPLER") == "1"
+    if not shutil.which("pdftoppm"):
+        message = "pdftoppm missing. Install poppler (Homebrew) or poppler-utils (Debian/Ubuntu)"
+        if required:
+            pytest.fail(message, pytrace=False)
+        pytest.skip(message)
+    if required:
+        import resvg_py
+        return resvg_py
+    return pytest.importorskip("resvg_py")
+
+
+@pytest.mark.parametrize("required", [False, True])
+def test_missing_poppler_policy(tmp_path, required):
+    """The same comparison skips locally and fails in strict verification."""
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-rs",
+         f"{__file__}::test_the_rendered_check_notices_a_missing_element"],
+        env={**os.environ, "PATH": str(tmp_path), "DAC_REQUIRE_POPPLER": str(int(required)),
+             "PYTEST_ADDOPTS": "", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+        capture_output=True, text=True, timeout=30,
+    )
+    assert result.returncode == int(required), result.stdout + result.stderr
+    assert "pdftoppm missing" in result.stdout
+    if not required:
+        assert "1 skipped" in result.stdout
+
+
+def _pdf_png(pdf: Path) -> bytes:
+    """Rasterize a single page at the same pixel scale as the source SVG."""
+    result = subprocess.run(
+        ["pdftoppm", "-r", "96", "-png", "-singlefile", str(pdf)],
+        capture_output=True, check=True, timeout=30,
+    )
+    return result.stdout
+
+
+def _rendered_difference(svg_path: Path, tmp_path: Path, resvg_py) -> float:
     """Share (%) of tiles that clearly differ between the SVG and its PDF, both rasterized."""
-    resvg_py = pytest.importorskip("resvg_py")
     svg = svg_path.read_text(encoding="utf-8")
     pdf = tmp_path / "x.pdf"
     pdf.write_bytes(svg_to_pdf(svg))
-    subprocess.run(["pdftoppm", "-r", "96", "-png", "-singlefile", str(pdf), str(tmp_path / "pdf")], check=True)
     from_svg = bytes(resvg_py.svg_to_bytes(svg_string=svg))
-    from_pdf = (tmp_path / "pdf.png").read_bytes()
+    from_pdf = _pdf_png(pdf)
     (aw, ah), (bw, bh) = _decode_png(from_svg)[:2], _decode_png(from_pdf)[:2]
     assert abs(aw - bw) <= 1 and abs(ah - bh) <= 1
     w, h = min(aw, bw), min(ah, bh)
@@ -523,25 +562,32 @@ def _rendered_difference(svg_path: Path, tmp_path: Path) -> float:
     return sum(1 for p, q in zip(a, b) if abs(p - q) > 40.0) / len(a) * 100.0
 
 
-@pytest.mark.skipif(shutil.which("pdftoppm") is None, reason="needs poppler's pdftoppm")
-@pytest.mark.parametrize("path", TECHNICAL, ids=lambda p: p.stem)
-def test_technical_figure_pdf_looks_like_its_svg(path: Path, tmp_path: Path) -> None:
-    difference = _rendered_difference(path, tmp_path)
+SCHEMATICS = [
+    REPO / "examples" / domain / (stem + ".svg")
+    for domain, stems in (
+        ("transportation", ("01_harbor_line", "02_interchange")),
+        ("petri_nets", ("01_batch", "02_join")),
+        ("electrical_power", ("01_supply", "02_feeders")),
+    )
+    for stem in stems
+]
+
+
+@pytest.mark.parametrize("path", TECHNICAL + SCHEMATICS, ids=lambda p: p.stem)
+def test_figure_pdf_looks_like_its_svg(path: Path, tmp_path: Path, svg_rasterizer) -> None:
+    difference = _rendered_difference(path, tmp_path, svg_rasterizer)
     print(f"{path.stem}: {difference:.3f}% of tiles differ")
     assert difference < 1.0
 
 
-@pytest.mark.skipif(shutil.which("pdftoppm") is None, reason="needs poppler's pdftoppm")
-def test_the_rendered_check_notices_a_missing_element(tmp_path: Path) -> None:
+def test_the_rendered_check_notices_a_missing_element(tmp_path: Path, svg_rasterizer) -> None:
     """The comparison above is only worth having if it fails when the PDF is wrong."""
-    resvg_py = pytest.importorskip("resvg_py")
     full = _svg('<rect width="100%" height="100%" fill="#FFFFFF"/><rect x="40" y="20" width="60" height="50" fill="#000000"/>')
     missing = _svg('<rect width="100%" height="100%" fill="#FFFFFF"/>')
     pdf = tmp_path / "x.pdf"
     pdf.write_bytes(svg_to_pdf(missing))
-    subprocess.run(["pdftoppm", "-r", "96", "-png", "-singlefile", str(pdf), str(tmp_path / "pdf")], check=True)
-    a = _blocks(bytes(resvg_py.svg_to_bytes(svg_string=full)), 200, 100)
-    b = _blocks((tmp_path / "pdf.png").read_bytes(), 200, 100)
+    a = _blocks(bytes(svg_rasterizer.svg_to_bytes(svg_string=full)), 200, 100)
+    b = _blocks(_pdf_png(pdf), 200, 100)
     assert sum(1 for p, q in zip(a, b) if abs(p - q) > 40.0) / len(a) * 100.0 > 10.0
 
 
