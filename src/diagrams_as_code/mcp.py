@@ -208,7 +208,7 @@ def _source(args: dict) -> str:
 def _render_plan(root: Path, args: dict) -> tuple:
     """Check the output arguments of render_source / render_spec.
 
-    Returns ``(formats, needed, theme, out_dir, inline, name)``.
+    Returns ``(formats, theme, out_dir, inline, name)``.
     """
     formats = args.get("formats") or ["svg"]
     bad = sorted(set(formats) - set(FORMATS))
@@ -229,15 +229,14 @@ def _render_plan(root: Path, args: dict) -> tuple:
             agent_api.plain_name(name, "name")
         except ValueError as exc:
             raise ToolError(str(exc)) from None
-    needed = [f for f in FORMATS if f in set(formats) | ({"svg"} if inline else set())]
-    return formats, needed, theme, out_dir, inline, name
+    return formats, theme, out_dir, inline, name
 
 
 def tool_render_source(root: Path, args: dict, limits: Limits = Limits()) -> Any:
     src = _source(args)
-    formats, needed, theme, out_dir, inline, name = _render_plan(root, args)
+    formats, theme, out_dir, inline, name = _render_plan(root, args)
     try:
-        result = run_sandboxed({"op": "render", "source": src, "formats": needed,
+        result = run_sandboxed({"op": "render", "source": src, "formats": formats, "inline": inline,
                                 "theme": theme, "stem": name}, limits)
     except SandboxError as exc:
         raise _from_sandbox(root, exc) from None

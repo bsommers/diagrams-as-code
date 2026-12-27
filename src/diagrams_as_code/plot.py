@@ -142,7 +142,10 @@ class Plot:
                 if t < t0:
                     return None
                 t1 = min(t1, t)
-        return (a[0] + t0 * dx, a[1] + t0 * dy), (a[0] + t1 * dx, a[1] + t1 * dy)
+        # Preserve exact shared vertices so rounding cannot split a continuous run.
+        start = a if t0 == 0 else (a[0] + t0 * dx, a[1] + t0 * dy)
+        end = b if t1 == 1 else (a[0] + t1 * dx, a[1] + t1 * dy)
+        return start, end
 
     def _runs(self, pts: Sequence[Optional[Pt]]) -> list[list[Pt]]:
         """Split a sample list into connected runs clipped to the window.

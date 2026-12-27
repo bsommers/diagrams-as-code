@@ -456,7 +456,7 @@ Public members:
 - `to_json(self, indent: int = 2) -> str`: Serialize diagram inventory to formatted JSON string.
 - `to_markdown(self, title: str = 'Bill of Materials', image_file: Optional[str] = None, columns: Optional[Sequence[str]] = None) -> str`: Produce Markdown table of diagram components and optional image link.
 - `connections_to_markdown(self, title: str = 'Connections') -> str`: Produce Markdown table of diagram edge connections.
-- `generate_readme(self, image_file: str, diagram_name: Optional[str] = None, output_path: Union[str, Path] = 'README.md', include_connections: bool = True) -> str`: Generate living documentation README with graphic link and BOM table.
+- `generate_readme(self, image_file: Optional[str], diagram_name: Optional[str] = None, output_path: Union[str, Path] = 'README.md', include_connections: bool = True) -> str`: Generate living documentation README with a BOM table. Pass None to omit the image.
 
 ### `Band`
 
@@ -646,7 +646,7 @@ Public members:
 - `render_png(self, path: Union[str, Path]) -> bytes`: Render diagram to PNG file using resvg-py, cairosvg, or system converters.
 - `render_pdf(self, path: Optional[Union[str, Path]] = None) -> bytes`: Render diagram to a one-page vector PDF and optionally write to file.
 - `bom` (property): Bill of Materials generator for this diagram.
-- `generate_readme(self, image_file: str, output_path: Union[str, Path] = 'README.md', include_connections: bool = True) -> str`: Generate living documentation README with diagram graphic link and BOM table.
+- `generate_readme(self, image_file: Optional[str], output_path: Union[str, Path] = 'README.md', include_connections: bool = True) -> str`: Generate living documentation README with a BOM table. Pass None to omit the image.
 
 ### `EMERALD`
 

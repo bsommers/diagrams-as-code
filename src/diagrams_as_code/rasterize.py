@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -28,34 +29,40 @@ def _cairosvg(svg: str, path: Path) -> Optional[bytes]:
     return path.read_bytes()
 
 
-def _run_converter(argv_for: Callable[[Path], list[str]], svg: str, path: Path) -> Optional[bytes]:
-    temp_svg = path.with_suffix(".temp.svg")
-    try:
-        # Remove any earlier output so a converter that exits 0 without writing
-        # cannot hand back a stale image.
-        path.unlink(missing_ok=True)
-        temp_svg.write_text(svg, encoding="utf-8")
-        res = subprocess.run(argv_for(temp_svg), capture_output=True)
-        if res.returncode == 0 and path.exists():
-            return path.read_bytes()
-        return None
-    finally:
-        if temp_svg.exists():
-            temp_svg.unlink()
+def _run_converter(
+    argv_for: Callable[[Path, Path], list[str]], svg: str, path: Path
+) -> Optional[bytes]:
+    # Keep the previous output intact until conversion succeeds. Staging beside
+    # it also keeps the final atomic replace on the same filesystem.
+    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+        source = Path(directory) / "source.svg"
+        target = Path(directory) / "output.png"
+        source.write_text(svg, encoding="utf-8")
+        res = subprocess.run(argv_for(source, target), capture_output=True)
+        if res.returncode or not target.is_file():
+            return None
+        png = target.read_bytes()
+        # Check the PNG signature and complete, fixed-length IEND chunk.
+        if not png.startswith(b"\x89PNG\r\n\x1a\n") or not png.endswith(
+            bytes.fromhex("00000000 49454e44 ae426082")
+        ):
+            return None
+        target.replace(path)
+        return png
 
 
 def _inkscape(svg: str, path: Path) -> Optional[bytes]:
     inkscape_bin = shutil.which("inkscape")
     if not inkscape_bin:
         return None
-    return _run_converter(lambda src: [inkscape_bin, str(src), "-o", str(path)], svg, path)
+    return _run_converter(lambda src, dst: [inkscape_bin, str(src), "-o", str(dst)], svg, path)
 
 
 def _imagemagick(svg: str, path: Path) -> Optional[bytes]:
     magick_bin = shutil.which("magick") or shutil.which("convert")
     if not magick_bin:
         return None
-    return _run_converter(lambda src: [magick_bin, str(src), str(path)], svg, path)
+    return _run_converter(lambda src, dst: [magick_bin, str(src), str(dst)], svg, path)
 
 
 BACKENDS: tuple[tuple[str, Backend], ...] = (

@@ -143,7 +143,8 @@ def sweep(diag, k, x0):
         for m in range(24):
             ph = m / 24 * math.tau
             ring.append(iso(p[0] + rho * math.cos(ph) * nvec[0], rho * math.sin(ph), p[2] + rho * math.cos(ph) * nvec[2]))
-        discs.append((p[0] + p[2], i, ring))
+        # Symmetric rings have equal depth. Break ties by path index across libm versions.
+        discs.append((round(p[0] + p[2], 10), i, ring))
     for _, i, ring in sorted(discs):
         end = i in (0, len(path) - 1)
         diag.polygon(ring, style=Style(fill="#C9D6E8" if not end else "#EAF0F8", stroke=INK if end else "#7F93B0",

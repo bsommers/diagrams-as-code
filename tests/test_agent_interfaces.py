@@ -354,3 +354,11 @@ def test_cli_subprocess_stdout_is_only_json():
 def test_error_codes_are_documented(code):
     text = (REPO / "docs" / "running.md").read_text()
     assert f"`{code}`" in text
+
+
+def test_inline_preview_is_not_a_bom_file(tmp_path):
+    result = call(Server(tmp_path), "render_source", source=TINY, formats=["bom"],
+                  out="build", name="demo", inline=True)["structuredContent"]
+    assert result["svg"].startswith("<svg")
+    assert result["written"] == [{"format": "bom", "file": "build/demo_README.md"}]
+    assert "![" not in (tmp_path / "build/demo_README.md").read_text()

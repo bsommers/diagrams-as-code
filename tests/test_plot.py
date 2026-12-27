@@ -108,6 +108,13 @@ def test_runs_nonfinite_breaks_and_isolated_points_dropped():
     assert runs == [[(0, 0), (1, 1)]]
 
 
+def test_runs_preserve_unclipped_shared_vertices():
+    _, plot = _plot()
+    # 1.0 + (0.1 - 1.0) differs from 0.1 in binary floating point.
+    points = [(1.0, 1.0), (0.1, 2.0), (0.5, 3.0)]
+    assert plot._runs(points) == [points]
+
+
 def test_runs_clips_leaving_segment():
     _, p = _plot()
     runs = p._runs([(1, 1), (2, 2), (6, 6)])

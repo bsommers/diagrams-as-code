@@ -532,3 +532,14 @@ def test_edge_routing_with_resolved_path() -> None:
     assert e.routing == Routing.DIRECT
 
 
+
+
+def test_render_after_label_edit_refits_shape():
+    d = Diagram("Edit")
+    shape = d.shape("A", width=80, height=30).at(80, 80)
+    d.render_svg()
+    shape.label = "This text is significantly longer than the original label"
+    edited = d.render_svg()
+    assert shape.height > 30
+    d.solve()
+    assert d.render_svg() == edited

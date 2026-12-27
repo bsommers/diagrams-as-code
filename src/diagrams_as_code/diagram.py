@@ -877,20 +877,23 @@ class Diagram:
     def _signature(self) -> tuple[Any, ...]:
         """Everything a solve depends on, so a stale solve can be detected."""
         elements = tuple(
-            (id(el), el.width, el.height, len(el.constraints), id(el.parent))
+            (
+                id(el), el.width, el.height, len(el.constraints), id(el.parent),
+                el.label, getattr(el, "fit_label", None), getattr(el, "label_position", None),
+            )
             for el in self.solver.all_elements()
         )
         edges = tuple(
             (
                 id(e), id(e.source), id(e.target), e.source_port, e.target_port,
-                e._routing, e._corner_radius, e._clearance, bool(e.label),
+                e._routing, e._corner_radius, e._clearance, e.label,
                 tuple(e.manual_waypoints) if e.manual_waypoints else None,
                 e.source_anchor, e.target_anchor, e.trunk,
                 tuple(e.via) if e.via else None,
             )
             for e in self.edges
         )
-        return (elements, edges, self.width, self.height, self.grid)
+        return (elements, edges, self.width, self.height, self.grid, self.fit_labels)
 
     def _ensure_solved(self) -> None:
         """Solve if never solved, or if the model changed since the last solve."""
@@ -969,11 +972,11 @@ class Diagram:
 
     def generate_readme(
         self,
-        image_file: str,
+        image_file: Optional[str],
         output_path: Union[str, Path] = "README.md",
         include_connections: bool = True,
     ) -> str:
-        """Generate living documentation README with diagram graphic link and BOM table."""
+        """Generate living documentation README with a BOM table. Pass None to omit the image."""
         self._ensure_solved()
         return self.bom.generate_readme(
             image_file=image_file,

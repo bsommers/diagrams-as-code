@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+- External PNG converters preserve existing files on failure. PDF exports retain font resources under optimized Python.
+- Editing labels refreshes layout. Generated BOMs link only to exported images, including when MCP returns an inline preview.
+- Continuous plots preserve shared vertices and symmetric CAD sweep rings render in a stable order.
+
 ## [v0.24.0] - 2026-12-20
 
 ### Changed
