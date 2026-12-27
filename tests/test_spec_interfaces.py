@@ -249,3 +249,19 @@ def test_mcp_spec_never_executes_code(tmp_path):
     res = call(Server(tmp_path), "render_spec", spec=hostile)
     assert res["isError"] is False and not marker.exists()
     assert "{{7*7}}" in res["structuredContent"]["svg"]
+
+
+def test_mcp_schema_discovery_in_empty_root(tmp_path):
+    server = Server(tmp_path)
+    result = call(server, "get_spec_schema")
+    assert result["isError"] is False
+    data = result["structuredContent"]
+    assert data == json.loads(result["content"][0]["text"])
+    assert data["schema"] == json.loads((REPO / "docs/diagram-spec.schema.json").read_text())
+    assert data["version"] == data["schema"]["properties"]["version"]["const"]
+    spec = {"version": data["version"], "nodes": [{"id": "demo"}]}
+    assert call(server, "validate_spec", spec=spec)["structuredContent"]["valid"]
+    assert call(server, "lint_spec", spec=spec)["structuredContent"]["count"] == 0
+    assert call(server, "render_spec", spec=spec)["structuredContent"]["svg"].startswith("<svg")
+    assert not list(tmp_path.iterdir())
+    assert call(server, "get_spec_schema", path="unused")["isError"]

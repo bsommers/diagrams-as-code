@@ -56,7 +56,22 @@ Python 3.10 to 3.13 are exercised in CI. Docker is optional: `./docker-build-n-r
 
 ## Local-first verification
 
-Run all of these before pushing or opening a PR:
+In a trusted checkout run `uv run python tools/verify.py` before pushing. This runs the suite, regenerates the reference example, checks generated files and reports failures together. For a quick check after a documentation edit use `uv run python tools/verify.py --only docs site`. A selection only verifies those steps.
+
+For pipelines, redirect stdout to an artifact and keep stderr for progress.
+
+```bash
+uv run python tools/verify.py --json > verification.json
+uv run python tools/audit_gallery.py --check --json > gallery.json
+uv run python tools/benchmark_layout.py --sizes 8 16 --repeat 5 > layout.json
+```
+
+- **Verification** returns `schema_version: 1`, `passed` and an ordered `checks` array. Each record includes `name`, `command`, `exit_code`, `tail` (last 4096 bytes, decoded as UTF-8) and `truncated`. Run the listed command to see full diagnostics. A missing executable gives the check code 127. Test skips appear in the pytest summary. Linux with Poppler's `pdftoppm` covers the memory-limit and rendered PDF tests.
+- **Gallery** returns `schema_version: 1`, `passed`, `diagrams`, `counts`, `baseline`, `regressions` and sorted `affected_scripts` by defect. On failure check `error` before reading counts. Use `--check` to fail on a regression. Without it the report is informational. Use `--update` only after reviewing an improvement.
+- **Benchmarks** return `schema_version: 1`, interpreter and platform metadata, `repeat` and `results`. Each case records `solve_ns` and `peak_bytes` samples, their medians and defect counts. Use `--format text` for a table in milliseconds and KiB. Memory measures Python allocations during a separate solve. Defects and timings are informational. Compare the same workloads on the same machine.
+- **Exit codes** for verification are 0 for success, 1 for a failed check and 2 for argument errors. The gallery also exits 2 for invalid baseline data. Check the process status even if no JSON is available. Restrict repository checks to trusted code because tests and examples execute Python. For a single diagram, use the [CLI or MCP spec workflow](diagram-spec.md).
+
+Individual commands for diagnosing a failure follow.
 
 ```bash
 uv run pytest                                   # full suite must pass
@@ -66,7 +81,8 @@ uv run python tools/build_site.py --check       # GitHub Pages data and gallery 
 uv run python tools/build_agent_docs.py --check # llms.txt, API reference and examples index match the code (omit --check to refresh)
 uv run python tools/audit_gallery.py --check    # visual defect counts have not risen
 uv run diagrams-as-code lint examples           # the same checks, each finding named
-uv run python tools/golden_images.py --check   # technical figures and ai/12 match their golden images
+uv run python tools/golden_images.py --check   # compare technical and selected domain figures
+uv run python tools/eval_bezier.py             # routing scenarios
 git diff --exit-code -- examples/ icons/ README.md docs/   # must produce no diff
 ```
 

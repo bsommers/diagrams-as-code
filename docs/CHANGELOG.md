@@ -6,7 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+- `get_spec_schema` lets MCP clients discover the installed diagram format. Repository verification and gallery audits support JSON reports, and benchmarks include a human-readable table.
+- Layout timing and memory benchmarks, stress tests for long chains and nested groups, and visual fixtures for five more domains.
+
 ### Fixed
+- Captions now keep words together when small caps or other styling splits a word into multiple text runs.
 - External PNG converters preserve existing files on failure. PDF exports retain font resources under optimized Python.
 - Editing labels refreshes layout. Generated BOMs link only to exported images, including when MCP returns an inline preview.
 - Continuous plots preserve shared vertices and symmetric CAD sweep rings render in a stable order.

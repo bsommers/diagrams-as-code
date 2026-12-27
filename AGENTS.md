@@ -5,6 +5,8 @@
 In this repository, **ALWAYS** use [`uv`](https://docs.astral.sh/uv/) for all Python package management, virtual environment provisioning, and script/test execution.
 **NEVER** invoke bare `pip install`, `pip`, or un-sandboxed `python`/`pytest` commands directly outside of `uv`.
 
+For the repository-local [diagram workflow](.agents/skills/diagram-workflow/SKILL.md), see the CLI and MCP flow for validation, lint and rendering. In trusted checkouts run `uv run python tools/verify.py --json` for the full local checks below. Check `passed` and each failing step's `tail`. See [development](docs/development.md#local-first-verification).
+
 ### Standard Commands
 - **Environment Setup / Sync:** `uv sync`
 - **Add / Remove Dependencies:** `uv add <package>` / `uv add --dev <package>` / `uv remove <package>`

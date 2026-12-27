@@ -206,6 +206,11 @@ def test_output_coordinates_have_at_most_two_decimals():
         assert len(attr.split(".")[-1]) <= 2 or "." not in attr
 
 
+def test_small_caps_wrap_keeps_initial_with_rest_of_word():
+    block = layout("Hello Spec There", TextStyle(size=15, small_caps=True), max_width=75)
+    assert ["".join(run.text for run in line.runs) for line in block.lines] == ["HELLO", "SPEC", "THERE"]
+
+
 def test_wrapping_balances_lines_instead_of_leaving_an_orphan():
     block = layout("Hardware Security Key", TextStyle(size=12, weight=600), max_width=100)
     assert [ln.runs[0].text for ln in block.lines] == ["Hardware", "Security Key"]

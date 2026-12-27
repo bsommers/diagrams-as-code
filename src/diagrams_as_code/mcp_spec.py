@@ -1,4 +1,4 @@
-"""The declarative-spec MCP tools: ``validate_spec``, ``render_spec`` and ``lint_spec``.
+"""Discover, validate, render and lint declarative specs through MCP.
 
 Split out of :mod:`diagrams_as_code.mcp`, which registers them in ``TOOLS``. The shared
 helpers (``ToolError``, path and sandbox handling) live in ``mcp`` and are imported
@@ -42,6 +42,13 @@ def _spec(root: Path, args: dict) -> dict:
         return dspec.load_spec(args["spec"])
     except dspec.SpecError as exc:
         raise ToolError(str(exc), exc.code, exc.line, exc.issues) from None
+
+
+def tool_get_spec_schema(root: Path, args: dict, limits: Limits = Limits()) -> dict:
+    """Return the installed schema without requiring a checkout or a worker."""
+    from diagrams_as_code.spec import SPEC_VERSION, spec_schema
+
+    return {"version": SPEC_VERSION, "schema": spec_schema()}
 
 
 def tool_validate_spec(root: Path, args: dict, limits: Limits = Limits()) -> Any:

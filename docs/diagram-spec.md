@@ -6,6 +6,8 @@ A *spec* describes a diagram as data: a JSON object with nodes, edges and option
 - Examples: [`examples/specs/`](../examples/specs/), each with its rendered SVG and bill of materials beside it.
 - JSON only. The standard library has no YAML parser and this project takes no runtime dependencies; convert YAML to JSON first if you have it.
 
+An MCP client can request the schema from the installed server without access to these files. Call `get_spec_schema` with `{}`, read `structuredContent.schema` and use `structuredContent.version` as the spec version. Follow with `validate_spec` for semantic checks such as edge references, then `lint_spec` for layout and `render_spec` for output. See the [runnable MCP example](for-agents.md).
+
 ## A minimal spec
 
 ```json

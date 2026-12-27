@@ -3,6 +3,7 @@
 
     uv run python tools/audit_gallery.py            # print the table
     uv run python tools/audit_gallery.py --check    # fail if any count rose
+    uv run python tools/audit_gallery.py --json     # write one machine-readable report
     uv run python tools/audit_gallery.py --update   # record current counts
 
 The baseline is a ratchet: counts may only go down. After fixing defects, run
@@ -16,6 +17,7 @@ import json
 import sys
 import warnings
 from collections import Counter
+from contextlib import nullcontext, redirect_stdout
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -52,15 +54,68 @@ def run() -> tuple[Counter, Counter, dict[str, Counter]]:
     return total, affected, per_script
 
 
+def _baseline() -> dict[str, int]:
+    data = json.loads(BASELINE.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or set(data) != set(DEFECTS):
+        raise ValueError("expected one count for each known defect")
+    if any(type(value) is not int or value < 0 for value in data.values()):
+        raise ValueError("counts must be nonnegative integers")
+    return data
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true", help="fail if a count exceeds the baseline")
-    parser.add_argument("--update", action="store_true", help="write current counts as the baseline")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="fail if a count exceeds the baseline")
+    mode.add_argument("--update", action="store_true", help="write current counts as the baseline")
     parser.add_argument("--verbose", action="store_true", help="list defects per script")
+    parser.add_argument("--json", action="store_true", help="emit a versioned JSON report against the original baseline")
     args = parser.parse_args(argv)
 
-    total, affected, per_script = run()
-    baseline = json.loads(BASELINE.read_text()) if BASELINE.exists() else {}
+    try:
+        baseline = _baseline() if BASELINE.exists() or args.check else {}
+    except (OSError, ValueError) as exc:
+        message = f"invalid baseline {BASELINE.name}: {exc}"
+        if args.json:
+            print(json.dumps({"schema_version": 1, "passed": False, "error": message}))
+        else:
+            print(message, file=sys.stderr)
+        return 2
+
+    # Example scripts may print diagnostics while they build the diagram.
+    try:
+        with redirect_stdout(sys.stderr) if args.json else nullcontext():
+            total, affected, per_script = run()
+        if not per_script:
+            raise ValueError("no gallery examples found")
+    except Exception as exc:
+        if not args.json:
+            raise
+        print(json.dumps({"schema_version": 1, "passed": False, "error": str(exc)}))
+        return 1
+    counts = {n: total[n] for n in DEFECTS}
+    worse = {n: (total[n], baseline.get(n, 0)) for n in DEFECTS if total[n] > baseline.get(n, 0)}
+    if args.update:
+        BASELINE.write_text(json.dumps(counts, indent=2) + "\n", encoding="utf-8")
+
+    if args.json:
+        scripts = {name: [] for name in DEFECTS}
+        for script, findings in per_script.items():
+            for name, count in findings.items():
+                if count:
+                    scripts[name].append(Path(script).as_posix())
+        report = {
+            "schema_version": 1,
+            "diagrams": len(per_script),
+            "counts": counts,
+            "affected_scripts": {name: sorted(paths) for name, paths in scripts.items()},
+            "baseline": baseline,
+            "regressions": {n: {"count": now, "baseline": was} for n, (now, was) in worse.items()},
+            "passed": not worse,
+        }
+        print(json.dumps(report, sort_keys=True))
+        return int(args.check and bool(worse))
+
     print(f"{len(per_script)} diagrams")
     print(f"{'defect':28s} {'count':>6s} {'diagrams':>9s} {'baseline':>9s}")
     for name in DEFECTS:
@@ -71,11 +126,9 @@ def main(argv: list[str] | None = None) -> int:
                 print(script, dict(counts))
 
     if args.update:
-        BASELINE.write_text(json.dumps({n: total[n] for n in DEFECTS}, indent=2) + "\n")
         print(f"baseline written to {BASELINE.relative_to(REPO)}")
         return 0
     if args.check:
-        worse = {n: (total[n], baseline.get(n, 0)) for n in DEFECTS if total[n] > baseline.get(n, 0)}
         if worse:
             for name, (now, was) in worse.items():
                 print(f"REGRESSION {name}: {now} > baseline {was}", file=sys.stderr)

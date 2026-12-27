@@ -1,0 +1,192 @@
+{
+  "diagrams_as_code": "0.24.0",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.13.7",
+  "repeat": 5,
+  "results": [
+    {
+      "case": "chain",
+      "defects": {},
+      "edges": 7,
+      "layer_width": 1,
+      "median_peak_bytes": 32232,
+      "median_solve_ns": 583255,
+      "nodes": 8,
+      "peak_bytes": [
+        33856,
+        32360,
+        32232,
+        32128,
+        32032
+      ],
+      "solve_ns": [
+        605436,
+        582113,
+        583255,
+        563278,
+        783798
+      ]
+    },
+    {
+      "case": "layered",
+      "defects": {},
+      "edges": 15,
+      "layer_width": 3,
+      "median_peak_bytes": 45344,
+      "median_solve_ns": 1749433,
+      "nodes": 8,
+      "peak_bytes": [
+        45504,
+        45408,
+        45344,
+        45280,
+        45216
+      ],
+      "solve_ns": [
+        1740768,
+        1833690,
+        1749433,
+        1820566,
+        1745336
+      ]
+    },
+    {
+      "case": "chain",
+      "defects": {},
+      "edges": 15,
+      "layer_width": 1,
+      "median_peak_bytes": 55704,
+      "median_solve_ns": 1265965,
+      "nodes": 16,
+      "peak_bytes": [
+        55800,
+        55744,
+        55704,
+        55688,
+        55688
+      ],
+      "solve_ns": [
+        1264783,
+        1267357,
+        1265965,
+        1290140,
+        1252590
+      ]
+    },
+    {
+      "case": "layered",
+      "defects": {},
+      "edges": 39,
+      "layer_width": 3,
+      "median_peak_bytes": 90440,
+      "median_solve_ns": 9673891,
+      "nodes": 16,
+      "peak_bytes": [
+        90440,
+        90440,
+        90440,
+        90440,
+        90440
+      ],
+      "solve_ns": [
+        11127686,
+        9673891,
+        9679032,
+        9625943,
+        9542657
+      ]
+    },
+    {
+      "case": "chain",
+      "defects": {},
+      "edges": 31,
+      "layer_width": 1,
+      "median_peak_bytes": 103336,
+      "median_solve_ns": 3326307,
+      "nodes": 32,
+      "peak_bytes": [
+        103336,
+        103336,
+        103336,
+        103336,
+        103336
+      ],
+      "solve_ns": [
+        3329863,
+        3414521,
+        3322099,
+        3326307,
+        3311299
+      ]
+    },
+    {
+      "case": "layered",
+      "defects": {},
+      "edges": 87,
+      "layer_width": 3,
+      "median_peak_bytes": 194584,
+      "median_solve_ns": 49178184,
+      "nodes": 32,
+      "peak_bytes": [
+        194584,
+        194584,
+        194584,
+        194584,
+        194584
+      ],
+      "solve_ns": [
+        49178184,
+        50027594,
+        49759064,
+        48490925,
+        48614255
+      ]
+    },
+    {
+      "case": "chain",
+      "defects": {},
+      "edges": 63,
+      "layer_width": 1,
+      "median_peak_bytes": 187968,
+      "median_solve_ns": 9927053,
+      "nodes": 64,
+      "peak_bytes": [
+        187968,
+        187968,
+        187968,
+        187968,
+        187968
+      ],
+      "solve_ns": [
+        9884444,
+        10149567,
+        9927053,
+        9983798,
+        9881939
+      ]
+    },
+    {
+      "case": "layered",
+      "defects": {},
+      "edges": 183,
+      "layer_width": 3,
+      "median_peak_bytes": 366704,
+      "median_solve_ns": 209811057,
+      "nodes": 64,
+      "peak_bytes": [
+        366704,
+        366704,
+        366704,
+        366704,
+        366704
+      ],
+      "solve_ns": [
+        209134067,
+        210471174,
+        207719167,
+        210634188,
+        209811057
+      ]
+    }
+  ]
+}
