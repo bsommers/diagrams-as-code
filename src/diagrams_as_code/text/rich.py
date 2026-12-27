@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html
 from dataclasses import dataclass, replace
+from itertools import groupby
 from typing import Optional, Sequence, Union
 
 from diagrams_as_code.text import math as _math
@@ -405,20 +406,25 @@ def _make_line(runs: Sequence[Run], style: TextStyle) -> Line:
     return Line(merged, width, ascent, depth, height)
 
 
-def _wrap(words: Sequence[Run], limit: float) -> list[list[Run]]:
+def _is_space(run: Run) -> bool:
+    return isinstance(run, TextRun) and run.text == " "
+
+
+def _wrap(words: Sequence[list[Run]], limit: float) -> list[list[Run]]:
     """Greedy word wrap: each line takes as many words as fit in ``limit``."""
     lines: list[list[Run]] = []
     current: list[Run] = []
     width = 0.0
     for word in words:
-        is_space = isinstance(word, TextRun) and word.text == " "
-        if current and not is_space and width + word.width > limit:
+        is_space = _is_space(word[0])
+        word_width = sum(r.width for r in word)
+        if current and not is_space and width + word_width > limit:
             lines.append(_strip(current))
             current, width = [], 0.0
         if is_space and not current:
             continue
-        current.append(word)
-        width += word.width
+        current.extend(word)
+        width += word_width
     if _strip(current):
         lines.append(current)
     return lines
@@ -431,7 +437,9 @@ def _wrap_balanced(runs: Sequence[Run], max_width: float) -> list[list[Run]]:
     Narrowing the limit as far as the line count allows gives lines of similar
     length without ever exceeding ``max_width``.
     """
-    words = _split_words(runs)
+    # A single word may span several runs, e.g. the initial and reduced
+    # letters of a small-caps label. Break only at whitespace.
+    words = [list(group) for _, group in groupby(_split_words(runs), _is_space)]
     lines = _wrap(words, max_width)
     if len(lines) <= 1:
         return lines
