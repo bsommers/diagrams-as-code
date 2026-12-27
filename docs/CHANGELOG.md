@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 ### Added
+- Two provenance examples trace a dataset revision and a release archive to their inputs.
+- Python callers can supply a per-diagram layout factory. The default placement engine and the JSON spec remain unchanged.
+- The optional `png` extra installs resvg-py. Base installs still use only the standard library.
 - `get_spec_schema` lets MCP clients discover the installed diagram format. Repository verification and gallery audits support JSON reports, and benchmarks include a human-readable table.
 - Layout timing and memory benchmarks, stress tests for long chains and nested groups, and visual fixtures for five more domains.
 

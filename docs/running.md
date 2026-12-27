@@ -29,13 +29,17 @@ To use `diagrams-as-code` in another project:
 
 ```bash
 # Add as a local path dependency using uv
-uv add --path /path/to/diagrams-as-code
+uv add /path/to/diagrams-as-code
 
 # Or add directly from GitHub
 uv add git+https://github.com/bsommers/diagrams-as-code.git
 ```
 
 ---
+
+### 2.3 Choosing an output backend
+
+SVG, PDF and Markdown BOM export need no runtime packages. For PNG support from this revision, run `uv sync --no-dev --extra png` in the checkout, or `uv add "/path/to/diagrams-as-code[png]"` from a consuming project. The extra installs resvg-py. Ordinary development with `uv sync` already includes it. When using only the core, choose `--format svg,bom` in the CLI or `formats=("svg", "bom")` with Python's `render_all`. PNG and PDF require a file output directory when using MCP.
 
 ## 3. Running Scripts & Generating Diagrams
 
@@ -47,7 +51,7 @@ uv run python main.py
 This generates:
 - `examples/main_architecture.svg`
 - `examples/main_architecture.png`
-- `examples/main_architecture_README.md`
+- `examples/main_README.md`
 
 ### 3.2 Run Any Domain Architecture Example
 

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="1410" height="645">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-315DA5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#315DA5"/>
+    </marker>
+    <marker id="arrow-315DA5-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#315DA5"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 218 160 L 380 160" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 560 160 L 722 160" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 470 195 L 470 283" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 130 125 L 130 55 L 810 55 L 810 125" fill="none" stroke="#315DA5" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow-315DA5)" />
+  <g class="badge">
+  <rect x="252.65" y="151" width="92.71" height="18" rx="9" fill="#FFFFFF" />
+  <text x="299" y="163.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">wasGeneratedBy</text>
+</g>
+  <g class="badge">
+  <rect x="622.16" y="151" width="37.68" height="18" rx="9" fill="#FFFFFF" />
+  <text x="641" y="163.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">used</text>
+</g>
+  <g class="badge">
+  <rect x="418.65" y="230" width="102.7" height="18" rx="9" fill="#FFFFFF" />
+  <text x="470" y="242.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">wasAssociatedWith</text>
+</g>
+  <g class="badge">
+  <rect x="428.66" y="46" width="82.69" height="18" rx="9" fill="#FFFFFF" />
+  <text x="470" y="58.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">wasRevisionOf</text>
+</g>
+  <g id="rain_v2">
+    <rect x="42" y="125" width="176" height="70" rx="34" fill="#E2EEFF" stroke="#315DA5" stroke-width="1" />
+    <text x="130" y="156.16" text-anchor="middle" fill="#173770" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="500"><tspan x="130" dy="0">Rainfall v2</tspan> <tspan x="130" dy="18">12,480 records</tspan></text>
+  </g>
+  <g id="clean">
+    <rect x="380" y="125" width="180" height="70" rx="0" fill="#D5F4EA" stroke="#09705E" stroke-width="1" />
+    <text x="470" y="156.16" text-anchor="middle" fill="#085044" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="500"><tspan x="470" dy="0">Remove duplicate</tspan> <tspan x="470" dy="18">station readings</tspan></text>
+  </g>
+  <g id="rain_v1">
+    <rect x="722" y="125" width="176" height="70" rx="34" fill="#E2EEFF" stroke="#315DA5" stroke-width="1" />
+    <text x="810" y="156.16" text-anchor="middle" fill="#173770" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="500"><tspan x="810" dy="0">Rainfall v1</tspan> <tspan x="810" dy="18">12,512 records</tspan></text>
+  </g>
+  <g id="curator">
+    <rect x="380" y="283" width="180" height="54" rx="10" fill="#FFF0D0" stroke="#B7650A" stroke-width="1" />
+    <text x="470" y="315.16" fill="#774007" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="middle">Climate data team</text>
+  </g>
+  <g id="caption_5">
+    <text x="175.27" y="379.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="115.88" lengthAdjust="spacingAndGlyphs">Dataset revision</text>
+    <text x="291.16" y="379.53" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="473.57" lengthAdjust="spacingAndGlyphs">   The climate data team removed 32 duplicate readings from version 1.</text>
+  </g>
+</svg>

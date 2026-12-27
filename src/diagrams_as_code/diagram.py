@@ -25,7 +25,8 @@ from diagrams_as_code.primitives import (
     SolidShape,
     Text,
 )
-from diagrams_as_code.layout.layered import DIRECTIONS
+from diagrams_as_code.layout.base import LayoutFactory
+from diagrams_as_code.layout.layered import DIRECTIONS, LayeredLayout
 from diagrams_as_code.layout.pipeline import run_layout
 from diagrams_as_code.renderer_svg import ENV_FONT, SVGRenderer
 from diagrams_as_code.style import Style
@@ -384,6 +385,8 @@ class Diagram:
         font_family: Optional[str] = None,
         font_file: Optional[Union[str, Path]] = None,
         grid: float = 0.0,
+        *,
+        layout_factory: Optional[LayoutFactory] = None,
     ) -> None:
         self.title = title
         #: Snap every shape's top-left corner to multiples of this many pixels; 0 is off.
@@ -431,6 +434,7 @@ class Diagram:
         self._active_group: Optional[Group] = None
         self._counter: int = 0
         self._is_solved: bool = False
+        self.layout_factory = LayeredLayout if layout_factory is None else layout_factory
         self.layout = "manual"
         self.direction = "LR"
         self.layout_file: Optional[Path] = None
@@ -446,6 +450,23 @@ class Diagram:
             clearance=clearance,
             routing=routing,
         )
+
+    @property
+    def layout_factory(self) -> LayoutFactory:
+        """Factory used only with layout="auto", defaulting to LayeredLayout.
+
+        Each scope with free nodes gets its own engine. The factory receives
+        direction, rank_gap and node_gap as keywords. Its engine's arrange(graph)
+        must return a finite top-left Point for every node ID in the graph.
+        """
+        return self._layout_factory
+
+    @layout_factory.setter
+    def layout_factory(self, factory: LayoutFactory) -> None:
+        if not callable(factory):
+            raise TypeError("layout_factory must be callable")
+        self._layout_factory = factory
+        self._is_solved = False
 
     @property
     def corner_radius(self) -> Optional[float]:
@@ -491,6 +512,7 @@ class Diagram:
         self,
         *,
         layout: Optional[str] = None,
+        layout_factory: Optional[LayoutFactory] = None,
         direction: Optional[str] = None,
         theme: Optional[Union[Theme, str]] = None,
         layout_file: Optional[Union[str, Path]] = None,
@@ -506,7 +528,11 @@ class Diagram:
         font_family: Optional[str] = None,
         font_file: Optional[Union[str, Path]] = None,
     ) -> Diagram:
-        """Change layout, theme or render-style settings; layout changes re-solve on next render."""
+        """Change settings and re-solve on the next render after a layout change.
+
+        Pass layout_factory=LayeredLayout to restore the default engine.
+        An omitted or None factory leaves the current selection unchanged.
+        """
         if shadow is not None:
             self.shadow = shadow
         if scale is not None:
@@ -524,6 +550,8 @@ class Diagram:
         for name, gap in (("rank_gap", rank_gap), ("node_gap", node_gap)):
             if gap is not None and gap < 0:
                 raise ValueError(f"{name} must be non-negative, got {gap}")
+        if layout_factory is not None:
+            self.layout_factory = layout_factory
         if theme is not None:
             self.theme = get_theme(theme)
         effective_r = corner_radius if corner_radius is not None else arc_radius

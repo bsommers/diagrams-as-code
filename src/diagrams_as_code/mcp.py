@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import contextlib
 import json
-import os
 import sys
 from importlib import metadata
 from pathlib import Path
@@ -33,8 +32,11 @@ from typing import Any, Callable, Optional, TextIO
 
 from diagrams_as_code import agent_api
 from diagrams_as_code.audit import DEFECTS
-from diagrams_as_code.cli import discover
-from diagrams_as_code.mcp_spec import (_ISSUES, _SPEC, _SPEC_PATH, _spec, tool_get_spec_schema, tool_lint_spec,
+from diagrams_as_code.scripts import discover
+from diagrams_as_code.mcp_common import (
+    ToolError, _check_outputs, _clean, _deliver, _from_sandbox, _inside, _rel, _render_plan,
+)
+from diagrams_as_code.mcp_spec import (_ISSUES, _SPEC, _SPEC_PATH, tool_get_spec_schema, tool_lint_spec,
                                        tool_render_spec, tool_validate_spec)
 from diagrams_as_code.output import FORMATS
 from diagrams_as_code.sandbox import Limits, SandboxError
@@ -52,30 +54,6 @@ except metadata.PackageNotFoundError:  # running from a bare checkout
 SERVER_INFO = {"name": "diagrams-as-code", "version": _VERSION}
 
 
-class ToolError(Exception):
-    """A failure the client should see as a tool result with ``isError`` set."""
-
-    def __init__(self, message: str, code: str = "invalid_argument",
-                 line: Optional[int] = None, issues: Optional[list] = None) -> None:
-        super().__init__(message)
-        self.code = code
-        self.line = line
-        self.issues = issues
-
-
-def _inside(root: Path, raw: Any, what: str) -> Path:
-    if not isinstance(raw, str):
-        raise ToolError(f"{what} must be a string")
-    path = (root / raw).resolve()
-    if path != root and root not in path.parents:
-        raise ToolError(f"{what} {raw!r} is outside the server root", "path_outside_root")
-    return path
-
-
-def _from_sandbox(root: Path, exc: SandboxError) -> ToolError:
-    return ToolError(_clean(root, str(exc)), exc.code, exc.line)
-
-
 def _scripts(root: Path, raw: str) -> list[Path]:
     target = _inside(root, raw, "path")
     if not target.exists():
@@ -87,30 +65,6 @@ def _scripts(root: Path, raw: str) -> list[Path]:
     if not found:
         raise ToolError(f"no diagram scripts found in {raw!r}", "no_scripts")
     return found
-
-
-def _check_outputs(root: Path, dest: Path, stem: str, formats: list) -> None:
-    """Refuse a script-chosen stem or an existing symlink that would write outside root."""
-    if not stem or "/" in stem or "\\" in stem or stem in (".", "..") or ".." in Path(stem).parts:
-        raise ToolError(f"output name {stem!r} is not a plain file stem", "output_error")
-    for suffix in {"svg": ".svg", "png": ".png", "pdf": ".pdf", "bom": "_README.md"}.values():
-        target = dest / f"{stem}{suffix}"
-        if target.is_symlink() or not (target.resolve().parent == root
-                                       or root in target.resolve().parents):
-            raise ToolError(f"refusing to write {_rel(root, target)}: it leaves the server root",
-                            "output_error")
-
-
-def _rel(root: Path, path: Path) -> str:
-    try:
-        return str(path.relative_to(root))
-    except ValueError:
-        return path.name  # never leak an absolute path outside the root
-
-
-def _clean(root: Path, text: str) -> str:
-    """Drop the server root's absolute path from a message sent to the client."""
-    return agent_api.scrub(text, {str(root): ".", os.path.realpath(root): "."})
 
 
 def tool_list_examples(root: Path, args: dict, limits: Limits = Limits()) -> Any:
@@ -143,7 +97,7 @@ def tool_render(root: Path, args: dict, limits: Limits = Limits()) -> Any:
             result = run_sandboxed({"op": "render", "script": str(script),
                                     "formats": formats, "theme": theme}, limits)
             dest = out_dir or script.parent  # default: beside the script
-            _check_outputs(root, dest, result["stem"], formats)
+            _check_outputs(root, dest, result["stem"])
             dest.mkdir(parents=True, exist_ok=True)
             for fmt, (name, data) in result["files"].items():
                 (dest / name).write_bytes(data)
@@ -192,10 +146,6 @@ def tool_list_icons(root: Path, args: dict, limits: Limits = Limits()) -> Any:
 
 # --- tools that take script text (no file needed) ----------------------------
 
-def _clip(text: str) -> tuple[str, bool]:
-    return text[:agent_api.MAX_INLINE_CHARS], len(text) > agent_api.MAX_INLINE_CHARS
-
-
 def _source(args: dict) -> str:
     src = args["source"]
     if not isinstance(src, str) or not src.strip():
@@ -203,33 +153,6 @@ def _source(args: dict) -> str:
     if len(src) > agent_api.MAX_SOURCE_CHARS:
         raise ToolError(f"source is {len(src)} characters; the limit is {agent_api.MAX_SOURCE_CHARS}")
     return src
-
-
-def _render_plan(root: Path, args: dict) -> tuple:
-    """Check the output arguments of render_source / render_spec.
-
-    Returns ``(formats, theme, out_dir, inline, name)``.
-    """
-    formats = args.get("formats") or ["svg"]
-    bad = sorted(set(formats) - set(FORMATS))
-    if bad:
-        raise ToolError(f"unknown format {', '.join(bad)}; choose from {', '.join(FORMATS)}")
-    theme = args.get("theme")
-    if theme and theme not in list_themes():
-        raise ToolError(f"unknown theme {theme!r}; choose from {', '.join(list_themes())}")
-    out_dir = _inside(root, args["out"], "out") if args.get("out") else None
-    inline = args.get("inline", out_dir is None)
-    if out_dir is None and not inline:
-        raise ToolError("nothing to return: set inline=true or give an out directory")
-    if inline and not out_dir and set(formats) & {"png", "pdf"}:
-        raise ToolError("png and pdf are binary; give an out directory to write them")
-    name = args.get("name")
-    if name is not None:
-        try:
-            agent_api.plain_name(name, "name")
-        except ValueError as exc:
-            raise ToolError(str(exc)) from None
-    return formats, theme, out_dir, inline, name
 
 
 def tool_render_source(root: Path, args: dict, limits: Limits = Limits()) -> Any:
@@ -241,29 +164,6 @@ def tool_render_source(root: Path, args: dict, limits: Limits = Limits()) -> Any
     except SandboxError as exc:
         raise _from_sandbox(root, exc) from None
     return _deliver(root, result, formats, out_dir, inline)
-
-
-def _deliver(root: Path, result: dict, formats: list, out_dir: Optional[Path],
-             inline: bool) -> dict:
-    """Write a sandbox render result under ``out_dir`` and/or return its text inline."""
-    wanted = set(formats)
-    stem = result["stem"]
-    out: dict = {"stem": stem, "written": []}
-    if out_dir is not None:
-        _check_outputs(root, out_dir, stem, formats)
-        out_dir.mkdir(parents=True, exist_ok=True)
-        for fmt in FORMATS:
-            if fmt in wanted and fmt in result["files"]:
-                fname, data = result["files"][fmt]
-                (out_dir / fname).write_bytes(data)
-                out["written"].append({"format": fmt, "file": _rel(root, out_dir / fname)})
-    if inline:
-        for fmt in ("svg", "bom"):
-            if fmt in result["files"] and (fmt == "svg" or fmt in wanted):
-                text = result["files"][fmt][1].decode("utf-8", "replace")
-                out[fmt], out[f"{fmt}_truncated"] = _clip(text)
-                out[f"{fmt}_chars"] = len(text)
-    return out
 
 
 def tool_lint_source(root: Path, args: dict, limits: Limits = Limits()) -> Any:

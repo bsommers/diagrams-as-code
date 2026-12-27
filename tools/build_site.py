@@ -33,6 +33,7 @@ PICKS: dict[str, dict[str, list[str]]] = {
         "ai": ["03_agentic_tool_orchestration"],
         "sequence": ["03_mcp_tool_call"],
         "devops": ["03_trunk_vs_gitflow_commit_graph", "07_observability_otel_stack"],
+        "provenance": ["02_build_artifact"],
         "data_engineering": ["03_kafka_partitions_consumer_groups"],
         "computer_science": ["02_red_black_tree"],
     },

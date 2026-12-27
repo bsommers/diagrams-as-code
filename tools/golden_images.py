@@ -41,6 +41,7 @@ EXTRA_SCRIPTS = (
     "engineering/10_bode_second_order.py",
     "iiot/11_auto_uns_backbone.py",
     "project_management/02_release_train_timeline.py",
+    "provenance/02_build_artifact.py",
     "sequence/01_http_retry.py",
 )
 

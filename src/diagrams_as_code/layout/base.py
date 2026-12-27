@@ -48,3 +48,15 @@ class LayoutEngine(Protocol):
     def arrange(self, graph: LayoutGraph) -> dict[str, Point]:
         """Return the top-left ``Point`` of every node id in ``graph``."""
         ...
+
+
+class LayoutFactory(Protocol):
+    """Build an automatic placement engine for one group or the canvas.
+
+    All gaps are in pixels. For left-to-right placement the pipeline may
+    enlarge the requested rank gap to fit an edge label in this scope.
+    """
+
+    def __call__(self, *, direction: str, rank_gap: float, node_gap: float) -> LayoutEngine:
+        """Return an engine that places the unpinned nodes of a scope."""
+        ...

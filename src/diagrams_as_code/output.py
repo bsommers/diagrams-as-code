@@ -1,14 +1,31 @@
 """Write a diagram's SVG, PNG, PDF and Bill of Materials to a directory."""
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
+from types import MappingProxyType
 from typing import TYPE_CHECKING, Iterable, Optional, Union
 
 if TYPE_CHECKING:
     from diagrams_as_code.diagram import Diagram
 
-#: Every format ``render_all`` can write, in the order they are written.
-FORMATS: tuple[str, ...] = ("svg", "png", "pdf", "bom")
+
+@dataclass(frozen=True)
+class OutputFormat:
+    """File suffix and whether a text response can include this output."""
+
+    suffix: str
+    inline: bool
+
+
+# Order matters. Write images before generating a README that links to one.
+OUTPUT_FORMATS = MappingProxyType({
+    "svg": OutputFormat(".svg", True),
+    "png": OutputFormat(".png", False),
+    "pdf": OutputFormat(".pdf", False),
+    "bom": OutputFormat("_README.md", True),
+})
+FORMATS: tuple[str, ...] = tuple(OUTPUT_FORMATS)
 #: What ``render_all`` writes when no formats are named.
 DEFAULT_FORMATS: tuple[str, ...] = ("svg", "png", "bom")
 
@@ -30,23 +47,23 @@ def render_all(
         raise ValueError(f"unknown output format(s) {unknown}; choose from {list(FORMATS)}")
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    svg_name = f"{stem}.svg"
     written: dict[str, Path] = {}
     for fmt in FORMATS:
         if fmt not in wanted:
             continue
+        path = out / (stem + OUTPUT_FORMATS[fmt].suffix)
         if fmt == "svg":
-            path = out / svg_name
             diag.render_svg(path)
         elif fmt == "png":
-            path = out / f"{stem}.png"
             diag.render_png(path)
         elif fmt == "pdf":
-            path = out / f"{stem}.pdf"
             diag.render_pdf(path)
-        else:
-            path = out / (readme_name or f"{stem}_README.md")
+        elif fmt == "bom":
+            if readme_name:
+                path = out / readme_name
             image = written.get("svg") or written.get("png")
             diag.generate_readme(image.name if image else None, path)
+        else:
+            raise ValueError(f"no writer for {fmt}")
         written[fmt] = path
     return written

@@ -18,7 +18,7 @@ from typing import Any, Optional
 from diagrams_as_code import agent_api
 from diagrams_as_code import spec as dspec
 from diagrams_as_code.audit import audit_findings
-from diagrams_as_code.output import render_all
+from diagrams_as_code.output import FORMATS, render_all
 
 STDIN = Path("-")
 
@@ -35,7 +35,7 @@ def add_parsers(sub: Any, cli: Any) -> None:
     render.add_argument("--out", type=Path, default=None,
                         help="output directory (default: beside each spec)")
     render.add_argument("--format", type=cli._formats, default=cli._formats(cli.DEFAULT_FORMATS),
-                        help=f"comma-separated list from svg,png,pdf,bom (default: {cli.DEFAULT_FORMATS})")
+                        help=f"comma-separated list from {','.join(FORMATS)} (default: {cli.DEFAULT_FORMATS})")
     render.add_argument("--theme", choices=cli.list_themes(), help="overrides the spec's theme")
     render.add_argument("--name", metavar="STEM",
                         help="output file stem (one spec only; default: the file's stem, 'spec' for stdin)")

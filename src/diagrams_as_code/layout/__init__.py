@@ -2,6 +2,7 @@
 from diagrams_as_code.layout.base import (
     LayoutEdge,
     LayoutEngine,
+    LayoutFactory,
     LayoutGraph,
     LayoutNode,
     LayoutWarning,
@@ -23,6 +24,7 @@ __all__ = [
     "LayeredLayout",
     "LayoutEdge",
     "LayoutEngine",
+    "LayoutFactory",
     "LayoutGraph",
     "LayoutNode",
     "LayoutWarning",

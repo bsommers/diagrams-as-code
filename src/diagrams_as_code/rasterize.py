@@ -81,5 +81,6 @@ def svg_to_png(svg: str, path: Path) -> bytes:
             return png
     raise RuntimeError(
         "PNG rendering requires 'resvg-py', 'cairosvg', or system utilities ('inkscape'/'magick'). "
-        "Install with: uv add --dev resvg-py"
+        "Enable PNG with uv add 'diagrams-as-code[png]' or install the backend "
+        "for development with uv add --dev resvg-py."
     )
