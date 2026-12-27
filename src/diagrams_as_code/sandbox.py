@@ -154,7 +154,7 @@ def _kill(proc: subprocess.Popen) -> None:
 def _work(job: dict[str, Any]) -> dict[str, Any]:
     from diagrams_as_code.agent_api import findings_json
     from diagrams_as_code.audit import audit_findings
-    from diagrams_as_code.cli import load_script
+    from diagrams_as_code.scripts import load_script
 
     if "spec_file" in job:
         from diagrams_as_code.spec import build_diagram, load_spec_file

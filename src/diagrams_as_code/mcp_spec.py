@@ -1,8 +1,6 @@
 """Discover, validate, render and lint declarative specs through MCP.
 
-Split out of :mod:`diagrams_as_code.mcp`, which registers them in ``TOOLS``. The shared
-helpers (``ToolError``, path and sandbox handling) live in ``mcp`` and are imported
-lazily inside each function, so there is no import cycle.
+Shared checks and delivery live in mcp_common.
 """
 
 from __future__ import annotations
@@ -11,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from diagrams_as_code import agent_api
+from diagrams_as_code.mcp_common import ToolError, _deliver, _from_sandbox, _inside, _render_plan
 from diagrams_as_code.sandbox import Limits, SandboxError
 from diagrams_as_code.sandbox import run as run_sandboxed
 
@@ -24,10 +23,10 @@ _SPEC = {"type": ["object", "string"], "description": "A declarative diagram spe
          "is data; nothing in it is executed. Give this or 'path'"}
 _SPEC_PATH = {**_STR, "description": "a .json spec file relative to the root, instead of 'spec'"}
 
+
 def _spec(root: Path, args: dict) -> dict:
     """The validated spec named by ``spec`` (object or JSON text) or ``path`` (a file)."""
     from diagrams_as_code import spec as dspec
-    from diagrams_as_code.mcp import ToolError, _inside
 
     if ("spec" in args) == ("path" in args):
         raise ToolError("give exactly one of 'spec' (the spec itself) or 'path' (a spec file)")
@@ -59,8 +58,6 @@ def tool_validate_spec(root: Path, args: dict, limits: Limits = Limits()) -> Any
 
 
 def tool_render_spec(root: Path, args: dict, limits: Limits = Limits()) -> Any:
-    from diagrams_as_code.mcp import _deliver, _from_sandbox, _render_plan
-
     spec = _spec(root, {k: v for k, v in args.items() if k in ("spec", "path")})
     formats, theme, out_dir, inline, name = _render_plan(root, args)
     if theme:
@@ -74,8 +71,6 @@ def tool_render_spec(root: Path, args: dict, limits: Limits = Limits()) -> Any:
 
 
 def tool_lint_spec(root: Path, args: dict, limits: Limits = Limits()) -> Any:
-    from diagrams_as_code.mcp import _from_sandbox
-
     spec = _spec(root, {k: v for k, v in args.items() if k in ("spec", "path")})
     ignore = set(args.get("ignore") or [])
     try:
