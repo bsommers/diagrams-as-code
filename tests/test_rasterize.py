@@ -37,8 +37,10 @@ def test_first_available_backend_wins(tmp_path: Path, monkeypatch) -> None:
 
 def test_no_backend_raises_with_install_hint(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setattr(rasterize, "BACKENDS", (("a", lambda s, p: None),))
-    with pytest.raises(RuntimeError, match="uv add --dev resvg-py"):
+    with pytest.raises(RuntimeError, match="uv add --dev resvg-py") as error:
         rasterize.svg_to_png(SVG, tmp_path / "x.png")
+    assert "uv add 'diagrams-as-code[png]'" in str(error.value)
+    assert not (tmp_path / "x.png").exists()
 
 
 @pytest.mark.parametrize("backend", [rasterize._inkscape, rasterize._imagemagick])

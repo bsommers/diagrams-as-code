@@ -16,6 +16,11 @@ name = "diagrams-as-code"
 version = "0.24.0"
 source = { editable = "." }
 
+[package.optional-dependencies]
+png = [
+    { name = "resvg-py" },
+]
+
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
@@ -23,6 +28,8 @@ dev = [
 ]
 
 [package.metadata]
+requires-dist = [{ name = "resvg-py", marker = "extra == 'png'", specifier = ">=0.5.0" }]
+provides-extras = ["png"]
 
 [package.metadata.requires-dev]
 dev = [
