@@ -6,7 +6,7 @@ same operations as the CLI and the Python API: ``list_examples``, ``render``,
 ``lint``, ``list_themes`` and ``list_icons``; and, so a client with no file-write
 tool can still create a diagram, ``render_source`` and ``lint_source`` (script
 text in, result out) plus the discovery tools ``get_example``, ``list_domains``,
-``describe_api`` and ``capabilities``; and ``validate_spec``, ``render_spec`` and
+``describe_api`` and ``capabilities``; and ``get_spec_schema``, ``validate_spec``, ``render_spec`` and
 ``lint_spec``, which take a declarative JSON diagram spec (data, not code; see
 :mod:`diagrams_as_code.spec`).
 
@@ -34,7 +34,7 @@ from typing import Any, Callable, Optional, TextIO
 from diagrams_as_code import agent_api
 from diagrams_as_code.audit import DEFECTS
 from diagrams_as_code.cli import discover
-from diagrams_as_code.mcp_spec import (_ISSUES, _SPEC, _SPEC_PATH, _spec, tool_lint_spec,
+from diagrams_as_code.mcp_spec import (_ISSUES, _SPEC, _SPEC_PATH, _spec, tool_get_spec_schema, tool_lint_spec,
                                        tool_render_spec, tool_validate_spec)
 from diagrams_as_code.output import FORMATS
 from diagrams_as_code.sandbox import Limits, SandboxError
@@ -403,6 +403,11 @@ TOOLS: dict[str, tuple[str, dict, Optional[dict], ToolFn]] = {
         _out({"checked": {"type": "integer"}, "count": {"type": "integer"},
               "findings": {"type": "array", "items": _FINDING}}),
         tool_lint_source),
+    "get_spec_schema": (
+        "Return the installed JSON Schema and version for authoring diagram specs. "
+        "Call validate_spec next to check references and other semantic rules.",
+        _schema({}), _out({"version": {"type": "integer"}, "schema": {"type": "object"}}),
+        tool_get_spec_schema),
     "validate_spec": (
         "Check a declarative JSON diagram spec without rendering it: every problem comes back "
         "at once as error.issues (JSON pointer and message, code invalid_spec). On success, "

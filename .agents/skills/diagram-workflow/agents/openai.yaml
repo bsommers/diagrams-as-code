@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagram Workflow"
+  short_description: "Build, lint, render and verify diagrams with CLI or MCP"
+  default_prompt: "Use $diagram-workflow to produce and verify a diagram from this request."
