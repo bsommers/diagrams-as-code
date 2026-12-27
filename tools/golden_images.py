@@ -36,6 +36,9 @@ FONT_DIR = REPO / "tests" / "fixtures" / "fonts"
 FOLDERS = ("technical",)
 #: Single scripts outside those folders that also have a golden image.
 EXTRA_SCRIPTS = (
+    "transportation/02_interchange.py",
+    "petri_nets/02_join.py",
+    "electrical_power/02_feeders.py",
     "ai/12_composition_enforcement_architecture.py",
     "cad/08_extrude_revolve_sweep.py",
     "engineering/10_bode_second_order.py",

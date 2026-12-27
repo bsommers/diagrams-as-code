@@ -359,7 +359,7 @@ TOOLS: dict[str, tuple[str, dict, Optional[dict], ToolFn]] = {
                      tool_list_domains),
     "describe_api": (
         "Structured reference of the public Python API a diagram script can use: every name in "
-        "diagrams_as_code.__all__ plus the kit modules plot, draft, sequence and gantt, each "
+        f"diagrams_as_code.__all__ plus the kit modules {', '.join(agent_api.KIT_MODULES)}, each "
         "with kind, signature and a one-line summary, built by introspection. Pass 'name' (a "
         "class or function, a kit module such as 'gantt', or a substring) to narrow it; one or "
         "a few matching classes also list their methods.",

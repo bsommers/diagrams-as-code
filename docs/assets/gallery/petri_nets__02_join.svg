@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 485 392" width="727.5" height="588">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 129 104 L 237 156" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 129 224 L 237 172" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 249 164 L 357 164" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <g id="paid">
+    <path d="M 129 104 C 129 117.25 118.25 128 105 128 C 91.75 128 81 117.25 81 104 C 81 90.75 91.75 80 105 80 C 118.25 80 129 90.75 129 104 Z" fill="#E3F6F0" stroke="#007465" stroke-width="2" />
+    <path d="M 110 104 C 110 106.76 107.76 109 105 109 C 102.24 109 100 106.76 100 104 C 100 101.24 102.24 99 105 99 C 107.76 99 110 101.24 110 104 Z" fill="#005349" />
+    <text x="105" y="141.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Paid</text>
+  </g>
+  <g id="stock">
+    <path d="M 129 224 C 129 237.25 118.25 248 105 248 C 91.75 248 81 237.25 81 224 C 81 210.75 91.75 200 105 200 C 118.25 200 129 210.75 129 224 Z" fill="#E3F6F0" stroke="#007465" stroke-width="2" />
+    <text x="105" y="261.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Reserved</text>
+  </g>
+  <g id="queue">
+    <path d="M 405 164 C 405 177.25 394.25 188 381 188 C 367.75 188 357 177.25 357 164 C 357 150.75 367.75 140 381 140 C 394.25 140 405 150.75 405 164 Z" fill="#E3F6F0" stroke="#007465" stroke-width="2" />
+    <text x="381" y="168.47" fill="#005349" font-family="Helvetica, Arial, 'Liberation Sans', Arimo, sans-serif" font-size="13" text-anchor="middle">6</text>
+    <text x="381" y="201.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Ready</text>
+  </g>
+  <g id="join">
+    <path d="M 237 140 L 249 140 L 249 188 L 237 188 Z" fill="#000000" />
+    <text x="243" y="201.33" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Release</text>
+  </g>
+  <g id="caption_1">
+    <text x="38.73" y="306.93" xml:space="preserve" fill="#000000" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="406.85" lengthAdjust="spacingAndGlyphs">Release waits for a reservation. Six orders are already ready.</text>
+  </g>
+</svg>

@@ -388,9 +388,28 @@ For repository CI in a trusted checkout, use `uv run python tools/verify.py --js
 
 ## 9. Finding examples
 
+For [domain schematics](domain-kits.md), use trusted Python. Pass the module
+name to CLI `api` or MCP `describe_api`. Use the same domain in `get_example`
+with `02_interchange`, `02_join` or `02_feeders`, respectively. Review the
+source before calling `lint_source` and `render_source`. All three builders
+return a Diagram and accept an optional layout factory.
+
+```python runnable
+from diagrams_as_code.transportation import Line, route_map
+from diagrams_as_code.petri_nets import Arc, Place, petri_net
+from diagrams_as_code.electrical_power import Device, single_line
+
+route = route_map("Local", {"a": "Depot", "b": "Park"}, [Line("L", ("a", "b"))])
+net = petri_net("Queue", {"p": Place("Waiting", 2)}, {"t": "Take"}, [Arc("p", "t")])
+feed = single_line("Supply", {"s": Device("source", "Grid"), "l": Device("load", "Lab")},
+                   [("s", "l")])
+for figure in (route, net, feed):
+    assert "<svg" in figure.render_svg()
+```
+
 There are hundreds of working scripts. Do not grep the tree; read the index.
 
-- [`examples/index.json`](../examples/index.json): `{"version": ..., "examples": [...]}`. Each record has `path`, `domain`, `number`, `title`, `description`, `theme`, `formats`, `svg` (the rendered file), and the booleans `uses_plot`, `uses_draft`, `uses_sequence`, `uses_gantt`, `uses_math`.
+- [`examples/index.json`](../examples/index.json): `{"version": ..., "examples": [...]}`. Each record has `path`, `domain`, `number`, `title`, `description`, `theme`, `formats`, `svg` (the rendered file), and the booleans `uses_plot`, `uses_draft`, `uses_sequence`, `uses_gantt`, `uses_transportation`, `uses_petri_nets`, `uses_electrical_power`, `uses_math`.
 - [`docs/capabilities.json`](capabilities.json): the capability list. Each entry names its Python API, classes, and the test that proves it.
 - Every example script `examples/<domain>/NN_name.py` has the rendered `NN_name.svg` and a `NN_name_README.md` bill of materials beside it.
 

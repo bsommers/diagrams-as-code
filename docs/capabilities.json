@@ -197,8 +197,8 @@
       "target_release": "v0.1.0",
       "python_api": "examples/",
       "classes": ["Diagram"],
-      "details": "374 example scripts across 36 named domains and the gallery root, including dataset revision and release archive provenance with tested relation directions and BOM metadata.",
-      "verification": "uv run pytest tests/test_domain_examples.py tests/test_textbook_examples.py tests/test_provenance_examples.py"
+      "details": "380 example scripts across 39 named domains and the gallery root, including transportation, Petri nets, electrical power, dataset revision and release archive provenance with tested relation directions and BOM metadata.",
+      "verification": "uv run pytest tests/test_domain_examples.py tests/test_textbook_examples.py tests/test_provenance_examples.py tests/test_domain_kits.py"
     },
     {
       "id": "CAP-DIAG-LAYOUT",
