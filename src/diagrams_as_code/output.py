@@ -46,6 +46,7 @@ def render_all(
             diag.render_pdf(path)
         else:
             path = out / (readme_name or f"{stem}_README.md")
-            diag.generate_readme(svg_name, path)
+            image = written.get("svg") or written.get("png")
+            diag.generate_readme(image.name if image else None, path)
         written[fmt] = path
     return written

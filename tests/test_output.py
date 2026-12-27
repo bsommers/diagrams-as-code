@@ -32,3 +32,19 @@ def test_readme_name_override(tmp_path: Path) -> None:
 def test_unknown_format_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="gif"):
         render_all(_diag(), tmp_path, "x", formats=("svg", "gif"))
+
+
+@pytest.mark.parametrize("formats,image", [
+    (("bom",), None),
+    (("pdf", "bom"), None),
+    (("png", "bom"), "demo.png"),
+    (("png", "svg", "bom"), "demo.svg"),
+])
+def test_bom_embeds_only_requested_images(tmp_path, formats, image):
+    written = render_all(_diag(), tmp_path, "demo", formats=formats)
+    content = written["bom"].read_text(encoding="utf-8")
+    if image:
+        assert f"](./{image})" in content
+        assert (tmp_path / image).is_file()
+    else:
+        assert "![" not in content

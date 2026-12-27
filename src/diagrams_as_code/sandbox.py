@@ -175,7 +175,11 @@ def _work(job: dict[str, Any]) -> dict[str, Any]:
     stem = job.get("stem") or stem
     if not stem or "/" in stem or "\\" in stem or stem in (".", ".."):
         raise ValueError(f"output name {stem!r} is not a plain file stem")
-    written = render_all(diag, Path(job["outdir"]), stem, tuple(job["formats"]))
+    out = Path(job["outdir"])
+    written = render_all(diag, out, stem, tuple(job["formats"]))
+    # A preview returned inline is not a file the delivered README can link to.
+    if job.get("inline") and "svg" not in written:
+        written.update(render_all(diag, out, stem, ("svg",)))
     return {"stem": stem, "files": {fmt: str(p) for fmt, p in written.items()}}
 
 

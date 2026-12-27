@@ -55,11 +55,11 @@ def tool_render_spec(root: Path, args: dict, limits: Limits = Limits()) -> Any:
     from diagrams_as_code.mcp import _deliver, _from_sandbox, _render_plan
 
     spec = _spec(root, {k: v for k, v in args.items() if k in ("spec", "path")})
-    formats, needed, theme, out_dir, inline, name = _render_plan(root, args)
+    formats, theme, out_dir, inline, name = _render_plan(root, args)
     if theme:
         spec["theme"] = theme
     try:
-        result = run_sandboxed({"op": "render", "spec": spec, "formats": needed,
+        result = run_sandboxed({"op": "render", "spec": spec, "formats": formats, "inline": inline,
                                 "stem": name}, limits)
     except SandboxError as exc:
         raise _from_sandbox(root, exc) from None

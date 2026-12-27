@@ -217,12 +217,12 @@ class BOMGenerator:
 
     def generate_readme(
         self,
-        image_file: str,
+        image_file: Optional[str],
         diagram_name: Optional[str] = None,
         output_path: Union[str, Path] = "README.md",
         include_connections: bool = True,
     ) -> str:
-        """Generate living documentation README with graphic link and BOM table."""
+        """Generate living documentation README with a BOM table. Pass None to omit the image."""
         p = Path(output_path)
         p.parent.mkdir(parents=True, exist_ok=True)
 
@@ -231,22 +231,11 @@ class BOMGenerator:
         )
         name_str = str(name_val) if name_val is not None else "IIoT Architecture"
         clean_name = name_str.replace("_", " ")
-        img_src = (
-            image_file
-            if (
-                image_file.startswith(".")
-                or image_file.startswith("/")
-                or "://" in image_file
-            )
-            else f"./{image_file}"
-        )
 
         sections = [
             f"# {clean_name}",
             "",
-            f"![Architecture Diagram]({img_src})",
-            "",
-            self.to_markdown(title="Bill of Materials"),
+            self.to_markdown(title="Bill of Materials", image_file=image_file),
         ]
         if include_connections and getattr(self.diagram, "edges", None):
             sections.extend(["", self.connections_to_markdown(title="Connections")])

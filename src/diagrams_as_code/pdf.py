@@ -803,7 +803,8 @@ def _assemble(conv: _Converter, content: bytes, title: Optional[str], producer: 
             f" /Type /XObject /Subtype /Form /BBox [{-big} {-big} {big} {big}]"
             f" /Group << /S /Transparency /CS /DeviceRGB >> /Resources {resources_id} 0 R",
         ))
-    assert add(resources.encode("ascii")) == resources_id
+    actual_id = add(resources.encode("ascii"))
+    assert actual_id == resources_id
     contents = add(stream(content))
     info = f"<< /Producer {text_string(producer)}"
     if title:

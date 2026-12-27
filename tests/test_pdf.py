@@ -543,3 +543,16 @@ def test_the_rendered_check_notices_a_missing_element(tmp_path: Path) -> None:
     a = _blocks(bytes(resvg_py.svg_to_bytes(svg_string=full)), 200, 100)
     b = _blocks((tmp_path / "pdf.png").read_bytes(), 200, 100)
     assert sum(1 for p, q in zip(a, b) if abs(p - q) > 40.0) / len(a) * 100.0 > 10.0
+
+
+def test_optimized_python_keeps_pdf_resources():
+    script = """from diagrams_as_code import Diagram
+import sys
+d = Diagram("Resource test")
+d.shape("Text")
+sys.stdout.buffer.write(d.render_pdf())
+"""
+    pdf = subprocess.check_output([sys.executable, "-O", "-c", script], cwd=REPO)
+    ref = re.search(rb"/Resources (\d+) 0 R", pdf)
+    assert ref
+    assert b"/Font <<" in _objects(pdf)[int(ref[1])]
